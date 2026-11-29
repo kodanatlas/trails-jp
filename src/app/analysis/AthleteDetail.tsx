@@ -1426,8 +1426,13 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
 }
 
 /** 最近の大会参加状況 */
+/** 大会参加状況の一覧で一度に足す件数 */
+const EVENT_PAGE_SIZE = 10;
+
 function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: LapCenterPerformance[] | null }) {
   const allEvents = useMemo(() => getAllEvents(profile), [profile]);
+  // 一覧の表示件数。全件のデータは手元にあるので、押すたびに表示を 10 件ずつ増やすだけ
+  const [visibleCount, setVisibleCount] = useState(EVENT_PAGE_SIZE);
 
   if (allEvents.length === 0) return null;
 
@@ -1476,8 +1481,9 @@ function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: L
   // 12ヶ月分のグリッド生成
   const months: { label: string; key: string; count: number; avgPts: number }[] = [];
   for (let i = 11; i >= 0; i--) {
-    const d = new Date();
-    d.setMonth(d.getMonth() - i);
+    // 月末（29〜31 日）に setMonth で月を引くと短い月があふれて翌月になるため、1 日を基準に作る
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     const label = `${d.getMonth() + 1}月`;
     const md = monthData[key];
@@ -1569,7 +1575,7 @@ function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: L
 
       {/* 大会リスト */}
       <div className="space-y-1">
-        {displayRows.slice(0, 10).map((e, i) => {
+        {displayRows.slice(0, visibleCount).map((e, i) => {
           const dt = new Date(e.date + "T00:00:00");
           const dateStr = `${dt.getFullYear()}/${dt.getMonth() + 1}/${dt.getDate()}`;
           const lcMatch = e.lcMatch;
@@ -1628,10 +1634,21 @@ function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: L
         })}
       </div>
 
-      {displayRows.length > 10 && (
-        <p className="mt-2 text-center text-xs text-muted">
-          直近10大会を表示（全{displayRows.length}大会・レッグ分析あり {displayRows.filter((r) => r.lcMatch).length}）
-        </p>
+      {displayRows.length > EVENT_PAGE_SIZE && (
+        <div className="mt-2 flex flex-col items-center gap-2">
+          <p className="text-center text-xs text-muted">
+            {Math.min(visibleCount, displayRows.length)}大会を表示（全{displayRows.length}大会・レッグ分析あり {displayRows.filter((r) => r.lcMatch).length}）
+          </p>
+          {visibleCount < displayRows.length && (
+            <button
+              type="button"
+              onClick={() => setVisibleCount((n) => n + EVENT_PAGE_SIZE)}
+              className="whitespace-nowrap rounded-md border border-border px-4 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+            >
+              さらに {Math.min(EVENT_PAGE_SIZE, displayRows.length - visibleCount)} 大会を表示
+            </button>
+          )}
+        </div>
       )}
     </div>
   );
