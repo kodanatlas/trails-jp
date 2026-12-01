@@ -28,6 +28,7 @@ import { LegFpPublishError, writeFileAtomic, writeLegFpShards } from "./leg-fp-s
 import { findDuplicateNames, makeScoreMergeKey } from "../src/lib/analysis/score-merge";
 import { resolveAliasName, resolveEntryAliases } from "../src/lib/identity/athlete-alias";
 import { extractEventHeaders } from "../src/lib/rankings/event-headers";
+import { JST_OFFSET_MS, jstMonthKeys } from "../src/lib/analysis/snapshot-keys";
 import { detectHomonymCandidates, type RankingFileForDetect } from "../src/lib/identity/homonym-detect";
 import {
   computeAdjustedTop3,
@@ -1056,13 +1057,7 @@ const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 if (supabaseUrl && supabaseKey) {
   try {
     const now = new Date();
-    const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-    const prevMonth = (() => {
-      // 月初1日固定で前月を求める（setMonth は 29〜31日に翌月へロールオーバーする）
-      const d = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    })();
-    const prevYear = `${now.getFullYear() - 1}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    const { currentMonth, prevMonth, prevYear } = jstMonthKeys(now);
 
     // 現月スナップショットを保存
     const snapshot: Record<string, { m: number; a: number; p: number }> = {};
@@ -1075,10 +1070,10 @@ if (supabaseUrl && supabaseKey) {
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates",
     };
-    // on_conflict 指定で同月2回目以降のビルドも upsert（未指定だと 409 無音失敗で月初値が凍結される）
+    // 月の最初のビルドの値だけを残す（ignore-duplicates）。上書きすると「前月」が前回ビルドの値になり前月比が ±0 になる
     const clubSnapRes = await fetch(`${supabaseUrl}/rest/v1/club_stats_snapshot?on_conflict=month`, {
       method: "POST",
-      headers,
+      headers: { ...headers, Prefer: "resolution=ignore-duplicates" },
       body: JSON.stringify({ month: currentMonth, stats: snapshot }),
     });
     if (!clubSnapRes.ok) {
@@ -1091,6 +1086,10 @@ if (supabaseUrl && supabaseKey) {
         `${supabaseUrl}/rest/v1/club_stats_snapshot?month=eq.${month}&select=stats`,
         { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } },
       );
+      if (!res.ok) {
+        console.warn(`⚠ club_stats_snapshot fetch failed: month=${month} HTTP ${res.status}`);
+        return null;
+      }
       const rows = await res.json() as { stats: Record<string, { m: number; a: number; p: number }> }[];
       return rows[0]?.stats ?? null;
     };
@@ -1131,16 +1130,12 @@ if (supabaseUrl && supabaseKey) {
 if (supabaseUrl && supabaseKey) {
   try {
     const now = new Date();
-    const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-    const prevMonth = (() => {
-      // 月初1日固定で前月を求める（setMonth は 29〜31日に翌月へロールオーバーする）
-      const d = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    })();
-    const prevYear = `${now.getFullYear() - 1}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    const { currentMonth, prevMonth, prevYear } = jstMonthKeys(now);
     // 週キー = その週の月曜日（YYYY-MM-DD・曖昧さなく整列可能）。先週比(wow)用。
     const mondayOf = (d: Date): string => {
-      const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      // ビルド環境は UTC。JST の日付で週を決める
+      const j = new Date(d.getTime() + JST_OFFSET_MS);
+      const x = new Date(Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate()));
       const dow = (x.getUTCDay() + 6) % 7; // 月曜=0
       x.setUTCDate(x.getUTCDate() - dow);
       return x.toISOString().slice(0, 10);
@@ -1275,14 +1270,14 @@ if (supabaseUrl && supabaseKey) {
       if (deltaCount > 0) console.log(`✓ ranking deltas: ${fileKey} (${deltaCount} athletes)`);
     }
 
-    // スナップショット書き込み: 20行ずつ分割バルク POST（on_conflict 指定で同月再ビルドも upsert）
+    // スナップショット書き込み: 20行ずつ分割バルク POST。月の最初のビルドの値だけを残す（ignore-duplicates）
     const SNAPSHOT_BATCH_SIZE = 20;
     let upsertFailures = 0;
     for (let i = 0; i < snapshotRows.length; i += SNAPSHOT_BATCH_SIZE) {
       const batch = snapshotRows.slice(i, i + SNAPSHOT_BATCH_SIZE);
       const res = await fetch(`${supabaseUrl}/rest/v1/ranking_snapshot?on_conflict=month,file_key`, {
         method: "POST",
-        headers: sbHeaders,
+        headers: { ...sbHeaders, Prefer: "resolution=ignore-duplicates" },
         body: JSON.stringify(batch),
       });
       if (!res.ok) {
@@ -1291,7 +1286,7 @@ if (supabaseUrl && supabaseKey) {
       }
     }
     if (upsertFailures === 0) {
-      console.log(`✓ ranking_snapshot: ${snapshotRows.length} files upserted for ${currentMonth}`);
+      console.log(`✓ ranking_snapshot: ${snapshotRows.length} files written (first build of month only) for ${currentMonth}`);
     }
 
     // 週次スナップショット upsert（先週比の材料。蓄積は約1〜2週）
