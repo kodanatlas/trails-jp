@@ -85,7 +85,7 @@ const LAYERS: {
     chips: [
       { x: 48, w: 260, t: "イベント・ランキング" },
       { x: 360, w: 260, t: "選手・結果分析・クラブ" },
-      { x: 672, w: 260, t: "応援・シェアカード" },
+      { x: 672, w: 260, t: "応援（非表示中）・シェアカード" },
     ],
   },
 ];
@@ -940,6 +940,7 @@ export function AnalysisSystemReport({
               <div className="ghost">♥</div>
               <span className="tag">SUPPORT</span>
               <h3>応援（いいね）</h3>
+              <p><b>現在は非表示にしています（2026年12月〜）。</b>応援タブとトップの表彰台を一旦止めています。データと仕組みは残してあります。</p>
               <p>調子の伸び率で急上昇／下降中の選手を一覧。</p>
               <ul>
                 <li>個別＋<b>グループまとめ応援</b></li>
@@ -1084,7 +1085,7 @@ export function AnalysisSystemReport({
               </ul>
             </div>
             <div className="topic b">
-              <div className="h">B｜応援</div>
+              <div className="h">B｜応援（現在は非表示）</div>
               <ul>
                 <li><code>likes</code>（session + IP hash で重複防止）</li>
                 <li><code>athlete_like_counts</code>（集計ビュー）</li>
