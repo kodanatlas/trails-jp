@@ -61,12 +61,16 @@ async function fetchPage(typeId: number, classId: number, page: number): Promise
 }
 
 /** 全ページを取る。途中のページで失敗したら例外（不完全な表を出さない）。 */
-async function fetchTable(typeId: number, classId: number): Promise<JOERankingEntry[]> {
+async function fetchTable(typeId: number, classId: number, title: string): Promise<JOERankingEntry[]> {
   const rows: JOERankingEntry[] = [];
   // JOY の表はページの境目の選手が前後のページに重ねて載るので、順位＋氏名で重複を除く
   const seen = new Set<string>();
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const html = await fetchPage(typeId, classId, page);
+    // JOY の表が次の年度に切り替わっていたら取り込まない（別の年度の表を今年度として保存しないため）
+    if (page === 0 && !html.includes(`${title}(`)) {
+      throw new Error(`JOY table ${typeId}/${classId} is not "${title}" (season switched?)`);
+    }
     const entries = parseRankingTable(html);
     const fresh = entries.filter((e) => !seen.has(`${e.rank}:${e.athlete_name}`));
     if (fresh.length === 0) return rows;
@@ -111,7 +115,7 @@ async function main(): Promise<void> {
   const tables = {} as RoadToSprintData["tables"];
   try {
     for (const k of Object.keys(sc.lines) as SprintKey[]) {
-      const rows = await fetchTable(sc.joyTypeId, sc.lines[k].joyClassId);
+      const rows = await fetchTable(sc.joyTypeId, sc.lines[k].joyClassId, sc.joyTitle);
       const prevCount = prev?.label === sc.label ? prev.tables[k]?.length ?? 0 : 0;
       if (rows.length < sc.lines[k].rank || rows.length < prevCount * MIN_RATIO) {
         await keepPrevious(prev, `${k} has only ${rows.length} rows (previous ${prevCount})`);
