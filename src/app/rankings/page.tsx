@@ -10,11 +10,12 @@ export const metadata: Metadata = {
   description: "JOYと連携したオリエンテーリング日本ランキングと、競技2年目までのルーキーリーグ（Bクラス）。",
 };
 
-// 画面に出す表: 年齢別（無差別）に加え、全日本 E クラスの判定に使うエリートフォレスト（Road to の切り替えつき）
+// 画面に出す表: 年齢別（無差別）に加え、エリートフォレスト（Road to の切り替えつき）とエリートスプリント
 const VIEW_CONFIGS = [
   ...RANKING_CONFIGS.slice(0, 1),
   ...RANKING_CONFIGS_FULL.filter((c) => c.type === "elite_forest"),
   ...RANKING_CONFIGS.slice(1),
+  ...RANKING_CONFIGS_FULL.filter((c) => c.type === "elite_sprint"),
 ];
 
 export default function RankingsPage() {

@@ -117,11 +117,11 @@ export function RoadToCard({ name }: { name: string }) {
       </div>
 
       <p className="mt-3 text-sm">
-        <LineSentence view={view.final} label={`昨季の ${view.lineRank} 位の線`} />
+        <LineSentence view={view.final} label={`昨季の ${view.lineRank} 位のボーダー`} />
       </p>
       {view.current && (
         <p className="mt-1 text-xs text-muted">
-          参考: 今の {view.lineRank} 位の線は {fmt(view.current.points)} 点
+          参考: 今の {view.lineRank} 位のボーダーは {fmt(view.current.points)} 点
           {view.current.status === "outside" && `（あと ${fmt(-view.current.diff)} 点）`}
           。<span className="whitespace-nowrap">シーズンが進むと毎週上がります。</span>
         </p>
@@ -130,7 +130,7 @@ export function RoadToCard({ name }: { name: string }) {
       <ul className="mt-3 list-disc space-y-0.5 pl-4 text-xs text-muted">
         <li>
           JOA の規則（{view.key === "WE" ? "女子ランキング 50 位以内で W21E" : "女子を含む総合 70 位以内で M21E"}
-          ）から計算した目安です。他の選手の点が今のままの場合の計算で、昨季の線は年により 100 点ほど動きます。
+          ）から計算した目安です。他の選手の点が今のままの場合の計算で、昨季のボーダーは年により 100 点ほど動きます。
         </li>
         <li>
           強化選手・前年の全日本の順位・A クラスの上位・インカレなど、ほかの資格は含みません。競技者登録者に限られ、ロングの E は 16 歳以上（年度末の年齢）です。

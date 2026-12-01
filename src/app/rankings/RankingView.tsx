@@ -325,7 +325,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                   <div className="flex items-center gap-2 py-1.5" role="separator">
                     <div className="h-0.5 flex-1 bg-accent/70" />
                     <span className="whitespace-nowrap text-[11px] font-medium text-accent">
-                      ここまで {roadToKey === "WE" ? "女子" : "総合"} {lineRank} 位（今の暫定の線）
+                      ここまで {roadToKey === "WE" ? "女子" : "総合"} {lineRank} 位（今の暫定のボーダー）
                     </span>
                     <div className="h-0.5 flex-1 bg-accent/70" />
                   </div>
@@ -359,13 +359,13 @@ function GapLine({ entry, line }: { entry: JOERankingEntry; line: number }) {
   const scores = g.top.map(n0).join(" ／ ");
   let gap: React.ReactNode;
   if (g.status === "near") {
-    gap = <span className="text-muted">線と並んでいます（丸めの誤差の範囲）</span>;
+    gap = <span className="text-muted">ボーダーと並んでいます（丸めの誤差の範囲）</span>;
   } else if (g.status === "inside") {
-    gap = <span className="text-positive">線の内側（余裕 {n0(g.diff)} 点）</span>;
+    gap = <span className="text-positive">ボーダーの内側（余裕 {n0(g.diff)} 点）</span>;
   } else if (g.needed !== null) {
     gap = (
       <span className="text-accent">
-        線まで {n0(-g.diff)} 点：{g.replaces ? "3 番めを" : "あと 1 大会で"}
+        ボーダーまで {n0(-g.diff)} 点：{g.replaces ? "3 番めを" : "あと 1 大会で"}
         <span className="whitespace-nowrap font-semibold">{n0(g.needed)} 点以上</span>
         {g.replaces ? "の大会に" : ""}
       </span>
@@ -419,7 +419,7 @@ function RoadToSwitch({
         <p className="mt-2 text-xs leading-relaxed text-muted">
           全日本ミドル・ロングの E クラス出場権の判定に使うランキングの目安です。
           {formatYmd(roadToConfig.window.start)}以降の大会の上位 3 大会の合計で並べ直しています（終わりの日は未定）。
-          区切りの線は{lineLabel}。シーズンの初めは線が低く、毎週上がります（昨季の最終の線は {finalLine.toLocaleString("ja-JP", { minimumFractionDigits: 1 })} 点）。
+          区切りの線は{lineLabel}のボーダーです。シーズンの初めはボーダーが低く、毎週上がります（昨季の最終のボーダーは {finalLine.toLocaleString("ja-JP", { minimumFractionDigits: 1 })} 点）。
           順位の番号が飛ぶのは、JOY で名前の出ない選手の分です。
           ほかの資格は含みません。資格は
           <a href={roadToConfig.sources.list} target="_blank" rel="noopener noreferrer" className="mx-0.5 text-primary hover:underline">
