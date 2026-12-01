@@ -5,6 +5,8 @@ import { ChevronDown, ChevronUp, Search, ExternalLink, BarChart3, Loader2, User 
 import Link from "@/components/AppLink";
 import type { JOERankingEntry } from "@/lib/scraper/rankings";
 import { FullText } from "@/components/FullText";
+import { lineIndex, roadToKeyFor, toRoadToRows } from "@/lib/rankings/road-to-list";
+import roadToConfig from "@/data/road-to-config.json";
 
 interface RankingConfig {
   type: string;
@@ -62,13 +64,21 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedRank, setExpandedRank] = useState<number | null>(null);
   const [hideInactive, setHideInactive] = useState(false);
+  const [roadTo, setRoadTo] = useState(false);
 
   // データキャッシュ: fetch 済みのカテゴリをメモリに保持
   const [cache, setCache] = useState<Record<string, JOERankingEntry[]>>({});
   const [loading, setLoading] = useState(false);
 
   const dataKey = `${selectedType}:${selectedClass}`;
-  const rankings = cache[dataKey] ?? [];
+  const roadToKey = roadToKeyFor(selectedType, selectedClass);
+  const showRoadTo = roadTo && roadToKey !== null;
+  const latest = cache[dataKey];
+  const rankings = useMemo(
+    (): JOERankingEntry[] => (!latest ? [] : showRoadTo ? toRoadToRows(latest, roadToConfig.window) : latest),
+    [latest, showRoadTo],
+  );
+  const lineRank = showRoadTo && roadToKey ? roadToConfig.lines[roadToKey].rank : null;
   const maxPoints = rankings[0]?.total_points ?? 1;
 
   const currentConfig = rankingConfigs.find((c) => c.type === selectedType);
@@ -110,6 +120,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
     }
     return result;
   }, [rankings, searchQuery, hideInactive]);
+  const lineAt = lineRank === null ? -1 : lineIndex(filtered, lineRank);
 
   return (
     <div>
@@ -152,6 +163,15 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
             </button>
           ))}
         </div>
+      )}
+
+      {roadToKey && (
+        <RoadToSwitch
+          on={roadTo}
+          onChange={(v) => { setRoadTo(v); setExpandedRank(null); }}
+          lineLabel={`${roadToKey === "WE" ? "女子" : "総合"} ${roadToConfig.lines[roadToKey].rank} 位`}
+          finalLine={roadToConfig.lines[roadToKey].final}
+        />
       )}
 
       {/* Search + Filters */}
@@ -203,8 +223,8 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
           </div>
 
           <div className="divide-y divide-border">
-            {filtered.map((entry) => (
-              <div key={`${dataKey}:${entry.rank}`}>
+            {filtered.map((entry, idx) => (
+              <div key={`${dataKey}:${showRoadTo ? "r" : "l"}:${entry.rank}:${entry.athlete_name}`}>
                 <button
                   onClick={() => setExpandedRank(expandedRank === entry.rank ? null : entry.rank)}
                   className={`flex w-full items-center gap-3 px-2 py-2 text-left transition-colors ${
@@ -297,6 +317,15 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                     </div>
                   </div>
                 )}
+                {idx === lineAt && lineRank !== null && (
+                  <div className="flex items-center gap-2 py-1.5" role="separator">
+                    <div className="h-0.5 flex-1 bg-accent/70" />
+                    <span className="whitespace-nowrap text-[11px] font-medium text-accent">
+                      ここまで {roadToKey === "WE" ? "女子" : "総合"} {lineRank} 位（今の暫定の線）
+                    </span>
+                    <div className="h-0.5 flex-1 bg-accent/70" />
+                  </div>
+                )}
               </div>
             ))}
 
@@ -313,6 +342,59 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
             )}
           </div>
         </>
+      )}
+    </div>
+  );
+}
+
+function formatYmd(ymd: string): string {
+  const [y, m, d] = ymd.split("-");
+  return `${y}年${Number(m)}月${Number(d)}日`;
+}
+
+/** 最新（365 日）と Road to（全日本 E クラスの判定用）の切り替えと説明 */
+function RoadToSwitch({
+  on,
+  onChange,
+  lineLabel,
+  finalLine,
+}: {
+  on: boolean;
+  onChange: (v: boolean) => void;
+  lineLabel: string;
+  finalLine: number;
+}) {
+  const opts = [
+    { v: false, label: "最新（365 日）" },
+    { v: true, label: `${roadToConfig.label}（暫定）` },
+  ];
+  return (
+    <div className="mb-4">
+      <div className="flex flex-wrap gap-1">
+        {opts.map((o) => (
+          <button
+            key={o.label}
+            onClick={() => onChange(o.v)}
+            className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              on === o.v ? "bg-primary/20 text-primary" : "border border-border text-muted hover:text-foreground"
+            }`}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+      {on && (
+        <p className="mt-2 text-xs leading-relaxed text-muted">
+          全日本ミドル・ロングの E クラス出場権の判定に使うランキングの目安です。
+          {formatYmd(roadToConfig.window.start)}以降の大会の上位 3 大会の合計で並べ直しています（終わりの日は未定）。
+          区切りの線は{lineLabel}。シーズンの初めは線が低く、毎週上がります（昨季の最終の線は {finalLine.toLocaleString("ja-JP", { minimumFractionDigits: 1 })} 点）。
+          順位の番号が飛ぶのは、JOY で名前の出ない選手の分です。
+          ほかの資格は含みません。資格は
+          <a href={roadToConfig.sources.list} target="_blank" rel="noopener noreferrer" className="mx-0.5 text-primary hover:underline">
+            JOA の資格者名簿
+          </a>
+          と大会要項が正です。
+        </p>
       )}
     </div>
   );

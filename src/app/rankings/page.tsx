@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RANKING_CONFIGS } from "@/lib/scraper/rankings";
+import { RANKING_CONFIGS, RANKING_CONFIGS_FULL } from "@/lib/scraper/rankings";
 import { RankingView } from "./RankingView";
 import { RankingsTabs } from "./RankingsTabs";
 import { RookieLeagueView } from "./RookieLeagueView";
@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   title: "ランキング",
   description: "JOYと連携したオリエンテーリング日本ランキングと、競技2年目までのルーキーリーグ（Bクラス）。",
 };
+
+// 画面に出す表: 年齢別（無差別）に加え、全日本 E クラスの判定に使うエリートフォレスト（Road to の切り替えつき）
+const VIEW_CONFIGS = [
+  ...RANKING_CONFIGS.slice(0, 1),
+  ...RANKING_CONFIGS_FULL.filter((c) => c.type === "elite_forest"),
+  ...RANKING_CONFIGS.slice(1),
+];
 
 export default function RankingsPage() {
   return (
@@ -22,7 +29,7 @@ export default function RankingsPage() {
       <p className="mb-6 text-xs text-muted">
         JOY のランキングを週次で手動取込。最終更新: {rankingsMeta.generatedAtJst} JST
       </p>
-      <RankingsTabs joy={<RankingView rankingConfigs={RANKING_CONFIGS} />} rookie={<RookieLeagueView />} />
+      <RankingsTabs joy={<RankingView rankingConfigs={VIEW_CONFIGS} />} rookie={<RookieLeagueView />} />
     </div>
   );
 }

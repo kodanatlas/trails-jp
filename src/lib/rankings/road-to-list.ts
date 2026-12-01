@@ -1,0 +1,44 @@
+import { computeRoadTo, hiddenRanks, type RankingRow, type RoadToWindow } from "./road-to";
+import type { RoadToKey } from "./road-to-data";
+
+// ランキングのページの「Road to（暫定）」表示用。最新（365 日）の表を期間内の上位3大会で並べ直す。
+// 設計: docs/plans/2026-12-01_e-class-qualification.md 4-2
+
+/** Road to の切り替えを出すランキング（全日本ミドル・ロングの E クラスの判定に使う表）。 */
+export function roadToKeyFor(type: string, className: string): RoadToKey | null {
+  if (type !== "elite_forest") return null;
+  if (className === "M21E") return "ME";
+  if (className === "W21E") return "WE";
+  return null;
+}
+
+export interface RoadToRow {
+  rank: number;
+  athlete_name: string;
+  club: string;
+  total_points: number;
+  is_active: boolean;
+  event_scores: { event_name: string; points: number }[];
+}
+
+/** 最新の表 → Road to の暫定の表（順位は JOY の番号に換算済み）。 */
+export function toRoadToRows(rows: readonly RankingRow[], window: RoadToWindow): RoadToRow[] {
+  return computeRoadTo(rows, window, hiddenRanks(rows)).map((e) => ({
+    rank: e.rank,
+    athlete_name: e.name,
+    club: e.club,
+    total_points: e.total,
+    is_active: true,
+    event_scores: e.top.map((s) => ({ event_name: `${s.date} ${s.name}`, points: s.points })),
+  }));
+}
+
+/** 区切り線を引く位置（lineRank 位以内の最後の行）。線の下に行がなければ -1。 */
+export function lineIndex(rows: readonly { rank: number }[], lineRank: number): number {
+  let last = -1;
+  for (let i = 0; i < rows.length; i += 1) {
+    if (rows[i].rank <= lineRank) last = i;
+    else return last;
+  }
+  return -1;
+}
