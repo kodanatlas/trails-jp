@@ -20,6 +20,7 @@ import { eventFuzzyMatch, matchLcRace } from "@/lib/analysis/event-match";
 import { theilSenTrend } from "@/lib/analysis/cross-race";
 import { SITE_URL } from "@/lib/site";
 import { UpcomingEntries } from "./UpcomingEntries";
+import { RoadToCard } from "./RoadToCard";
 import { HeadToHead } from "./HeadToHead";
 import { CrossRaceCard } from "./CrossRaceCard";
 import { LegFingerprintCard, loadLegFingerprint } from "./LegFingerprintCard";
@@ -185,6 +186,7 @@ export function AthleteDetail({ summary, athleteIndex, nameInPageHeading = false
       <TypeBadge profile={profile} />
       <RecentMovement profile={profile} />
       <StatsCards profile={profile} />
+      <RoadToCard name={profile.name} />
       <DeferUntilVisible minHeight={320}>
         <ScoreChart profile={profile} />
       </DeferUntilVisible>

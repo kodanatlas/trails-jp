@@ -1,0 +1,15 @@
+{
+  "season": 2027,
+  "label": "Road to 2027",
+  "window": { "start": "2026-09-03", "end": null },
+  "windowNote": "2026年度全日本ミドル（2026-10-31）の58日前から。終わりは2027年度全日本の58日前（日程未定）",
+  "lines": {
+    "ME": { "rank": 70, "final": 5317.9, "finalLabel": "Road to 2026 の最終" },
+    "WE": { "rank": 50, "final": 4007.0, "finalLabel": "Road to 2026 の最終" }
+  },
+  "sources": {
+    "qualification": "https://www.orienteering.or.jp/archive/rule/rule_JOC_qualification_20260113.pdf",
+    "ranking": "https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20250907.pdf",
+    "list": "https://www.orienteering.or.jp/runner-data/e-list/"
+  }
+}
