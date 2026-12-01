@@ -108,10 +108,15 @@ export async function UpdatesNews() {
   // 新機能アナウンス（静的）。データ更新フィードに新機能のお知らせを加える。
   entries.push(
     {
+      date: new Date("2026-12-01T00:00:00+09:00"),
+      label: "新機能『E クラス出場権のボーダー』を追加 — 全日本ミドル・ロングとスプリントの Road to の順位と、ボーダーまであと何点かをランキングで表示",
+      href: "/rankings?type=elite_forest&class=M21E&view=roadto",
+      isNew: true,
+    },
+    {
       date: new Date("2026-11-27T00:00:00+09:00"),
       label: "新機能『ルーキーリーグ』を追加 — 競技 2 年目までの選手を B クラスの成績で順位付け（大学・中高・一般）",
       href: "/rankings?tab=rookie",
-      isNew: true,
     },
     {
       date: new Date("2026-09-30T00:00:00+09:00"),
