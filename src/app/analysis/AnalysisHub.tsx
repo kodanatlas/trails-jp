@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { CHEER_ENABLED } from "@/lib/feature-flags";
 import { Search, User, Users, GitCompareArrows, Heart, Loader2, ArrowLeft } from "lucide-react";
 import type { AthleteIndex, ClubIndex, AthleteSummary } from "@/lib/analysis/types";
 import { AthleteDetail } from "./AthleteDetail";
@@ -37,12 +38,14 @@ function syncAthleteUrl(key: string | null) {
   history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
-const tabs: { id: Tab; label: string; icon: typeof User }[] = [
+const allTabs: { id: Tab; label: string; icon: typeof User }[] = [
   { id: "athlete", label: "選手分析", icon: User },
   { id: "clubs", label: "クラブ", icon: Users },
   { id: "compare", label: "比較", icon: GitCompareArrows },
   { id: "support", label: "応援", icon: Heart },
 ];
+// 応援機能は一旦非表示（2026-12-01 本人指示）。戻すときは CHEER_ENABLED を true に
+const tabs = allTabs.filter((t) => CHEER_ENABLED || t.id !== "support");
 
 export function AnalysisHub() {
   const [activeTab, setActiveTab] = useState<Tab>("athlete");
@@ -139,7 +142,7 @@ export function AnalysisHub() {
       setFromSupport(false);
       setSelectedAthlete(null);
       setSearchQuery("");
-    } else if (state?.tab === "support") {
+    } else if (CHEER_ENABLED && state?.tab === "support") {
       setActiveTab("support");
       setFromSupport(false);
       setFromClub(null);
@@ -369,7 +372,7 @@ export function AnalysisHub() {
       )}
 
       {/* Support Tab */}
-      {activeTab === "support" && (
+      {CHEER_ENABLED && activeTab === "support" && (
         <SupportTab
           athleteIndex={athleteIndex}
           onSelectAthlete={(athlete) => {

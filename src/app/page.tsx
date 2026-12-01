@@ -1,3 +1,4 @@
+import { CHEER_ENABLED } from "@/lib/feature-flags";
 import { Fragment } from "react";
 import Link from "@/components/AppLink";
 import { CalendarDays, Trophy, ExternalLink, BarChart3, TrendingUp, ChevronDown, Route } from "lucide-react";
@@ -210,7 +211,7 @@ export default async function Home() {
       </section>
 
       {/* 今週の応援 表彰台（likes はクライアント fetch — SSG 維持） */}
-      <WeeklyCheerPodium />
+      {CHEER_ENABLED && <WeeklyCheerPodium />}
 
       {/* 更新情報（データ更新の自動フィード・サーバーで supabaseAdmin 取得） */}
       <UpdatesNews />
