@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { ChevronDown, ChevronUp, Search, ExternalLink, BarChart3, Loader2, User } from "lucide-react";
 import Link from "@/components/AppLink";
 import type { JOERankingEntry } from "@/lib/scraper/rankings";
 import { FullText } from "@/components/FullText";
-import { lineIndex, roadToKeyFor, rowGap, toRoadToRows } from "@/lib/rankings/road-to-list";
+import { lineIndex } from "@/lib/rankings/road-to-list";
 import roadToConfig from "@/data/road-to-config.json";
-import { sprintKeyFor, toSprintRows, type RoadToSprintData } from "@/lib/rankings/road-to-sprint";
-import { ForestNote, RoadToSwitch, SprintNote } from "./RoadToSwitch";
+import { ForestDiff, ForestNote, RoadToSwitch, SprintDiff, SprintNote } from "./RoadToSwitch";
+import { BorderJump, BorderSeparator, GapLine } from "./RoadToParts";
+import { useRoadToTable } from "./useRoadToTable";
+import { normalizeNameKey } from "@/lib/name-key";
 
 interface RankingConfig {
   type: string;
@@ -64,7 +66,8 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
   const [selectedType, setSelectedType] = useState(rankingConfigs[0]?.type ?? "");
   const [selectedClass, setSelectedClass] = useState(rankingConfigs[0]?.classes[0]?.name ?? "");
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedRank, setExpandedRank] = useState<number | null>(null);
+  // 開いている行（同順位の人が同時に開かないよう、順位＋氏名で持つ）
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
   const [hideInactive, setHideInactive] = useState(false);
   const [roadTo, setRoadTo] = useState(false);
 
@@ -73,42 +76,54 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
   const [loading, setLoading] = useState(false);
 
   const dataKey = `${selectedType}:${selectedClass}`;
-  const roadToKey = roadToKeyFor(selectedType, selectedClass);
-  const sprintKey = sprintKeyFor(selectedType, selectedClass);
-  const [sprintData, setSprintData] = useState<RoadToSprintData | null>(null);
-  const showForest = roadTo && roadToKey !== null;
-  const showSprint = roadTo && sprintKey !== null && sprintData !== null;
-  const showRoadTo = showForest || showSprint;
   const latest = cache[dataKey];
-  const rankings = useMemo((): JOERankingEntry[] => {
-    if (showSprint && sprintKey) return toSprintRows(sprintData.tables[sprintKey]);
-    if (!latest) return [];
-    return showForest ? toRoadToRows(latest, roadToConfig.window) : latest;
-  }, [latest, showForest, showSprint, sprintKey, sprintData]);
-  const lineRank = showForest && roadToKey
-    ? roadToConfig.lines[roadToKey].rank
-    : showSprint && sprintKey
-      ? roadToConfig.sprint.lines[sprintKey].rank
-      : null;
-  const lineName = roadToKey === "WE" || sprintKey === "SW" ? "女子" : "総合";
+  const {
+    roadToKey, sprintKey, sprintData, sprintLoad, active: showRoadTo,
+    rows: rankings, lineRank, lineName, border, sprintClosed,
+  } = useRoadToTable(selectedType, selectedClass, latest, roadTo);
 
-  // スプリントの Road to の表は切り替えたときに一度だけ読む（ファイルがなければ切り替えを出さない）
-  const [sprintMissing, setSprintMissing] = useState(false);
+  // 選手ページから来たときに示す選手と、その選手を探す表（URL で指定されたもの）
+  const [focus, setFocus] = useState<{ name: string; type: string; cls: string; roadTo: boolean } | null>(null);
+  const focusName = focus?.name ?? null;
+
+  // URL で開く表を指定できる（選手ページからのリンク用）: ?type=elite_forest&class=W21E&view=roadto&focus=氏名
   useEffect(() => {
-    if (sprintKey === null || sprintData !== null || sprintMissing) return;
-    fetch("/data/road-to-sprint.json")
-      .then((r) => (r.ok ? (r.json() as Promise<RoadToSprintData>) : null))
-      .then((d) => (d ? setSprintData(d) : setSprintMissing(true)))
-      .catch(() => setSprintMissing(true));
-  }, [sprintKey, sprintData, sprintMissing]);
+    const q = new URLSearchParams(window.location.search);
+    const type = q.get("type");
+    const cfg = rankingConfigs.find((c) => c.type === type);
+    if (!cfg) return;
+    const cls = cfg.classes.find((c) => c.name === q.get("class")) ?? cfg.classes[0];
+    setSelectedType(cfg.type); // eslint-disable-line react-hooks/set-state-in-effect
+    setSelectedClass(cls?.name ?? "");
+    const view = q.get("view") === "roadto";
+    if (view) setRoadTo(true);
+    const name = q.get("focus");
+    if (name) setFocus({ name: normalizeNameKey(name), type: cfg.type, cls: cls?.name ?? "", roadTo: view });
+  }, [rankingConfigs]);
+
+  // 示す選手の行まで、指定の表が読み込まれた最初の 1 回だけスクロールする（見つからなければそう出す）
+  const [focusState, setFocusState] = useState<"pending" | "found" | "missing">("pending");
+  useEffect(() => {
+    if (!focus || focusState !== "pending" || loading || rankings.length === 0) return;
+    if (selectedType !== focus.type || selectedClass !== focus.cls || showRoadTo !== focus.roadTo) return;
+    const el = document.querySelector(`[data-athlete="${CSS.escape(focus.name)}"]`);
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setFocusState(el ? "found" : "missing"); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [focus, focusState, loading, rankings, selectedType, selectedClass, showRoadTo]);
   const maxPoints = rankings[0]?.total_points ?? 1;
 
   const currentConfig = rankingConfigs.find((c) => c.type === selectedType);
 
   // カテゴリ変更時にデータを fetch
+  // 最後に始めた読み込み（先に始めた読み込みが終わっても「読み込み中」を消さない）
+  const latestFetch = useRef("");
   const fetchData = useCallback(async (type: string, className: string) => {
     const key = `${type}:${className}`;
-    if (cache[key]) return; // キャッシュ済み
+    latestFetch.current = key;
+    if (cache[key]) {
+      setLoading(false);
+      return; // キャッシュ済み
+    }
 
     setLoading(true);
     try {
@@ -120,7 +135,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
     } catch {
       // fetch 失敗時は空のまま
     } finally {
-      setLoading(false);
+      if (latestFetch.current === key) setLoading(false);
     }
   }, [cache]);
 
@@ -143,9 +158,8 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
     return result;
   }, [rankings, searchQuery, hideInactive]);
   const lineAt = lineRank === null ? -1 : lineIndex(filtered, lineRank);
-  // 今の暫定の線の点数は、絞り込む前の表から出す（検索しても変わらない）
-  const lineIdxAll = lineRank === null ? -1 : lineIndex(rankings, lineRank);
-  const linePoints = lineIdxAll >= 0 ? rankings[lineIdxAll].total_points : null;
+  const linePoints = border?.kind === "line" ? border.points : null;
+  const rowKey = (e: JOERankingEntry) => `${e.rank}:${e.athlete_name}`;
 
   return (
     <div>
@@ -157,7 +171,8 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
             onClick={() => {
               setSelectedType(config.type);
               setSelectedClass(config.classes[0]?.name ?? "");
-              setExpandedRank(null);
+              setExpandedKey(null);
+              setRoadTo(false);
               setSearchQuery("");
             }}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
@@ -177,7 +192,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
           {currentConfig.classes.map((cls) => (
             <button
               key={cls.name}
-              onClick={() => { setSelectedClass(cls.name); setExpandedRank(null); }}
+              onClick={() => { setSelectedClass(cls.name); setExpandedKey(null); }}
               className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 selectedClass === cls.name
                   ? "bg-accent/20 text-accent"
@@ -191,20 +206,31 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
       )}
 
       {roadToKey && (
-        <RoadToSwitch on={roadTo} onChange={(v) => { setRoadTo(v); setExpandedRank(null); }} optionLabel={roadToConfig.label}>
+        <RoadToSwitch on={roadTo} onChange={(v) => { setRoadTo(v); setExpandedKey(null); }} optionLabel={roadToConfig.label} diff={<ForestDiff />}>
           <ForestNote
             lineLabel={`${lineName} ${roadToConfig.lines[roadToKey].rank} 位`}
             finalLine={roadToConfig.lines[roadToKey].final}
+            finalLabel={roadToConfig.lines[roadToKey].finalLabel}
           />
         </RoadToSwitch>
       )}
       {sprintKey && sprintData && (
-        <RoadToSwitch on={roadTo} onChange={(v) => { setRoadTo(v); setExpandedRank(null); }} optionLabel={sprintData.label}>
+        <RoadToSwitch
+          on={roadTo}
+          onChange={(v) => { setRoadTo(v); setExpandedKey(null); }}
+          optionLabel={sprintData.label}
+          optionSuffix={sprintClosed ? "締め切り後" : "暫定"}
+          diff={<SprintDiff label={sprintData.label} />}
+        >
           <SprintNote
             lineLabel={`${lineName} ${roadToConfig.sprint.lines[sprintKey].rank} 位`}
             fetchedAt={formatJst(sprintData.generatedAt)}
+            closed={sprintClosed}
           />
         </RoadToSwitch>
+      )}
+      {sprintKey && sprintLoad === "missing" && (
+        <p className="mb-4 text-xs text-muted">全日本スプリントの出場権の判定用の表（Road to）は、いま取得できていません。</p>
       )}
 
       {/* Search + Filters */}
@@ -241,10 +267,20 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
       {/* Content */}
       {!loading && (
         <>
-          <p className="mb-3 text-xs text-muted">
-            {filtered.length} 人
-            {rankings.length !== filtered.length && ` / 全 ${rankings.length} 人`}
-          </p>
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <p className="text-xs text-muted">
+              {filtered.length} 人
+              {rankings.length !== filtered.length && ` / 全 ${rankings.length} 人`}
+            </p>
+            {focus && focusState === "missing" && (
+              <span className="w-full text-xs text-muted">
+                この表に {focus.name} さんは見つかりませんでした（期間内の点がないか、ランキングの対象外です）。
+              </span>
+            )}
+            {lineRank !== null && border && (
+              <BorderJump lineName={lineName} lineRank={lineRank} border={border} visible={lineAt >= 0} />
+            )}
+          </div>
 
           {/* エディトリアルなテーブル見出し（太い primary 下線で「表」を明示） */}
           <div className="flex items-center gap-3 border-b-2 border-primary/40 px-2 pb-2 text-[10px] font-medium uppercase tracking-wider text-muted">
@@ -257,11 +293,15 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
 
           <div className="divide-y divide-border">
             {filtered.map((entry, idx) => (
-              <div key={`${dataKey}:${showRoadTo ? "r" : "l"}:${entry.rank}:${entry.athlete_name}`}>
+              <div
+                key={`${dataKey}:${showRoadTo ? "r" : "l"}:${rowKey(entry)}`}
+                data-athlete={normalizeNameKey(entry.athlete_name)}
+                className={focusName === normalizeNameKey(entry.athlete_name) ? "rounded bg-primary/10 ring-1 ring-primary/50" : undefined}
+              >
                 <button
-                  onClick={() => setExpandedRank(expandedRank === entry.rank ? null : entry.rank)}
+                  onClick={() => setExpandedKey(expandedKey === rowKey(entry) ? null : rowKey(entry))}
                   className={`flex w-full items-center gap-3 px-2 py-2 text-left transition-colors ${
-                    expandedRank === entry.rank ? "bg-card-hover" : "hover:bg-card-hover"
+                    expandedKey === rowKey(entry) ? "bg-card-hover" : "hover:bg-card-hover"
                   } ${!entry.is_active ? "opacity-50" : ""}`}
                 >
                   <RankBadge rank={entry.rank} />
@@ -299,13 +339,13 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                     <PointsDelta delta={entry.points_delta} />
                   </div>
 
-                  {expandedRank === entry.rank
+                  {expandedKey === rowKey(entry)
                     ? <ChevronUp className="h-4 w-4 flex-shrink-0 text-muted" />
                     : <ChevronDown className="h-4 w-4 flex-shrink-0 text-muted" />
                   }
                 </button>
 
-                {expandedRank === entry.rank && (
+                {expandedKey === rowKey(entry) && (
                   <div className="ml-9 mt-1 rounded-lg border border-border bg-surface p-3">
                     <div className="mb-2 flex items-center gap-2">
                       <BarChart3 className="h-3.5 w-3.5 text-primary" />
@@ -351,14 +391,8 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                     </div>
                   </div>
                 )}
-                {idx === lineAt && lineRank !== null && (
-                  <div className="flex items-center gap-2 py-1.5" role="separator">
-                    <div className="h-0.5 flex-1 bg-accent/70" />
-                    <span className="whitespace-nowrap text-[11px] font-medium text-accent">
-                      ここまで {lineName} {lineRank} 位（今の暫定のボーダー）
-                    </span>
-                    <div className="h-0.5 flex-1 bg-accent/70" />
-                  </div>
+                {idx === lineAt && lineRank !== null && border && (
+                  <BorderSeparator lineName={lineName} lineRank={lineRank} border={border} />
                 )}
               </div>
             ))}
@@ -377,34 +411,6 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
           </div>
         </>
       )}
-    </div>
-  );
-}
-
-const n0 = (v: number) => v.toLocaleString("ja-JP");
-
-/** Road to の一覧の 1 行: 上位3大会の点と、今の暫定の線との差 */
-function GapLine({ entry, line }: { entry: JOERankingEntry; line: number }) {
-  const g = rowGap(entry, line);
-  const scores = g.top.map(n0).join(" ／ ");
-  let gap: React.ReactNode;
-  if (g.status === "near") {
-    gap = <span className="text-muted">ボーダーと並んでいます（丸めの誤差の範囲）</span>;
-  } else if (g.status === "inside") {
-    gap = <span className="text-positive">ボーダーの内側（余裕 {n0(g.diff)} 点）</span>;
-  } else if (g.needed !== null) {
-    gap = (
-      <span className="text-accent">
-        ボーダーまで {n0(-g.diff)} 点：{g.replaces ? "3 番めを" : "あと 1 大会で"}
-        <span className="whitespace-nowrap font-semibold">{n0(g.needed)} 点以上</span>
-        {g.replaces ? "の大会に" : ""}
-      </span>
-    );
-  }
-  return (
-    <div className="mt-0.5 flex flex-wrap gap-x-3 text-[11px] leading-snug">
-      <span className="whitespace-nowrap font-mono tabular-nums text-muted">{scores}</span>
-      {gap}
     </div>
   );
 }

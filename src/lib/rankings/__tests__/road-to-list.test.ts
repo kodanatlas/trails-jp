@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lineIndex, roadToKeyFor, rowGap, toRoadToRows } from "../road-to-list";
+import { borderInfo, lineIndex, roadToKeyFor, rowGap, toRoadToRows } from "../road-to-list";
 import type { RankingRow } from "../road-to";
 
 const row = (rank: number, name: string, scores: [string, number][]): RankingRow & { is_active: boolean } => ({
@@ -72,5 +72,41 @@ describe("rowGap", () => {
   it("内側と丸めの範囲", () => {
     expect(rowGap(r([2000, 2000, 1300]), 5188)).toMatchObject({ status: "inside", diff: 112, needed: null });
     expect(rowGap(r([1730, 1730, 1727]), 5188)).toMatchObject({ status: "near", diff: -1 });
+  });
+});
+
+describe("lineIndex（境目の扱い）", () => {
+  it("同点がボーダーをまたぐときは同点の人を全員内側に入れる", () => {
+    expect(lineIndex([{ rank: 69 }, { rank: 70 }, { rank: 70 }, { rank: 72 }], 70)).toBe(2);
+  });
+  it("ボーダーの位置が名前の出ない選手なら、その上の行で止まる", () => {
+    expect(lineIndex([{ rank: 68 }, { rank: 71 }], 70)).toBe(0);
+  });
+});
+
+describe("borderInfo", () => {
+  const rows = (ranks: number[]) => ranks.map((rank, i) => ({ rank, total_points: 1000 - i }));
+  it("ボーダーの点と、その点を使った行の順位", () => {
+    expect(borderInfo(rows([69, 70, 71]), 70)).toEqual({ kind: "line", points: 999, rank: 70, hiddenAtLine: false });
+    expect(borderInfo(rows([68, 71]), 70)).toEqual({ kind: "line", points: 1000, rank: 68, hiddenAtLine: true });
+  });
+  it("同点で 70 位の番号が飛んだだけなら名前の出ない選手ではない", () => {
+    // 69 位が 2 人いて次が 71 位
+    expect(borderInfo(rows([69, 69, 71]), 70)).toMatchObject({ kind: "line", rank: 69, hiddenAtLine: false });
+  });
+  it("全員がボーダー以内なら allInside、空なら none", () => {
+    expect(borderInfo(rows([1, 2, 3]), 50)).toEqual({ kind: "allInside" });
+    expect(borderInfo([], 50)).toEqual({ kind: "none" });
+  });
+});
+
+describe("rowGap（大会が 4 つ以上）", () => {
+  it("並べ替えて上位 3 つだけ使う", () => {
+    const g = rowGap({
+      rank: 61, athlete_name: "A", club: "C", is_active: true, total_points: 6096.5,
+      event_scores: [2026, 1500, 2043, 2028].map((p) => ({ event_name: "x", points: p })),
+    }, 6118.5);
+    expect(g.top).toEqual([2043, 2028, 2026]);
+    expect(g.needed).toBe(2048);
   });
 });

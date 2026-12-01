@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Flag } from "lucide-react";
+import Link from "@/components/AppLink";
+import { normalizeNameKey } from "@/lib/name-key";
 import {
   STALE_DAYS,
   buildRoadToView,
@@ -126,6 +128,15 @@ export function RoadToCard({ name }: { name: string }) {
           。<span className="whitespace-nowrap">シーズンが進むと毎週上がります。</span>
         </p>
       )}
+
+      <p className="mt-3 text-sm">
+        <Link
+          href={`/rankings?type=elite_forest&class=${view.key === "WE" ? "W21E" : "M21E"}&view=roadto&focus=${encodeURIComponent(normalizeNameKey(name))}`}
+          className="font-medium text-primary hover:underline"
+        >
+          ランキングでボーダー前後の選手を見る →
+        </Link>
+      </p>
 
       <ul className="mt-3 list-disc space-y-0.5 pl-4 text-xs text-muted">
         <li>

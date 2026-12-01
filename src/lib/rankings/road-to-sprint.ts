@@ -20,11 +20,3 @@ export function sprintKeyFor(type: string, className: string): SprintKey | null 
   if (className === "S_W") return "SW";
   return null;
 }
-
-/** 一覧に出す形に整える: 大会の点は高い順の上位 3 つだけ（合計・順位は JOY の値のまま）。 */
-export function toSprintRows(rows: readonly JOERankingEntry[]): JOERankingEntry[] {
-  return rows.map((r) => ({
-    ...r,
-    event_scores: [...r.event_scores].sort((a, b) => b.points - a.points).slice(0, 3),
-  }));
-}

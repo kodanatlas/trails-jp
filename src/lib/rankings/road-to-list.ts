@@ -41,7 +41,7 @@ export function toRoadToRows(rows: readonly RankingRow[], window: RoadToWindow):
   }));
 }
 
-/** 区切り線を引く位置（lineRank 位以内の最後の行）。線の下に行がなければ -1。 */
+/** ボーダーを引く位置（lineRank 位以内の最後の行）。ボーダーの下に行がなければ -1。 */
 export function lineIndex(rows: readonly { rank: number }[], lineRank: number): number {
   let last = -1;
   for (let i = 0; i < rows.length; i += 1) {
@@ -49,6 +49,28 @@ export function lineIndex(rows: readonly { rank: number }[], lineRank: number): 
     else return last;
   }
   return -1;
+}
+
+export type BorderInfo =
+  /**
+   * ボーダーを引ける。rank はボーダーの点に使った行の順位（lineRank より小さいことがある）。
+   * hiddenAtLine: lineRank の番号を JOY で名前の出ない選手が使っている（同点で番号が飛んだだけなら false）
+   */
+  | { kind: "line"; points: number; rank: number; hiddenAtLine: boolean }
+  /** 表の全員が lineRank 位以内（まだボーダーの人数に満たない） */
+  | { kind: "allInside" }
+  /** 表が空 */
+  | { kind: "none" };
+
+/** 絞り込む前の表から、今の暫定のボーダーを出す。 */
+export function borderInfo(rows: readonly { rank: number; total_points: number }[], lineRank: number): BorderInfo {
+  if (rows.length === 0) return { kind: "none" };
+  const i = lineIndex(rows, lineRank);
+  if (i >= 0) {
+    const hiddenAtLine = rows[i].rank < lineRank && hiddenRanks(rows).includes(lineRank);
+    return { kind: "line", points: rows[i].total_points, rank: rows[i].rank, hiddenAtLine };
+  }
+  return rows[rows.length - 1].rank <= lineRank ? { kind: "allInside" } : { kind: "none" };
 }
 
 export interface RowGap {
@@ -63,9 +85,12 @@ export interface RowGap {
   replaces: boolean;
 }
 
-/** 一覧の 1 行に出す、今の暫定の線との差。 */
+/** 一覧の 1 行に出す、今の暫定のボーダーとの差（大会の点は上位 3 つだけ使う）。 */
 export function rowGap(row: RoadToRow, line: number): RowGap {
-  const top = row.event_scores.map((s) => ({ date: "", name: s.event_name, points: s.points }));
+  const top = [...row.event_scores]
+    .sort((a, b) => b.points - a.points)
+    .slice(0, 3)
+    .map((s) => ({ date: "", name: s.event_name, points: s.points }));
   const n = neededForLine(top, line);
   return {
     top: top.map((s) => s.points),
