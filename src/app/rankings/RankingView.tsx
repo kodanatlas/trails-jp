@@ -5,7 +5,7 @@ import { ChevronDown, ChevronUp, Search, ExternalLink, BarChart3, Loader2, User 
 import Link from "@/components/AppLink";
 import type { JOERankingEntry } from "@/lib/scraper/rankings";
 import { FullText } from "@/components/FullText";
-import { lineIndex, roadToKeyFor, toRoadToRows } from "@/lib/rankings/road-to-list";
+import { lineIndex, roadToKeyFor, rowGap, toRoadToRows } from "@/lib/rankings/road-to-list";
 import roadToConfig from "@/data/road-to-config.json";
 
 interface RankingConfig {
@@ -121,6 +121,9 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
     return result;
   }, [rankings, searchQuery, hideInactive]);
   const lineAt = lineRank === null ? -1 : lineIndex(filtered, lineRank);
+  // 今の暫定の線の点数は、絞り込む前の表から出す（検索しても変わらない）
+  const lineIdxAll = lineRank === null ? -1 : lineIndex(rankings, lineRank);
+  const linePoints = lineIdxAll >= 0 ? rankings[lineIdxAll].total_points : null;
 
   return (
     <div>
@@ -252,6 +255,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                       )}
                     </div>
                     <div className="text-xs text-muted">{entry.club}</div>
+                    {linePoints !== null && <GapLine entry={entry} line={linePoints} />}
                   </div>
 
                   <div className="hidden w-48 sm:block">
@@ -343,6 +347,34 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+const n0 = (v: number) => v.toLocaleString("ja-JP");
+
+/** Road to の一覧の 1 行: 上位3大会の点と、今の暫定の線との差 */
+function GapLine({ entry, line }: { entry: JOERankingEntry; line: number }) {
+  const g = rowGap(entry, line);
+  const scores = g.top.map(n0).join(" ／ ");
+  let gap: React.ReactNode;
+  if (g.status === "near") {
+    gap = <span className="text-muted">線と並んでいます（丸めの誤差の範囲）</span>;
+  } else if (g.status === "inside") {
+    gap = <span className="text-positive">線の内側（余裕 {n0(g.diff)} 点）</span>;
+  } else if (g.needed !== null) {
+    gap = (
+      <span className="text-accent">
+        線まで {n0(-g.diff)} 点：{g.replaces ? "3 番めを" : "あと 1 大会で"}
+        <span className="whitespace-nowrap font-semibold">{n0(g.needed)} 点以上</span>
+        {g.replaces ? "の大会に" : ""}
+      </span>
+    );
+  }
+  return (
+    <div className="mt-0.5 flex flex-wrap gap-x-3 text-[11px] leading-snug">
+      <span className="whitespace-nowrap font-mono tabular-nums text-muted">{scores}</span>
+      {gap}
     </div>
   );
 }

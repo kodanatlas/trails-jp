@@ -1,4 +1,12 @@
-import { computeRoadTo, hiddenRanks, type RankingRow, type RoadToWindow } from "./road-to";
+import {
+  computeRoadTo,
+  hiddenRanks,
+  lineStatus,
+  neededForLine,
+  type LineStatus,
+  type RankingRow,
+  type RoadToWindow,
+} from "./road-to";
 import type { RoadToKey } from "./road-to-data";
 
 // ランキングのページの「Road to（暫定）」表示用。最新（365 日）の表を期間内の上位3大会で並べ直す。
@@ -41,4 +49,29 @@ export function lineIndex(rows: readonly { rank: number }[], lineRank: number): 
     else return last;
   }
   return -1;
+}
+
+export interface RowGap {
+  /** 上位3大会の点（高い順） */
+  top: number[];
+  status: LineStatus;
+  /** 合計 − 線（整数に丸め） */
+  diff: number;
+  /** 線に並ぶのに要る獲得点（外側の人だけ） */
+  needed: number | null;
+  /** 3 大会そろっていて入れ替えになるか（false=空いている枠に入る） */
+  replaces: boolean;
+}
+
+/** 一覧の 1 行に出す、今の暫定の線との差。 */
+export function rowGap(row: RoadToRow, line: number): RowGap {
+  const top = row.event_scores.map((s) => ({ date: "", name: s.event_name, points: s.points }));
+  const n = neededForLine(top, line);
+  return {
+    top: top.map((s) => s.points),
+    status: lineStatus(row.total_points, line),
+    diff: Math.round(row.total_points - line),
+    needed: n?.points ?? null,
+    replaces: n?.replaces != null,
+  };
 }

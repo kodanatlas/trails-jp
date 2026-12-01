@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lineIndex, roadToKeyFor, toRoadToRows } from "../road-to-list";
+import { lineIndex, roadToKeyFor, rowGap, toRoadToRows } from "../road-to-list";
 import type { RankingRow } from "../road-to";
 
 const row = (rank: number, name: string, scores: [string, number][]): RankingRow & { is_active: boolean } => ({
@@ -54,5 +54,23 @@ describe("lineIndex", () => {
   it("線の下に誰もいなければ -1（線を引かない）", () => {
     expect(lineIndex([{ rank: 1 }, { rank: 2 }], 3)).toBe(-1);
     expect(lineIndex([{ rank: 5 }], 3)).toBe(-1);
+  });
+});
+
+describe("rowGap", () => {
+  const r = (pts: number[]) => ({
+    rank: 1, athlete_name: "A", club: "C", is_active: true,
+    total_points: pts.reduce((a, b) => a + b, 0),
+    event_scores: pts.map((p) => ({ event_name: "x", points: p })),
+  });
+  it("外側: 3 番めを入れ替えるのに要る点（切り上げ）", () => {
+    expect(rowGap(r([1737, 1713, 1682]), 5188)).toMatchObject({ status: "outside", diff: -56, needed: 1738, replaces: true });
+  });
+  it("2 大会だけなら空いている枠に要る点", () => {
+    expect(rowGap(r([2000, 1900]), 5188)).toMatchObject({ needed: 1288, replaces: false });
+  });
+  it("内側と丸めの範囲", () => {
+    expect(rowGap(r([2000, 2000, 1300]), 5188)).toMatchObject({ status: "inside", diff: 112, needed: null });
+    expect(rowGap(r([1730, 1730, 1727]), 5188)).toMatchObject({ status: "near", diff: -1 });
   });
 });
