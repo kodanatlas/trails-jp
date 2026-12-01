@@ -7,6 +7,8 @@ import type { JOERankingEntry } from "@/lib/scraper/rankings";
 import { FullText } from "@/components/FullText";
 import { lineIndex, roadToKeyFor, rowGap, toRoadToRows } from "@/lib/rankings/road-to-list";
 import roadToConfig from "@/data/road-to-config.json";
+import { sprintKeyFor, toSprintRows, type RoadToSprintData } from "@/lib/rankings/road-to-sprint";
+import { ForestNote, RoadToSwitch, SprintNote } from "./RoadToSwitch";
 
 interface RankingConfig {
   type: string;
@@ -72,13 +74,33 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
 
   const dataKey = `${selectedType}:${selectedClass}`;
   const roadToKey = roadToKeyFor(selectedType, selectedClass);
-  const showRoadTo = roadTo && roadToKey !== null;
+  const sprintKey = sprintKeyFor(selectedType, selectedClass);
+  const [sprintData, setSprintData] = useState<RoadToSprintData | null>(null);
+  const showForest = roadTo && roadToKey !== null;
+  const showSprint = roadTo && sprintKey !== null && sprintData !== null;
+  const showRoadTo = showForest || showSprint;
   const latest = cache[dataKey];
-  const rankings = useMemo(
-    (): JOERankingEntry[] => (!latest ? [] : showRoadTo ? toRoadToRows(latest, roadToConfig.window) : latest),
-    [latest, showRoadTo],
-  );
-  const lineRank = showRoadTo && roadToKey ? roadToConfig.lines[roadToKey].rank : null;
+  const rankings = useMemo((): JOERankingEntry[] => {
+    if (showSprint && sprintKey) return toSprintRows(sprintData.tables[sprintKey]);
+    if (!latest) return [];
+    return showForest ? toRoadToRows(latest, roadToConfig.window) : latest;
+  }, [latest, showForest, showSprint, sprintKey, sprintData]);
+  const lineRank = showForest && roadToKey
+    ? roadToConfig.lines[roadToKey].rank
+    : showSprint && sprintKey
+      ? roadToConfig.sprint.lines[sprintKey].rank
+      : null;
+  const lineName = roadToKey === "WE" || sprintKey === "SW" ? "女子" : "総合";
+
+  // スプリントの Road to の表は切り替えたときに一度だけ読む（ファイルがなければ切り替えを出さない）
+  const [sprintMissing, setSprintMissing] = useState(false);
+  useEffect(() => {
+    if (sprintKey === null || sprintData !== null || sprintMissing) return;
+    fetch("/data/road-to-sprint.json")
+      .then((r) => (r.ok ? (r.json() as Promise<RoadToSprintData>) : null))
+      .then((d) => (d ? setSprintData(d) : setSprintMissing(true)))
+      .catch(() => setSprintMissing(true));
+  }, [sprintKey, sprintData, sprintMissing]);
   const maxPoints = rankings[0]?.total_points ?? 1;
 
   const currentConfig = rankingConfigs.find((c) => c.type === selectedType);
@@ -169,12 +191,20 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
       )}
 
       {roadToKey && (
-        <RoadToSwitch
-          on={roadTo}
-          onChange={(v) => { setRoadTo(v); setExpandedRank(null); }}
-          lineLabel={`${roadToKey === "WE" ? "女子" : "総合"} ${roadToConfig.lines[roadToKey].rank} 位`}
-          finalLine={roadToConfig.lines[roadToKey].final}
-        />
+        <RoadToSwitch on={roadTo} onChange={(v) => { setRoadTo(v); setExpandedRank(null); }} optionLabel={roadToConfig.label}>
+          <ForestNote
+            lineLabel={`${lineName} ${roadToConfig.lines[roadToKey].rank} 位`}
+            finalLine={roadToConfig.lines[roadToKey].final}
+          />
+        </RoadToSwitch>
+      )}
+      {sprintKey && sprintData && (
+        <RoadToSwitch on={roadTo} onChange={(v) => { setRoadTo(v); setExpandedRank(null); }} optionLabel={sprintData.label}>
+          <SprintNote
+            lineLabel={`${lineName} ${roadToConfig.sprint.lines[sprintKey].rank} 位`}
+            fetchedAt={formatJst(sprintData.generatedAt)}
+          />
+        </RoadToSwitch>
       )}
 
       {/* Search + Filters */}
@@ -325,7 +355,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                   <div className="flex items-center gap-2 py-1.5" role="separator">
                     <div className="h-0.5 flex-1 bg-accent/70" />
                     <span className="whitespace-nowrap text-[11px] font-medium text-accent">
-                      ここまで {roadToKey === "WE" ? "女子" : "総合"} {lineRank} 位（今の暫定のボーダー）
+                      ここまで {lineName} {lineRank} 位（今の暫定のボーダー）
                     </span>
                     <div className="h-0.5 flex-1 bg-accent/70" />
                   </div>
@@ -379,57 +409,12 @@ function GapLine({ entry, line }: { entry: JOERankingEntry; line: number }) {
   );
 }
 
-function formatYmd(ymd: string): string {
-  const [y, m, d] = ymd.split("-");
-  return `${y}年${Number(m)}月${Number(d)}日`;
-}
-
-/** 最新（365 日）と Road to（全日本 E クラスの判定用）の切り替えと説明 */
-function RoadToSwitch({
-  on,
-  onChange,
-  lineLabel,
-  finalLine,
-}: {
-  on: boolean;
-  onChange: (v: boolean) => void;
-  lineLabel: string;
-  finalLine: number;
-}) {
-  const opts = [
-    { v: false, label: "最新（365 日）" },
-    { v: true, label: `${roadToConfig.label}（暫定）` },
-  ];
-  return (
-    <div className="mb-4">
-      <div className="flex flex-wrap gap-1">
-        {opts.map((o) => (
-          <button
-            key={o.label}
-            onClick={() => onChange(o.v)}
-            className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
-              on === o.v ? "bg-primary/20 text-primary" : "border border-border text-muted hover:text-foreground"
-            }`}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-      {on && (
-        <p className="mt-2 text-xs leading-relaxed text-muted">
-          全日本ミドル・ロングの E クラス出場権の判定に使うランキングの目安です。
-          {formatYmd(roadToConfig.window.start)}以降の大会の上位 3 大会の合計で並べ直しています（終わりの日は未定）。
-          区切りの線は{lineLabel}のボーダーです。シーズンの初めはボーダーが低く、毎週上がります（昨季の最終のボーダーは {finalLine.toLocaleString("ja-JP", { minimumFractionDigits: 1 })} 点）。
-          順位の番号が飛ぶのは、JOY で名前の出ない選手の分です。
-          ほかの資格は含みません。資格は
-          <a href={roadToConfig.sources.list} target="_blank" rel="noopener noreferrer" className="mx-0.5 text-primary hover:underline">
-            JOA の資格者名簿
-          </a>
-          と大会要項が正です。
-        </p>
-      )}
-    </div>
-  );
+/** ISO → JST の「M月D日」 */
+function formatJst(iso: string): string | null {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return null;
+  const j = new Date(t + 9 * 3600 * 1000);
+  return `${j.getUTCMonth() + 1}月${j.getUTCDate()}日`;
 }
 
 /** 順位変動表示 (↑3 ↓2 等) */

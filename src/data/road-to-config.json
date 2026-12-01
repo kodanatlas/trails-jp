@@ -1,15 +1,49 @@
 {
   "season": 2027,
   "label": "Road to 2027",
-  "window": { "start": "2026-09-03", "end": null },
+  "window": {
+    "start": "2026-09-03",
+    "end": null
+  },
   "windowNote": "2026年度全日本ミドル（2026-10-31）の58日前から。終わりは2027年度全日本の58日前（日程未定）",
   "lines": {
-    "ME": { "rank": 70, "final": 5317.9, "finalLabel": "Road to 2026 の最終" },
-    "WE": { "rank": 50, "final": 4007.0, "finalLabel": "Road to 2026 の最終" }
+    "ME": {
+      "rank": 70,
+      "final": 5317.9,
+      "finalLabel": "Road to 2026 の最終"
+    },
+    "WE": {
+      "rank": 50,
+      "final": 4007.0,
+      "finalLabel": "Road to 2026 の最終"
+    }
   },
   "sources": {
     "qualification": "https://www.orienteering.or.jp/archive/rule/rule_JOC_qualification_20260113.pdf",
     "ranking": "https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20250907.pdf",
     "list": "https://www.orienteering.or.jp/runner-data/e-list/"
+  },
+  "sprint": {
+    "label": "Road to 全日本スプリント2026",
+    "championshipDate": "2027-02-07",
+    "window": {
+      "start": "2025-12-12",
+      "end": "2026-12-11"
+    },
+    "windowNote": "2025年度全日本スプリント（2026-02-08）の58日前から、2026年度全日本スプリント（2027-02-07）の58日前まで",
+    "joyTypeId": 23,
+    "lines": {
+      "SO": {
+        "rank": 60,
+        "joyClassId": 93,
+        "label": "総合"
+      },
+      "SW": {
+        "rank": 30,
+        "joyClassId": 94,
+        "label": "女子"
+      }
+    },
+    "rule": "全日本大会エリートクラス出場資格規則 3.1.4（日本ランキング（エリート・スプリント）総合60位以内=ME・女子30位以内=WE）"
   }
 }

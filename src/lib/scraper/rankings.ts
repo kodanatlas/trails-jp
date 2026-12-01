@@ -89,7 +89,7 @@ export async function scrapeRanking(
   return parseRankingTable(html);
 }
 
-function parseRankingTable(html: string): JOERankingEntry[] {
+export function parseRankingTable(html: string): JOERankingEntry[] {
   const $ = cheerio.load(html);
   const entries: JOERankingEntry[] = [];
 
