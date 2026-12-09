@@ -1057,7 +1057,7 @@ const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 if (supabaseUrl && supabaseKey) {
   try {
     const now = new Date();
-    const { currentMonth, prevMonth, prevYear } = jstMonthKeys(now);
+    const { currentMonth, prevMonth, prevYear, momFloor } = jstMonthKeys(now);
 
     // 現月スナップショットを保存
     const snapshot: Record<string, { m: number; a: number; p: number }> = {};
@@ -1093,10 +1093,26 @@ if (supabaseUrl && supabaseKey) {
       const rows = await res.json() as { stats: Record<string, { m: number; a: number; p: number }> }[];
       return rows[0]?.stats ?? null;
     };
-    const [prevMonthStats, prevYearStats] = await Promise.all([
-      fetchSnapshot(prevMonth),
+    // 前月の行が無いとき（削除・ビルドが無かった月）は、前月以前でいちばん新しい月と比べる。
+    // ただし当月の 3 か月前（momFloor）より古い月とは比べない（前年同月を「12月」と誤読させない）
+    const fetchLatestUpTo = async (month: string) => {
+      const res = await fetch(
+        `${supabaseUrl}/rest/v1/club_stats_snapshot?month=lte.${month}&month=gte.${momFloor}&select=month,stats&order=month.desc&limit=1`,
+        { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } },
+      );
+      if (!res.ok) {
+        console.warn(`⚠ club_stats_snapshot fetch failed: month<=${month} HTTP ${res.status}`);
+        return null;
+      }
+      const rows = await res.json() as { month: string; stats: Record<string, { m: number; a: number; p: number }> }[];
+      return rows[0] ?? null;
+    };
+    const [prevMonthRow, prevYearStats] = await Promise.all([
+      fetchLatestUpTo(prevMonth),
       fetchSnapshot(prevYear),
     ]);
+    const prevMonthStats = prevMonthRow?.stats ?? null;
+    const momFrom = prevMonthRow && prevMonthRow.month !== prevMonth ? prevMonthRow.month : undefined;
 
     // delta算出
     for (const [name, club] of Object.entries(clubs)) {
@@ -1106,18 +1122,21 @@ if (supabaseUrl && supabaseKey) {
         memberCount: {
           mom: pm ? club.memberCount - pm.m : null,
           yoy: py ? club.memberCount - py.m : null,
+          ...(pm && momFrom ? { momFrom } : {}),
         },
         activeCount: {
           mom: pm ? club.activeCount - pm.a : null,
           yoy: py ? club.activeCount - py.a : null,
+          ...(pm && momFrom ? { momFrom } : {}),
         },
         avgPoints: {
           mom: pm ? Math.round((club.avgPoints - pm.p) * 10) / 10 : null,
           yoy: py ? Math.round((club.avgPoints - py.p) * 10) / 10 : null,
+          ...(pm && momFrom ? { momFrom } : {}),
         },
       };
     }
-    console.log(`✓ club deltas: mom=${prevMonthStats ? "yes" : "no data"}, yoy=${prevYearStats ? "yes" : "no data"}`);
+    console.log(`✓ club deltas: mom=${prevMonthStats ? (momFrom ? `yes (from ${momFrom})` : "yes") : "no data"}, yoy=${prevYearStats ? "yes" : "no data"}`);
   } catch (e) {
     console.warn("Club snapshot/delta failed:", e);
   }

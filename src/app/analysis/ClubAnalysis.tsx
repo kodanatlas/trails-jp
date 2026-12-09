@@ -6,6 +6,7 @@ import type { AthleteIndex, ClubIndex, ClubProfile, ClubMember, ClubDelta } from
 import { typeLabel } from "@/lib/analysis/utils";
 import { FullText } from "@/components/FullText";
 import { ClubDistribution } from "./DistributionCharts";
+import { momLabel } from "@/lib/analysis/snapshot-keys";
 
 type SortKey = "members" | "avgPoints" | "active";
 
@@ -370,7 +371,7 @@ function MemberRow({ member: m, onSelect }: { member: ClubMember; onSelect?: (na
 }
 
 /** 前月比/前年比のインライン表示 (例: (+2前月/+5前年)) */
-function DeltaLabel({ mom, yoy, decimal }: { mom?: number | null; yoy?: number | null; decimal?: boolean }) {
+function DeltaLabel({ mom, yoy, momFrom, decimal }: { mom?: number | null; yoy?: number | null; momFrom?: string; decimal?: boolean }) {
   if (mom == null && yoy == null) return null;
 
   const fmt = (v: number) => {
@@ -383,7 +384,7 @@ function DeltaLabel({ mom, yoy, decimal }: { mom?: number | null; yoy?: number |
   return (
     <span className="ml-0.5 font-mono text-[8px]">
       (
-      {mom != null && <><span className={color(mom)}>{fmt(mom)}</span><span className="text-muted/40">前月</span></>}
+      {mom != null && <><span className={color(mom)}>{fmt(mom)}</span><span className="text-muted/40">{momLabel(momFrom)}</span></>}
       {mom != null && yoy != null && <span className="text-muted/30">/</span>}
       {yoy != null && <><span className={color(yoy)}>{fmt(yoy)}</span><span className="text-muted/40">前年</span></>}
       )
@@ -393,10 +394,10 @@ function DeltaLabel({ mom, yoy, decimal }: { mom?: number | null; yoy?: number |
 
 function DeltaInline({ delta }: { delta?: ClubDelta }) {
   if (!delta) return null;
-  return <DeltaLabel mom={delta.mom} yoy={delta.yoy} />;
+  return <DeltaLabel mom={delta.mom} yoy={delta.yoy} momFrom={delta.momFrom} />;
 }
 
 function DeltaInlineDecimal({ delta }: { delta?: ClubDelta }) {
   if (!delta) return null;
-  return <DeltaLabel mom={delta.mom} yoy={delta.yoy} decimal />;
+  return <DeltaLabel mom={delta.mom} yoy={delta.yoy} momFrom={delta.momFrom} decimal />;
 }

@@ -70,6 +70,7 @@ export interface ClubMember {
 export interface ClubDelta {
   mom: number | null; // 前月比
   yoy: number | null; // 前年比
+  momFrom?: string; // 前月比の比較元（YYYY-MM）。前月の行が無くそれより前の月と比べたときだけ入る
 }
 
 export interface ClubProfile {
