@@ -3,6 +3,7 @@ import { Newspaper } from "lucide-react";
 import { FullText } from "@/components/FullText";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import rankingsMeta from "@/data/rankings-meta.json";
+import { FEATURE_ANNOUNCEMENTS, prepareUpdatesNews, type NewsEntry } from "@/lib/updates-news";
 
 /**
  * トップページ「更新情報」セクション（データ更新の自動フィード）。
@@ -11,17 +12,11 @@ import rankingsMeta from "@/data/rankings-meta.json";
  *  - rankings-meta.json（静的・週次ビルドのランキング更新時刻）
  *  - DB cron_log（job 別の最新成功時刻）   ← supabaseAdmin（サーバー専用）
  *  - DB lc_performances（直近反映の大会名） ← supabaseAdmin（サーバー専用）
+ *  - 新機能アナウンスの一覧と NEW の付け方は @/lib/updates-news（NEW は最新 1 件に自動で付く）
  *
  * ローカルは SECRET_KEY 失効で DB 取得が失敗する → try/catch で握りつぶし、
  * 取得できたエントリだけ表示。全滅（エントリ0件）なら return null。
  */
-
-interface NewsEntry {
-  date: Date;
-  label: string;
-  href?: string; // 機能アナウンス等のリンク（任意）
-  isNew?: boolean;
-}
 
 interface CronLogRow {
   job_name: string;
@@ -41,13 +36,13 @@ function formatJstDate(d: Date): string {
 }
 
 export async function UpdatesNews() {
-  const entries: NewsEntry[] = [];
+  const autoEntries: NewsEntry[] = [];
 
   // 1) ランキング更新（静的・週次ビルド）
   if (RANKINGS_META.generatedAt) {
     const d = new Date(RANKINGS_META.generatedAt);
     if (!isNaN(d.getTime())) {
-      entries.push({ date: d, label: "ランキングを更新" });
+      autoEntries.push({ date: d, label: "ランキングを更新" });
     }
   }
 
@@ -89,7 +84,7 @@ export async function UpdatesNews() {
   // cron 由来エントリを構築
   const lapcenter = latestByJob.get("sync-lapcenter");
   if (lapcenter) {
-    entries.push({
+    autoEntries.push({
       date: lapcenter,
       label: latestEventName
         ? `『${latestEventName}』ほかの成績（巡航速度・ミス率）を反映`
@@ -98,53 +93,19 @@ export async function UpdatesNews() {
   }
   const syncEntries = latestByJob.get("sync-entries");
   if (syncEntries) {
-    entries.push({ date: syncEntries, label: "エントリー情報を更新" });
+    autoEntries.push({ date: syncEntries, label: "エントリー情報を更新" });
   }
   const syncEvents = latestByJob.get("sync-events");
   if (syncEvents) {
-    entries.push({ date: syncEvents, label: "イベント情報を更新" });
+    autoEntries.push({ date: syncEvents, label: "イベント情報を更新" });
   }
 
-  // 新機能アナウンス（静的）。データ更新フィードに新機能のお知らせを加える。
-  entries.push(
-    {
-      date: new Date("2026-12-01T00:00:00+09:00"),
-      label: "新機能『E クラス出場権のボーダー』を追加 — 全日本ミドル・ロングとスプリントの Road to の順位と、ボーダーまであと何点かをランキングで表示",
-      href: "/rankings?type=elite_forest&class=M21E&view=roadto",
-      isNew: true,
-    },
-    {
-      date: new Date("2026-11-27T00:00:00+09:00"),
-      label: "新機能『ルーキーリーグ』を追加 — 競技 2 年目までの選手を B クラスの成績で順位付け（大学・中高・一般）",
-      href: "/rankings?tab=rookie",
-    },
-    {
-      date: new Date("2026-09-30T00:00:00+09:00"),
-      label: "『ミスの傾向』のセルから根拠のレッグを表示 — 割合の元になったレースとレッグを確認し、結果分析の該当レッグへ移動",
-      href: "/analysis",
-    },
-    {
-      date: new Date("2026-07-07T00:00:00+09:00"),
-      label: "新機能『ミスの傾向』を追加 — どの局面・どの長さのレッグでミスが出やすいかを全キャリアから分析",
-      href: "/analysis",
-    },
-    {
-      date: new Date("2026-07-06T00:00:00+09:00"),
-      label: "結果分析に『順位が動いたレッグ』を追加・選手ページに固定URL（/a/選手名）を導入",
-      href: "/results",
-    },
-    {
-      date: new Date("2026-06-29T00:00:00+09:00"),
-      label: "新機能『結果分析』を追加 — LapCenter のスプリットからレッグ別タイム分析",
-      href: "/results",
-    },
-  );
+  // 新機能アナウンス（静的・@/lib/updates-news）を加え、日付降順に並べる。
+  // NEW はアナウンスのうち最新の 1 件だけに自動で付く。
+  const entries = prepareUpdatesNews(autoEntries, FEATURE_ANNOUNCEMENTS);
 
   // エントリ0件ならセクションごと非表示
   if (entries.length === 0) return null;
-
-  // 日付降順
-  entries.sort((a, b) => b.date.getTime() - a.date.getTime());
 
   return (
     <section className="border-b border-border py-12 sm:py-16">
