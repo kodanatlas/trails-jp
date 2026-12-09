@@ -203,9 +203,10 @@ function ClubCard({
         <div className="min-w-0 flex-1">
           <FullText as="p" className="truncate text-sm font-semibold">{club.name}</FullText>
           <p className="text-[10px] text-muted">
-            {club.memberCount}名<DeltaInline delta={club.delta?.memberCount} />
-            {" · アクティブ "}
-            {club.activeCount}名<DeltaInline delta={club.delta?.activeCount} />
+            {/* 「人数（増減）」と「アクティブ 人数（増減）」をそれぞれひとかたまりで折り返す */}
+            <span className="whitespace-nowrap">{club.memberCount}名<DeltaInline delta={club.delta?.memberCount} /></span>
+            {" · "}
+            <span className="whitespace-nowrap">アクティブ {club.activeCount}名<DeltaInline delta={club.delta?.activeCount} /></span>
           </p>
         </div>
 
@@ -370,7 +371,7 @@ function MemberRow({ member: m, onSelect }: { member: ClubMember; onSelect?: (na
   );
 }
 
-/** 前月比/前年比のインライン表示 (例: (+2前月/+5前年)) */
+/** 前月比/前年比のインライン表示 (例: (前月比 +2 / 前年比 +5))。ラベルを先に置き、数字と月がつながって読めないようにする */
 function DeltaLabel({ mom, yoy, momFrom, decimal }: { mom?: number | null; yoy?: number | null; momFrom?: string; decimal?: boolean }) {
   if (mom == null && yoy == null) return null;
 
@@ -382,11 +383,11 @@ function DeltaLabel({ mom, yoy, momFrom, decimal }: { mom?: number | null; yoy?:
     v > 0 ? "text-green-400" : v < 0 ? "text-red-400" : "text-muted/50";
 
   return (
-    <span className="ml-0.5 font-mono text-[8px]">
+    <span className="ml-1 whitespace-nowrap font-mono text-[8px]">
       (
-      {mom != null && <><span className={color(mom)}>{fmt(mom)}</span><span className="text-muted/40">{momLabel(momFrom)}</span></>}
-      {mom != null && yoy != null && <span className="text-muted/30">/</span>}
-      {yoy != null && <><span className={color(yoy)}>{fmt(yoy)}</span><span className="text-muted/40">前年</span></>}
+      {mom != null && <><span className="text-muted/50">{momLabel(momFrom)}比 </span><span className={color(mom)}>{fmt(mom)}</span></>}
+      {mom != null && yoy != null && <span className="text-muted/30"> / </span>}
+      {yoy != null && <><span className="text-muted/50">前年比 </span><span className={color(yoy)}>{fmt(yoy)}</span></>}
       )
     </span>
   );

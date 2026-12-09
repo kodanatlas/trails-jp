@@ -243,10 +243,10 @@ function RecentMovement({ profile }: { profile: AthleteProfile }) {
         </span>
         <span className="text-sm">
           <span className="font-bold">{primary.rank.toLocaleString()}位</span>
-          <span className={`ml-1.5 font-mono text-xs font-bold ${flat ? "text-muted" : up ? "text-green-400" : "text-accent"}`}>
+          <span className="ml-1.5 text-xs text-muted">{label}</span>
+          <span className={`ml-1 font-mono text-xs font-bold ${flat ? "text-muted" : up ? "text-green-400" : "text-accent"}`}>
             {flat ? "±0" : `${up ? "↑" : "↓"}${Math.abs(rankDelta).toLocaleString()}`}
           </span>
-          <span className="ml-0.5 text-xs text-muted">{label}</span>
         </span>
         {ptsDelta != null && ptsDelta !== 0 && (
           <span className="text-xs text-muted">

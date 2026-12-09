@@ -444,6 +444,7 @@ function PointsDelta({ delta }: { delta?: { mom: number | null; yoy: number | nu
 
   const fmt = (v: number) => {
     const s = Math.abs(v).toFixed(1);
+    if (s === "0.0") return "±0"; // 0 を「-0.0」と出さない
     return v > 0 ? `+${s}` : `-${s}`;
   };
   const color = (v: number) =>
@@ -452,9 +453,13 @@ function PointsDelta({ delta }: { delta?: { mom: number | null; yoy: number | nu
   return (
     <span className="text-[8px] font-mono tabular-nums">
       {mom != null && (
-        <span className={color(mom)} title={`${momLabel(momFrom)}比`}>
-          {fmt(mom)}
-          <span className="text-muted/40">{momFrom ? momLabel(momFrom) : "月"}</span>
+        <span className={`whitespace-nowrap ${color(mom)}`} title={`${momLabel(momFrom)}比`}>
+          {momFrom ? (
+            // 「+21.810月」と読めないよう、前月以外と比べたときはラベルを先に置く
+            <><span className="text-muted/40">{momLabel(momFrom)}比 </span>{fmt(mom)}</>
+          ) : (
+            <>{fmt(mom)}<span className="text-muted/40">月</span></>
+          )}
         </span>
       )}
       {mom != null && yoy != null && <span className="text-muted/30"> </span>}
