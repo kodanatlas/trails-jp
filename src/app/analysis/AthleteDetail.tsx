@@ -26,6 +26,7 @@ import { CrossRaceCard } from "./CrossRaceCard";
 import { LegFingerprintCard, loadLegFingerprint } from "./LegFingerprintCard";
 import { FullText } from "@/components/FullText";
 import { computeAdjustedTop3, fillPoint, poolEvents } from "@/lib/analysis/adjusted-points";
+import { momLabel } from "@/lib/analysis/snapshot-keys";
 
 interface Props {
   summary: AthleteSummary;
@@ -227,7 +228,7 @@ function RecentMovement({ profile }: { profile: AthleteProfile }) {
   // 主戦＝デルタを持つ中で最上位（rank 最小）
   const primary = withDelta.reduce((best, r) => (r.rank < best.rank ? r : best));
   const isWow = primary.rankDelta?.wow != null;
-  const label = isWow ? "先週比" : "前月比";
+  const label = isWow ? "先週比" : `${momLabel(primary.rankDelta?.momFrom)}比`;
   const rankDelta = rankVal(primary)!;
   const ptsDelta = isWow ? primary.pointsDelta?.wow ?? null : primary.pointsDelta?.mom ?? null;
   const isSprint = primary.type.includes("sprint");

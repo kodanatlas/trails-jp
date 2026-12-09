@@ -11,6 +11,7 @@ import { ForestDiff, ForestNote, RoadToSwitch, SprintDiff, SprintNote } from "./
 import { BorderJump, BorderSeparator, GapLine } from "./RoadToParts";
 import { useRoadToTable } from "./useRoadToTable";
 import { normalizeNameKey } from "@/lib/name-key";
+import { momLabel } from "@/lib/analysis/snapshot-keys";
 
 interface RankingConfig {
   type: string;
@@ -424,21 +425,21 @@ function formatJst(iso: string): string | null {
 }
 
 /** 順位変動表示 (↑3 ↓2 等) */
-function RankDelta({ delta }: { delta?: { mom: number | null; yoy: number | null } }) {
+function RankDelta({ delta }: { delta?: { mom: number | null; yoy: number | null; momFrom?: string } }) {
   if (!delta) return null;
   const v = delta.mom ?? delta.yoy;
   if (v == null || v === 0) return null;
   return (
-    <span className={`text-[9px] font-mono font-bold tabular-nums ${v > 0 ? "text-positive" : "text-negative"}`} title={`前月比: ${delta.mom ?? "—"} / 前年比: ${delta.yoy ?? "—"}`}>
+    <span className={`text-[9px] font-mono font-bold tabular-nums ${v > 0 ? "text-positive" : "text-negative"}`} title={`${momLabel(delta.momFrom)}比: ${delta.mom ?? "—"} / 前年比: ${delta.yoy ?? "—"}`}>
       {v > 0 ? `↑${v}` : `↓${Math.abs(v)}`}
     </span>
   );
 }
 
 /** ポイント変動表示 */
-function PointsDelta({ delta }: { delta?: { mom: number | null; yoy: number | null } }) {
+function PointsDelta({ delta }: { delta?: { mom: number | null; yoy: number | null; momFrom?: string } }) {
   if (!delta) return null;
-  const { mom, yoy } = delta;
+  const { mom, yoy, momFrom } = delta;
   if (mom == null && yoy == null) return null;
 
   const fmt = (v: number) => {
@@ -451,9 +452,9 @@ function PointsDelta({ delta }: { delta?: { mom: number | null; yoy: number | nu
   return (
     <span className="text-[8px] font-mono tabular-nums">
       {mom != null && (
-        <span className={color(mom)} title="前月比">
+        <span className={color(mom)} title={`${momLabel(momFrom)}比`}>
           {fmt(mom)}
-          <span className="text-muted/40">月</span>
+          <span className="text-muted/40">{momFrom ? momLabel(momFrom) : "月"}</span>
         </span>
       )}
       {mom != null && yoy != null && <span className="text-muted/30"> </span>}

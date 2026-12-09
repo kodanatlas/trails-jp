@@ -19,6 +19,7 @@ export interface RankDelta {
   mom: number | null;
   yoy: number | null;
   wow?: number | null;
+  momFrom?: string; // 前月比の比較元（YYYY-MM）。前月の行が無くそれより前の月と比べたときだけ入る
 }
 
 /** 完全なランキング出現情報 (詳細ロード時) */

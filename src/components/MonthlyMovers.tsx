@@ -2,6 +2,7 @@ import Link from "@/components/AppLink";
 import { TrendingUp, ArrowRight } from "lucide-react";
 import { FullText } from "@/components/FullText";
 import moversJson from "@/data/movers.json";
+import { momLabel } from "@/lib/analysis/snapshot-keys";
 
 /** movers.json のスキーマ（basis=wow なら先週比・mom なら前月比の順位上昇 top） */
 interface MoverItem {
@@ -18,6 +19,7 @@ interface MoverItem {
 interface MoversData {
   generatedAtJst: string;
   basis?: "wow" | "mom";
+  momFrom?: string; // basis=mom で前月の行が無く前の月と比べたとき（YYYY-MM）
   items: MoverItem[];
 }
 
@@ -33,7 +35,7 @@ export function MonthlyMovers() {
 
   const isWow = movers.basis === "wow";
   const title = isWow ? "今週の急上昇" : "今月の急上昇";
-  const badge = isWow ? "先週比" : "前月比";
+  const badge = isWow ? "先週比" : `${momLabel(movers.momFrom)}比`;
 
   return (
     <section className="border-b border-border py-12 sm:py-16">

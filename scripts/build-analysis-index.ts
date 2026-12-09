@@ -1149,7 +1149,7 @@ if (supabaseUrl && supabaseKey) {
 if (supabaseUrl && supabaseKey) {
   try {
     const now = new Date();
-    const { currentMonth, prevMonth, prevYear } = jstMonthKeys(now);
+    const { currentMonth, prevMonth, prevYear, momFloor } = jstMonthKeys(now);
     // 週キー = その週の月曜日（YYYY-MM-DD・曖昧さなく整列可能）。先週比(wow)用。
     const mondayOf = (d: Date): string => {
       // ビルド環境は UTC。JST の日付で週を決める
@@ -1201,8 +1201,25 @@ if (supabaseUrl && supabaseKey) {
       console.log(`✓ ranking_snapshot_weekly ${week}: ${rows.length} rows`);
       return new Map(rows.map((r) => [r.file_key, r.stats]));
     };
+    // 前月の行が無いとき（削除・ビルドが無かった月）は、前月以前で 3 か月前（momFloor）までの最新の月と比べる
+    const findMomMonth = async (): Promise<string | null> => {
+      const res = await fetch(
+        `${supabaseUrl}/rest/v1/ranking_snapshot?month=lte.${prevMonth}&month=gte.${momFloor}&select=month&order=month.desc&limit=1`,
+        { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } },
+      );
+      if (!res.ok) {
+        // 探せないときは従来どおり前月の行を直接読む（問い合わせ 1 本の失敗で前月比を全部消さない）
+        console.warn(`⚠ ranking_snapshot month lookup failed: HTTP ${res.status}（${prevMonth} を直接読む）`);
+        return prevMonth;
+      }
+      const rows = await res.json() as { month: string }[];
+      return rows[0]?.month ?? null;
+    };
+    const momMonth = await findMomMonth();
+    const momFrom = momMonth && momMonth !== prevMonth ? momMonth : undefined;
+    if (momFrom) console.log(`✓ ranking mom: ${prevMonth} の行が無いため ${momFrom} と比較`);
     const [pmMonthMap, pyMonthMap, pwWeekMap] = await Promise.all([
-      fetchMonthSnapshots(prevMonth),
+      momMonth ? fetchMonthSnapshots(momMonth) : Promise.resolve(null),
       fetchMonthSnapshots(prevYear),
       fetchWeekSnapshots(prevWeek),
     ]);
@@ -1258,6 +1275,7 @@ if (supabaseUrl && supabaseKey) {
             mom: momR,
             yoy: py ? py.r - e.rank : null,
             wow: wowR,
+            ...(pm && momFrom ? { momFrom } : {}),
           };
           const momP = pm ? Math.round((e.total_points - pm.p) * 10) / 10 : null;
           const wowP = pw ? Math.round((e.total_points - pw.p) * 10) / 10 : null;
@@ -1265,6 +1283,7 @@ if (supabaseUrl && supabaseKey) {
             mom: momP,
             yoy: py ? Math.round((e.total_points - py.p) * 10) / 10 : null,
             wow: wowP,
+            ...(pm && momFrom ? { momFrom } : {}),
           };
           deltaCount++;
           // 順位が上がった現役選手を movers 候補へ。無差別/Open の包括カテゴリは母集団が巨大で
@@ -1355,7 +1374,7 @@ if (supabaseUrl && supabaseKey) {
     if (moverItems.length > 0) {
       fs.writeFileSync(
         path.resolve(__dirname, "../src/data/movers.json"),
-        JSON.stringify({ generatedAtJst: jstNowLabel() + " JST", basis, items: moverItems }, null, 2) + "\n",
+        JSON.stringify({ generatedAtJst: jstNowLabel() + " JST", basis, ...(basis === "mom" && momFrom ? { momFrom } : {}), items: moverItems }, null, 2) + "\n",
       );
       console.log(`✓ movers.json: ${moverItems.length} items (basis=${basis})`);
     } else {

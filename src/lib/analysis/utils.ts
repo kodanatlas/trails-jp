@@ -61,8 +61,8 @@ export async function loadAthleteDetail(
         });
 
         // delta はビルド時に付与される任意フィールド（前月/前年スナップショット存在時のみ）
-        const rankDelta = (entry as { rank_delta?: { mom: number | null; yoy: number | null } }).rank_delta;
-        const pointsDelta = (entry as { points_delta?: { mom: number | null; yoy: number | null } }).points_delta;
+        const rankDelta = (entry as { rank_delta?: { mom: number | null; yoy: number | null; momFrom?: string } }).rank_delta;
+        const pointsDelta = (entry as { points_delta?: { mom: number | null; yoy: number | null; momFrom?: string } }).points_delta;
         rankings.push({
           type,
           className,
