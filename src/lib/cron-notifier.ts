@@ -120,8 +120,26 @@ export async function notifyCronError(
 }
 
 /**
+ * 本人宛にメールで送る warning の種類（signature の先頭一致）。2026-12-10 本人指示
+ * 「対応できるアクションがない通知は止めたい」により、本人の操作が要るものだけに絞った。
+ * - watchdog_silent: cron が丸ごと動いていない（Vercel の停止・上限など本人の操作が要りうる）
+ * - stale_entry_index: sync-entries が実行ごと飛ばされている（cron 停止の一種。cron_log には残らない）
+ * - watchdog_check_failed: 見張り自体が DB を読めない（cron_log には残らない）
+ * それ以外の warning（突合漏れ・空日付の急増・取りこぼし・索引の後退ブロック等）はメールにせず、
+ * 各ジョブの cron_log の result と /admin/cron-status に残し、trails セッションが拾って対応する。
+ * error（ジョブの失敗）は従来どおり全部メールで送る。
+ */
+export const EMAIL_WARNING_SIGNATURES = ["watchdog_silent", "stale_entry_index", "watchdog_check_failed"] as const;
+
+/** この warning を本人宛メールで送るか */
+export function shouldEmailWarning(signature: string): boolean {
+  return EMAIL_WARNING_SIGNATURES.some((s) => signature === s || signature.startsWith(`${s}:`));
+}
+
+/**
  * 異常兆候（warning）通知。ジョブ自体は success でも、空date急増・取りこぼし等を検知したら呼ぶ。
  * signature は警告の種類を表す安定文字列（例: "high_empty_dates"）。件数等の変動値は含めない方がデダブが効く。
+ * メールで送るのは EMAIL_WARNING_SIGNATURES に載っている種類だけ。ほかはログに残すだけ。
  */
 export async function notifyCronWarning(
   jobName: string,
@@ -129,5 +147,9 @@ export async function notifyCronWarning(
   result: unknown,
   durationMs: number,
 ): Promise<void> {
+  if (!shouldEmailWarning(signature)) {
+    console.warn(`notifyCron(warning) not emailed: ${jobName} ${signature.slice(0, 200)}`);
+    return;
+  }
   await sendCronNotification(jobName, "warning", signature, result, durationMs);
 }
