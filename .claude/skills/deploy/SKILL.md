@@ -4,21 +4,23 @@ description: trails.jp をVercelにデプロイする
 
 # デプロイ手順
 
-## 本番デプロイ
+## 本番デプロイは push（自動）
 
-Vercel Git Integration が不安定なため、手動デプロイを使用:
+`main` への push で Vercel Git Integration が本番へ自動デプロイする。手動デプロイ（CLI からの本番反映）はしない。
 
-```bash
-cd /mnt/c/Users/user/Downloads/trails_jp
-npx vercel --prod
-```
+1. push の前に `verify` スキルの確認を通す
+2. `git push origin main`
+3. `verify` スキルの「push の後」で本番を確かめる
 
-## 自動デプロイ
+force push・履歴の書き換えは本人の承認が要る。
 
-- 水曜 03:00 JST に Cron が Vercel Deployments API で自動再デプロイ
-- ビルド時に JOY ランキングを最新取得
+## push 以外の再デプロイ（自動）
+
+日次 cron の sync-events（19:07 JST）が Deploy Hook（`VERCEL_DEPLOY_HOOK`）を呼ぶ。水曜は毎週、ほかの日は JOY ランキングの更新を検知したとき（`src/lib/rankings/deploy-trigger.ts`）。ビルド時に JOY ランキングを最新取得する。
 
 ## DBマイグレーション適用
+
+既存の表の変更・データ削除は本人の承認が要る。
 
 ```bash
 cd ~/projects/trails_jp
