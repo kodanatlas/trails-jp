@@ -30,6 +30,8 @@ git status -s                                   # 意図しないファイルが
 
 ### 画面
 
+画面を変えるときは、先に `docs/DESIGN.md` を読み、スマホ幅（390px）も確認する。
+
 ```bash
 npx next start -p 3123 &
 sleep 5
