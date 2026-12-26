@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import Link from "@/components/AppLink";
-import { CalendarDays, MapPin, ChevronLeft, ChevronRight, ChevronDown, ExternalLink, Search, Bell, BarChart3, ListChecks, Users, Loader2, Route } from "lucide-react";
+import { MapPin, ChevronLeft, ChevronRight, ChevronDown, ExternalLink, Search, Bell, BarChart3, ListChecks, Users, Loader2, Route } from "lucide-react";
 import type { JOEEvent } from "@/lib/scraper/events";
 import type { EntryListResult } from "@/lib/scraper/entries";
 import { FullText } from "@/components/FullText";
@@ -42,6 +42,20 @@ function canShowEntries(e: EventListItem): boolean {
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - ENTRY_LIST_RECENT_DAYS);
   return e.date >= cutoff.toISOString().slice(0, 10);
+}
+
+/** 行の右に並べる操作。スマホは 44px 角（アイコンの下に短い名前）、PC は横並び */
+const ACTION_CLASS =
+  "flex h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-lg border px-1 text-[11px] leading-none transition-colors sm:h-8 sm:flex-row sm:gap-1 sm:px-3 sm:text-xs";
+
+/** 日付順に並んだ一覧を、開始日ごとにまとめる */
+function groupByDate(list: EventListItem[]): { date: string; events: EventListItem[] }[] {
+  return list.reduce<{ date: string; events: EventListItem[] }[]>((groups, event) => {
+    const last = groups[groups.length - 1];
+    return last && last.date === event.date
+      ? [...groups.slice(0, -1), { date: last.date, events: [...last.events, event] }]
+      : [...groups, { date: event.date, events: [event] }];
+  }, []);
 }
 
 type EntryState = EntryListResult | "loading" | "error" | undefined;
@@ -214,6 +228,12 @@ export function EventList({ events }: EventListProps) {
     return `${m}/${day}(${dow})`;
   };
 
+  /** 見出しの日付。今年でない年は年も出す */
+  const formatGroupDate = (d: string) => {
+    const year = new Date(d).getFullYear();
+    return year === new Date().getFullYear() ? formatDate(d) : `${year}年 ${formatDate(d)}`;
+  };
+
   return (
     <div>
       {/* Controls */}
@@ -277,106 +297,110 @@ export function EventList({ events }: EventListProps) {
       <p className="mb-3 text-xs text-muted">{filtered.length} 件のイベント</p>
 
       {viewMode === "list" ? (
-        <div className="space-y-2">
-          {filtered.slice(0, visibleCount).map((event) => {
-            const entry = ENTRY_STYLES[event.entry_status];
-            return (
-              <div
-                key={event.joe_event_id}
-                className="overflow-hidden rounded-lg border border-border bg-card transition-all hover:border-primary/30"
-              >
-                <div className="flex items-center gap-4 p-4 transition-colors hover:bg-card-hover">
-                {/* Date */}
-                <div className="hidden w-16 flex-shrink-0 text-center sm:block">
-                  <div className="text-lg font-bold text-primary">
-                    {new Date(event.date).getMonth() + 1}/{new Date(event.date).getDate()}
-                  </div>
-                  <div className="text-[11px] text-muted">
-                    {["日", "月", "火", "水", "木", "金", "土"][new Date(event.date).getDay()]}曜日
-                  </div>
-                </div>
+        <div className="space-y-3">
+          {groupByDate(filtered.slice(0, visibleCount)).map((group) => (
+            <section key={group.date}>
+              <h2 className="mb-1 text-xs font-bold text-foreground">{formatGroupDate(group.date)}</h2>
+              <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+                {group.events.map((event) => {
+                  const entry = ENTRY_STYLES[event.entry_status];
+                  const hasEntries = canShowEntries(event);
+                  const entriesOpen = openEntryEvents.has(event.joe_event_id);
+                  const entryState = entryCache[event.joe_event_id];
+                  const total = entryState && entryState !== "loading" && entryState !== "error" ? entryState.total : null;
+                  return (
+                    <div key={event.joe_event_id}>
+                      <div className="flex items-center gap-2 px-3 py-2 transition-colors hover:bg-card-hover sm:px-4">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="break-words text-sm font-semibold leading-snug">{event.name}</h3>
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
+                            {event.recently_updated && (
+                              <span className="inline-flex items-center gap-0.5 rounded bg-warning/15 px-1.5 py-0.5 font-medium text-warning">
+                                <Bell className="h-2.5 w-2.5" />
+                                {event.update_label || "更新"}
+                              </span>
+                            )}
+                            {entry.label && (
+                              <span className={`rounded px-1.5 py-0.5 font-medium ${entry.bg} ${entry.text}`}>{entry.label}</span>
+                            )}
+                            {event.tags.map((tag) => (
+                              <span key={tag} className="rounded bg-tag px-1.5 py-0.5">{tag}</span>
+                            ))}
+                            {event.end_date && <span>〜 {formatDate(event.end_date)}</span>}
+                            {event.prefecture && (
+                              <span className="flex items-center gap-0.5">
+                                <MapPin className="h-3 w-3 flex-shrink-0" />
+                                {event.prefecture}
+                              </span>
+                            )}
+                          </div>
+                        </div>
 
-                {/* Content */}
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {event.recently_updated && (
-                      <span className="inline-flex items-center gap-0.5 rounded bg-warning/15 px-2 py-0.5 text-[11px] font-medium text-warning">
-                        <Bell className="h-2.5 w-2.5" />
-                        {event.update_label || "更新"}
-                      </span>
-                    )}
-                    {event.tags.map((tag) => (
-                      <span key={tag} className="rounded bg-tag px-2 py-0.5 text-[11px] text-muted">
-                        {tag}
-                      </span>
-                    ))}
-                    {entry.label && (
-                      <span className={`rounded px-2 py-0.5 text-[11px] font-medium ${entry.bg} ${entry.text}`}>
-                        {entry.label}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-1.5 text-sm font-semibold">{event.name}</h3>
-                  <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted">
-                    <span className="flex items-center gap-1 sm:hidden">
-                      <CalendarDays className="h-3 w-3" />
-                      {formatDate(event.date)}
-                      {event.end_date ? ` 〜 ${formatDate(event.end_date)}` : ""}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="h-3 w-3" />
-                      {event.prefecture}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Links */}
-                <div className="flex flex-shrink-0 flex-col gap-1">
-                  <a
-                    href={event.joe_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg sm:min-h-0 sm:justify-start border border-border px-3 py-1.5 text-xs text-muted transition-colors hover:border-primary/30 hover:text-primary"
-                  >
-                    <ExternalLink className="h-3 w-3" />
-                    <span className="hidden sm:inline">JOY</span>
-                  </a>
-                  {event.lapcenter_url && (
-                    <a
-                      href={event.lapcenter_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg sm:min-h-0 sm:justify-start border border-border px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent/30 hover:text-accent"
-                    >
-                      <BarChart3 className="h-3 w-3" />
-                      <span className="hidden sm:inline">Lap Center</span>
-                    </a>
-                  )}
-                  {event.lapcenter_event_id != null && (
-                    <Link
-                      href={`/results/${event.lapcenter_event_id}`}
-                      className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg sm:min-h-0 sm:justify-start border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
-                    >
-                      <Route className="h-3 w-3" />
-                      <span className="hidden sm:inline">結果分析</span>
-                    </Link>
-                  )}
-                </div>
-                </div>
-                {canShowEntries(event) && (
-                  <EventEntries
-                    eventId={event.joe_event_id}
-                    isOpen={openEntryEvents.has(event.joe_event_id)}
-                    state={entryCache[event.joe_event_id]}
-                    openTeams={openTeams}
-                    onToggle={toggleEntry}
-                    onRetry={loadEntries}
-                    onToggleTeam={toggleTeam}
-                  />
-                )}
+                        <div className="flex max-w-[9rem] flex-shrink-0 flex-wrap justify-end gap-1 sm:max-w-none">
+                          {hasEntries && (
+                            <button
+                              type="button"
+                              onClick={() => toggleEntry(event.joe_event_id)}
+                              aria-expanded={entriesOpen}
+                              aria-label={`${event.name} のエントリーリスト`}
+                              className={`${ACTION_CLASS} border-border ${entriesOpen ? "bg-card-hover text-foreground" : "text-muted"} hover:text-foreground`}
+                            >
+                              <ListChecks className="h-3.5 w-3.5" />
+                              <span className="sm:hidden">{total === null ? "エントリー" : `${total}人`}</span>
+                              <span className="hidden sm:inline">
+                                エントリーリスト{total !== null && ` ${total}人`}
+                              </span>
+                              <ChevronDown className={`hidden h-3.5 w-3.5 transition-transform sm:block ${entriesOpen ? "rotate-180" : ""}`} />
+                            </button>
+                          )}
+                          <a
+                            href={event.joe_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`${ACTION_CLASS} border-border text-muted hover:border-primary/30 hover:text-primary`}
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            JOY
+                          </a>
+                          {event.lapcenter_url && (
+                            <a
+                              href={event.lapcenter_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`${ACTION_CLASS} border-border text-muted hover:border-accent/30 hover:text-accent`}
+                            >
+                              <BarChart3 className="h-3.5 w-3.5" />
+                              <span className="sm:hidden">Lap</span>
+                              <span className="hidden sm:inline">Lap Center</span>
+                            </a>
+                          )}
+                          {event.lapcenter_event_id != null && (
+                            <Link
+                              href={`/results/${event.lapcenter_event_id}`}
+                              className={`${ACTION_CLASS} border-primary/40 bg-primary/10 font-medium text-primary hover:bg-primary/20`}
+                            >
+                              <Route className="h-3.5 w-3.5" />
+                              <span className="sm:hidden">分析</span>
+                              <span className="hidden sm:inline">結果分析</span>
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                      {hasEntries && entriesOpen && (
+                        <EventEntries
+                          eventId={event.joe_event_id}
+                          state={entryState}
+                          openTeams={openTeams}
+                          onRetry={loadEntries}
+                          onToggleTeam={toggleTeam}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
+            </section>
+          ))}
           {hasMore && (
             <button
               ref={loadMoreRef}
@@ -467,35 +491,18 @@ export function EventList({ events }: EventListProps) {
 
 interface EventEntriesProps {
   eventId: number;
-  isOpen: boolean;
   state: EntryState;
   openTeams: Set<string>;
-  onToggle: (eventId: number) => void;
   onRetry: (eventId: number) => void;
   onToggleTeam: (eventId: number, affiliation: string) => void;
 }
 
-/** イベントカードに付随するエントリーリスト（所属一覧 → エントリー者の2段アコーディオン） */
-function EventEntries({ eventId, isOpen, state, openTeams, onToggle, onRetry, onToggleTeam }: EventEntriesProps) {
+/** イベントの行の下に出すエントリーリスト（所属一覧 → エントリー者の2段アコーディオン） */
+function EventEntries({ eventId, state, openTeams, onRetry, onToggleTeam }: EventEntriesProps) {
   const loaded = state && state !== "loading" && state !== "error" ? state : null;
 
   return (
-    <div className="border-t border-border">
-      <button
-        onClick={() => onToggle(eventId)}
-        className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-xs font-medium text-muted transition-colors hover:bg-card-hover hover:text-foreground"
-        aria-expanded={isOpen}
-      >
-        <span className="flex items-center gap-1.5">
-          <ListChecks className="h-3.5 w-3.5" />
-          エントリーリスト
-          {loaded && <span className="font-semibold text-accent">{loaded.total}人</span>}
-        </span>
-        <ChevronDown className={`h-4 w-4 flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
-      </button>
-
-      {isOpen && (
-        <div className="px-4 pb-3">
+        <div className="border-t border-border px-4 py-1 pb-3">
           {state === "loading" && (
             <p className="flex items-center gap-1.5 py-3 text-xs text-muted">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -561,7 +568,5 @@ function EventEntries({ eventId, isOpen, state, openTeams, onToggle, onRetry, on
             </div>
           )}
         </div>
-      )}
-    </div>
   );
 }
