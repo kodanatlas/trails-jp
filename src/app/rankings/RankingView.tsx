@@ -24,6 +24,9 @@ interface RankingViewProps {
   rankingConfigs: RankingConfig[];
 }
 
+/** 一度に描く人数。全員（1,500 人超）を一度に描くと、スマホで縦が約 94,000px になる */
+const PAGE_SIZE = 100;
+
 function RankBadge({ rank }: { rank: number }) {
   // 上位3のみ tier 色、それ以外は muted な mono アンカー（装飾でなく序列を読ませる）
   const tier =
@@ -162,6 +165,15 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
   const linePoints = border?.kind === "line" ? border.points : null;
   const rowKey = (e: JOERankingEntry) => `${e.rank}:${e.athlete_name}`;
 
+  // 表示する人数。表・検索・絞り込みを変えたら先頭の 100 人に戻す
+  const listKey = `${dataKey}:${showRoadTo}:${hideInactive}:${searchQuery}`;
+  const [shown, setShown] = useState({ key: listKey, count: PAGE_SIZE });
+  const requested = shown.key === listKey ? shown.count : PAGE_SIZE;
+  // 選手ページから示された行と、ボーダーの区切りは、必ず描く範囲に入れる
+  const focusAt = focusName ? filtered.findIndex((e) => normalizeNameKey(e.athlete_name) === focusName) : -1;
+  const visibleCount = Math.max(requested, focusAt + 10, lineAt + 10);
+  const rest = filtered.length - visibleCount;
+
   return (
     <div>
       {/* Ranking Type Tabs */}
@@ -272,6 +284,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
             <p className="text-xs text-muted">
               {filtered.length} 人
               {rankings.length !== filtered.length && ` / 全 ${rankings.length} 人`}
+              {rest > 0 && `（${visibleCount} 人を表示中）`}
             </p>
             {focus && focusState === "missing" && (
               <span className="w-full text-xs text-muted">
@@ -293,7 +306,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
           </div>
 
           <div className="divide-y divide-border">
-            {filtered.map((entry, idx) => (
+            {filtered.slice(0, visibleCount).map((entry, idx) => (
               <div
                 key={`${dataKey}:${showRoadTo ? "r" : "l"}:${rowKey(entry)}`}
                 data-athlete={normalizeNameKey(entry.athlete_name)}
@@ -397,6 +410,23 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                 )}
               </div>
             ))}
+
+            {rest > 0 && (
+              <div className="flex gap-2 pt-3">
+                <button
+                  onClick={() => setShown({ key: listKey, count: visibleCount + PAGE_SIZE })}
+                  className="min-h-11 flex-1 rounded-lg border border-border bg-card text-sm font-medium transition-colors hover:border-primary/30 hover:bg-card-hover"
+                >
+                  次の {Math.min(PAGE_SIZE, rest)} 人を表示
+                </button>
+                <button
+                  onClick={() => setShown({ key: listKey, count: filtered.length })}
+                  className="min-h-11 rounded-lg border border-border bg-card px-4 text-sm text-muted transition-colors hover:border-primary/30 hover:text-foreground"
+                >
+                  すべて表示（残り {rest} 人）
+                </button>
+              </div>
+            )}
 
             {rankings.length === 0 && (
               <div className="rounded-lg border border-border bg-card py-16 text-center text-sm text-muted">
