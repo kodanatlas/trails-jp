@@ -179,7 +179,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
           <button
             onClick={handleSendCode}
             disabled={sending || !email || !displayName.trim()}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-dark disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-primary-dark disabled:opacity-50"
           >
             {sending ? (
               <>
@@ -245,7 +245,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         <button
           onClick={handleVerify}
           disabled={verifying || code.length < 8}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-dark disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-primary-dark disabled:opacity-50"
         >
           {verifying ? (
             <>

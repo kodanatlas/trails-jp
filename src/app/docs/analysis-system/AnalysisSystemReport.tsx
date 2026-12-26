@@ -278,7 +278,7 @@ function CellGrid() {
                 {v}%
               </text>
               {isFlag && (
-                <text x={x + s / 2} y={y + 17} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--pink)">
+                <text x={x + s / 2} y={y + 17} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--pink)">
                   ▲ 偏り
                 </text>
               )}
@@ -641,7 +641,7 @@ function LegImpactDiagram() {
           <g key={i}>
             <circle cx={p.x} cy={p.y} r={big ? 6.5 : 4} fill={big ? "var(--pink)" : "var(--cyan)"} fillOpacity={0.9} />
             {big && (
-              <text x={p.x} y={p.y - 12} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--pink)">
+              <text x={p.x} y={p.y - 12} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--pink)">
                 大きく動いた
               </text>
             )}

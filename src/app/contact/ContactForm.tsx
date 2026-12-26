@@ -125,7 +125,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={sending || !message.trim()}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-dark disabled:opacity-50"
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-primary-dark disabled:opacity-50"
       >
         {sending ? (
           <>

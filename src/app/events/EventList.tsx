@@ -342,7 +342,7 @@ export function EventList({ events }: EventListProps) {
                               type="button"
                               onClick={() => toggleEntry(event.joe_event_id)}
                               aria-expanded={entriesOpen}
-                              aria-label={`${event.name} のエントリーリスト`}
+                              aria-label={`${event.name} のエントリーリスト${total === null ? "" : ` ${total}人`}`}
                               className={`${ACTION_CLASS} border-border ${entriesOpen ? "bg-card-hover text-foreground" : "text-muted"} hover:text-foreground`}
                             >
                               <ListChecks className="h-3.5 w-3.5" />

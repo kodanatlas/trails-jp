@@ -316,7 +316,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                   onClick={() => setExpandedKey(expandedKey === rowKey(entry) ? null : rowKey(entry))}
                   className={`flex w-full items-center gap-3 px-2 py-2 text-left transition-colors ${
                     expandedKey === rowKey(entry) ? "bg-card-hover" : "hover:bg-card-hover"
-                  } ${!entry.is_active ? "bg-surface" : ""}`}
+                  } ${!entry.is_active && expandedKey !== rowKey(entry) ? "bg-surface" : ""}`}
                 >
                   <RankBadge rank={entry.rank} />
                   <div className="w-8 flex-shrink-0 text-center">

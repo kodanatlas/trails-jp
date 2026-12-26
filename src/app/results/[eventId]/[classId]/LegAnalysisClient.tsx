@@ -242,12 +242,12 @@ export function LegAnalysisClient({
         </p>
       </div>
       {athlete && athleteName === null && (
-        <div className="mb-3 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-2.5 text-[11px] leading-relaxed text-yellow-200/90">
+        <div className="mb-3 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-2.5 text-[11px] leading-relaxed text-amber-300">
           このレースに「{athlete}」の記録が見つかりませんでした（氏名の表記揺れ等の可能性）。代わりに上位選手を表示しています。
         </div>
       )}
       {athleteName !== null && subject?.indexMismatch && (
-        <div className="mb-3 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-2.5 text-[11px] leading-relaxed text-yellow-200/90">
+        <div className="mb-3 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-2.5 text-[11px] leading-relaxed text-amber-300">
           LapCenter の掲載内容が取り込み時から変わったため、氏名で記録を特定しました（同じクラスを複数回走っている場合は、別の回の記録が表示されている可能性があります）。
         </div>
       )}
@@ -821,7 +821,7 @@ function LegRow({
           {leg.lossStr}
         </span>
         {leg.isTopMiss && (
-          <span className="mt-0.5 block rounded bg-red-400 px-1 py-0.5 text-[11px] font-bold text-white">大ミス</span>
+          <span className="mt-0.5 block rounded bg-red-400 px-1 py-0.5 text-[11px] font-bold text-background">大ミス</span>
         )}
       </div>
     </div>
@@ -1040,7 +1040,7 @@ function GapChart({ legs, gap, jumpIndex }: { legs: LegCell[]; gap: number[]; ju
       </text>
       {gap.map((v, i) =>
         i % 2 === 0 || i === L - 1 ? (
-          <text key={`x${i}`} x={xs(i)} y={H - 5} fill="var(--muted)" fontSize={8} textAnchor="middle">
+          <text key={`x${i}`} x={xs(i)} y={H - 5} fill="var(--muted)" fontSize={11} textAnchor="middle">
             {xLab(i)}
           </text>
         ) : null,

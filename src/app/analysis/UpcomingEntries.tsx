@@ -122,7 +122,7 @@ export function UpcomingEntries({ data }: Props) {
                   </FullText>
                   {/* JOY のエントリーリストが非公開になった大会は、非公開前（または主催者リスト）の情報を出している */}
                   {e.carriedOver && (
-                    <div className="truncate text-[11px] text-amber-500">
+                    <div className="truncate text-[11px] text-amber-400">
                       JOY のリスト非公開前の情報
                     </div>
                   )}
@@ -158,7 +158,7 @@ export function UpcomingEntries({ data }: Props) {
         <p className="mt-2 text-[11px] text-muted">
           エントリー情報: {freshness.label} 時点
           {freshness.stale && (
-            <span className="ml-1 text-amber-500">（更新が遅れています）</span>
+            <span className="ml-1 text-amber-400">（更新が遅れています）</span>
           )}
         </p>
       )}
