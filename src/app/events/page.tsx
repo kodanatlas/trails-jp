@@ -1,3 +1,4 @@
+import { liveLcUrl } from "@/lib/lapcenter-reupload";
 import type { Metadata } from "next";
 import { EventList, type EventListItem } from "./EventList";
 import { readEvents, getEventsLastSync } from "@/lib/events-store";
@@ -27,7 +28,7 @@ function toListItem(e: JOEEvent): EventListItem {
     ...(e.recently_updated !== undefined && { recently_updated: e.recently_updated }),
     ...(e.update_label !== undefined && { update_label: e.update_label }),
     ...(e.lapcenter_event_id !== undefined && { lapcenter_event_id: e.lapcenter_event_id }),
-    ...(e.lapcenter_url !== undefined && { lapcenter_url: e.lapcenter_url }),
+    ...(e.lapcenter_url !== undefined && { lapcenter_url: liveLcUrl(e.lapcenter_url) }),
   };
 }
 

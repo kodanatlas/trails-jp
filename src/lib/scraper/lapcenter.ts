@@ -1,4 +1,5 @@
 import * as cheerio from "cheerio";
+import { liveLcEventId, LC_REUPLOADED_TARGET_IDS } from "../lapcenter-reupload";
 import { fetch as lcFetch, Agent } from "undici";
 import { parseRelayTeams, parseSplitListDetailed } from "./lapcenter-detail";
 
@@ -381,6 +382,7 @@ export async function matchLapCenterEvents<
   for (const joe of joeEvents) {
     if (joe.lapcenter_event_id) usedLcIds.add(joe.lapcenter_event_id);
   }
+  for (const id of LC_REUPLOADED_TARGET_IDS) usedLcIds.add(id);
 
   let matched = 0;
   // lapcenter_event_id を新規セット/変更した件数。override で既マッチを別 id へ再マッチしても
@@ -457,7 +459,7 @@ export async function resolveResultsFile(eventId: number): Promise<number> {
   if (cached != null) return cached;
   let file = 1;
   try {
-    const res = await lcFetch(`${BASE_URL}/lapcombat2/index.jsp?event=${eventId}`, {
+    const res = await lcFetch(`${BASE_URL}/lapcombat2/index.jsp?event=${liveLcEventId(eventId)}`, {
       headers: { "User-Agent": "trails.jp/1.0 (lapcenter sync)" },
       dispatcher: mulka2Dispatcher,
     });
@@ -483,7 +485,7 @@ export async function resolveResultsFile(eventId: number): Promise<number> {
 
 export async function fetchEventClasses(eventId: number): Promise<LapCenterClass[]> {
   const file = await resolveResultsFile(eventId);
-  const url = `${BASE_URL}/lapcombat2/index.jsp?event=${eventId}&file=${file}`;
+  const url = `${BASE_URL}/lapcombat2/index.jsp?event=${liveLcEventId(eventId)}&file=${file}`;
   const res = await lcFetch(url, {
     headers: { "User-Agent": "trails.jp/1.0 (lapcenter sync)" },
     dispatcher: mulka2Dispatcher,
@@ -530,7 +532,7 @@ export async function fetchSplitList(
   classId: number
 ): Promise<LapCenterRunnerStat[]> {
   const file = await resolveResultsFile(eventId);
-  const url = `${BASE_URL}/lapcombat2/split-list.jsp?event=${eventId}&file=${file}&class=${classId}`;
+  const url = `${BASE_URL}/lapcombat2/split-list.jsp?event=${liveLcEventId(eventId)}&file=${file}&class=${classId}`;
   const res = await lcFetch(url, {
     headers: { "User-Agent": "trails.jp/1.0 (lapcenter sync)" },
     dispatcher: mulka2Dispatcher,
@@ -585,7 +587,7 @@ export async function fetchSplitListDetailed(
   classId: number
 ) {
   const file = await resolveResultsFile(eventId);
-  const url = `${BASE_URL}/lapcombat2/split-list.jsp?event=${eventId}&file=${file}&class=${classId}`;
+  const url = `${BASE_URL}/lapcombat2/split-list.jsp?event=${liveLcEventId(eventId)}&file=${file}&class=${classId}`;
   const res = await lcFetch(url, {
     headers: { "User-Agent": "trails.jp/1.0 (lapcenter sync)" },
     dispatcher: mulka2Dispatcher,
@@ -606,7 +608,7 @@ export async function fetchRelayTeams(eventId: number): Promise<Map<string, stri
       if (relayClass > 0) {
         await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
       }
-      const url = `${BASE_URL}/lapcombat2/relay-result-list.jsp?event=${eventId}&file=${file}&relayClass=${relayClass}`;
+      const url = `${BASE_URL}/lapcombat2/relay-result-list.jsp?event=${liveLcEventId(eventId)}&file=${file}&relayClass=${relayClass}`;
       const res = await lcFetch(url, {
         headers: { "User-Agent": "trails.jp/1.0 (lapcenter sync)" },
         dispatcher: mulka2Dispatcher,
