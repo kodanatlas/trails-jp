@@ -44,7 +44,7 @@ export function MonthlyMovers() {
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-positive" />
             <h2 className="text-lg font-bold">{title}</h2>
-            <span className="rounded bg-positive/15 px-1.5 py-0.5 text-[9px] font-medium text-positive">
+            <span className="rounded bg-positive/15 px-1.5 py-0.5 text-[11px] font-medium text-positive">
               {badge}
             </span>
           </div>
@@ -69,7 +69,7 @@ export function MonthlyMovers() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-sm font-semibold">{item.name}</h3>
-                  <span className="rounded bg-tag px-2 py-0.5 text-[10px] text-muted">
+                  <span className="rounded bg-tag px-2 py-0.5 text-[11px] text-muted">
                     {item.className}
                   </span>
                 </div>
@@ -81,7 +81,7 @@ export function MonthlyMovers() {
                 <p className="font-mono text-sm font-bold text-positive">
                   ↑{item.delta.toLocaleString()}
                 </p>
-                <p className="text-[10px] text-muted">現在 {item.rank.toLocaleString()}位</p>
+                <p className="text-[11px] text-muted">現在 {item.rank.toLocaleString()}位</p>
               </div>
 
               {/* ポイント上昇 */}
@@ -90,7 +90,7 @@ export function MonthlyMovers() {
                   {item.pointsDelta >= 0 ? "+" : ""}
                   {item.pointsDelta.toLocaleString(undefined, { maximumFractionDigits: 1 })}
                 </p>
-                <p className="text-[10px] text-muted">pt {badge}</p>
+                <p className="text-[11px] text-muted">pt {badge}</p>
               </div>
 
               <ArrowRight className="hidden h-4 w-4 flex-shrink-0 text-muted sm:block" />
@@ -98,7 +98,7 @@ export function MonthlyMovers() {
           ))}
         </div>
 
-        <p className="mt-3 text-right text-[10px] text-muted">
+        <p className="mt-3 text-right text-[11px] text-muted">
           {movers.generatedAtJst} 時点・JOYランキング{badge}
         </p>
       </div>

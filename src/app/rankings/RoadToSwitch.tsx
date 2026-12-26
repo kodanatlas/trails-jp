@@ -129,7 +129,7 @@ export function RoadToSwitch({
             key={o.label}
             onClick={() => onChange(o.v)}
             className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
-              on === o.v ? "bg-primary/20 text-primary" : "border border-border text-muted hover:text-foreground"
+              on === o.v ? "bg-primary/15 text-primary" : "border border-border text-muted hover:text-foreground"
             }`}
           >
             {o.label}

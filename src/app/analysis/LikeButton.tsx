@@ -13,7 +13,7 @@ interface LikeDisplayProps {
 
 export function LikeDisplay({ count }: LikeDisplayProps) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-pink-500/15 px-2 py-0.5 text-[10px] font-medium text-pink-400">
+    <span className="inline-flex items-center gap-1 rounded-full bg-pink-500/15 px-2 py-0.5 text-[11px] font-medium text-pink-400">
       <Heart className="h-3 w-3 fill-pink-400" />
       {count > 0 && <span>{count}</span>}
     </span>

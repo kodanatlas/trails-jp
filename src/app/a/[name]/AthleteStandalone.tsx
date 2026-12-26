@@ -48,7 +48,7 @@ export function AthleteStandalone({ summary }: { summary: AthleteSummary }) {
       {/* 常設ヘッダー: 選手名・クラブ */}
       <div className="mb-1 flex items-center gap-2">
         <h1 className="text-2xl font-bold">{summary.name}</h1>
-        <span className="rounded bg-accent/20 px-2 py-0.5 text-[10px] font-medium text-accent">
+        <span className="rounded bg-accent/20 px-2 py-0.5 text-[11px] font-medium text-accent">
           選手分析
         </span>
       </div>
@@ -56,7 +56,7 @@ export function AthleteStandalone({ summary }: { summary: AthleteSummary }) {
         <p className="text-xs text-muted">{summary.clubs.join(" / ")}</p>
       )}
       {hasMergedNamesakes(summary) && (
-        <p className="mt-2 rounded bg-warning/10 px-2 py-1 text-[10px] text-warning">
+        <p className="mt-2 rounded bg-warning/10 px-2 py-1 text-[11px] text-warning">
           ※ このページには同姓同名の別人の成績が混在している可能性があります（複数の所属が表示されている場合は特にご注意ください）
         </p>
       )}
@@ -68,18 +68,18 @@ export function AthleteStandalone({ summary }: { summary: AthleteSummary }) {
           <>
             {/* index 到着までのサマリカード（SSR されるため初期 HTML・クローラにも載る） */}
             <div className="rounded-lg border border-border bg-card p-6">
-              <p className="text-[10px] text-muted">オリエンタイプ</p>
+              <p className="text-[11px] text-muted">オリエンタイプ</p>
               <p className="mt-1 text-xl font-bold text-accent sm:text-2xl">
                 {typeLabel(summary.type)}
               </p>
 
               <div className="mt-5 grid grid-cols-3 gap-3">
                 <div className="rounded-lg bg-surface p-3 text-center">
-                  <p className="text-[10px] text-muted">ベスト順位</p>
+                  <p className="text-[11px] text-muted">ベスト順位</p>
                   <p className="mt-1 text-xl font-bold">{summary.bestRank}位</p>
                 </div>
                 <div className="rounded-lg bg-surface p-3 text-center">
-                  <p className="text-[10px] text-muted">最近の調子</p>
+                  <p className="text-[11px] text-muted">最近の調子</p>
                   <p
                     className={`mt-1 text-xl font-bold ${
                       summary.recentForm > 0
@@ -93,14 +93,14 @@ export function AthleteStandalone({ summary }: { summary: AthleteSummary }) {
                   </p>
                 </div>
                 <div className="rounded-lg bg-surface p-3 text-center">
-                  <p className="text-[10px] text-muted">出走数</p>
+                  <p className="text-[11px] text-muted">出走数</p>
                   <p className="mt-1 text-xl font-bold">{totalRuns}</p>
                 </div>
               </div>
 
               {totalRuns > 0 && (
                 <div className="mt-4">
-                  <div className="flex items-center justify-between text-[10px] text-muted">
+                  <div className="flex items-center justify-between text-[11px] text-muted">
                     <span>フォレスト {summary.forestCount}</span>
                     <span>スプリント {summary.sprintCount}</span>
                   </div>

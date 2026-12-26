@@ -106,7 +106,7 @@ export function ClubAnalysis({ clubIndex, onSelectAthlete, initialExpandedClub }
               onClick={() => setSortBy(s.key)}
               className={`rounded px-2 py-1 text-[11px] font-medium transition-colors ${
                 sortBy === s.key
-                  ? "bg-primary/20 text-primary"
+                  ? "bg-primary/15 text-primary"
                   : "text-muted hover:text-foreground"
               }`}
             >
@@ -119,8 +119,8 @@ export function ClubAnalysis({ clubIndex, onSelectAthlete, initialExpandedClub }
       {/* Min members slider (平均点ソート時のみ) */}
       {sortBy === "avgPoints" && (
         <div className="mb-4 flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2">
-          <span className="text-[10px] text-muted whitespace-nowrap hidden sm:inline">所属人数フィルタ</span>
-          <span className="text-[10px] text-muted whitespace-nowrap sm:hidden leading-tight text-center">所属人数<br />フィルタ</span>
+          <span className="text-[11px] text-muted whitespace-nowrap hidden sm:inline">所属人数フィルタ</span>
+          <span className="text-[11px] text-muted whitespace-nowrap sm:hidden leading-tight text-center">所属人数<br />フィルタ</span>
           <div className="relative flex-1">
             <input
               type="range"
@@ -130,7 +130,7 @@ export function ClubAnalysis({ clubIndex, onSelectAthlete, initialExpandedClub }
               onChange={(e) => setMinMembers(Number(e.target.value))}
               className="w-full accent-primary"
             />
-            <div className="mt-0.5 flex justify-between text-[8px] text-muted/50">
+            <div className="mt-0.5 flex justify-between text-[11px] text-muted">
               <span>1</span>
               <span>10</span>
               <span>20</span>
@@ -202,7 +202,7 @@ function ClubCard({
 
         <div className="min-w-0 flex-1">
           <FullText as="p" className="truncate text-sm font-semibold">{club.name}</FullText>
-          <p className="text-[10px] text-muted">
+          <p className="text-[11px] text-muted">
             {/* 「人数（増減）」と「アクティブ 人数（増減）」をそれぞれひとかたまりで折り返す */}
             <span className="whitespace-nowrap">{club.memberCount}名<DeltaInline delta={club.delta?.memberCount} /></span>
             {" · "}
@@ -223,7 +223,7 @@ function ClubCard({
                 style={{ width: `${(club.sprintCount / totalType) * 100}%` }}
               />
             </div>
-            <div className="mt-0.5 flex justify-between text-[8px] text-muted">
+            <div className="mt-0.5 flex justify-between text-[11px] text-muted">
               <span>F</span>
               <span>S</span>
             </div>
@@ -251,10 +251,10 @@ function ClubCard({
       {isExpanded && (
         <div className="ml-11 mt-1 rounded-lg border border-border bg-surface p-3">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
               メンバー ({club.members.length}名)
             </span>
-            <div className="flex gap-4 text-[10px] text-muted">
+            <div className="flex gap-4 text-[11px] text-muted">
               <span className="flex items-center gap-1">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-green-400" /> Forest {club.forestCount}
               </span>
@@ -265,7 +265,7 @@ function ClubCard({
           </div>
 
           {/* Column headers */}
-          <div className="flex items-center gap-1.5 px-2 pb-1 text-[9px] font-semibold uppercase tracking-wider text-muted/60">
+          <div className="flex items-center gap-1.5 px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted">
             <span className="w-7 flex-shrink-0 text-center">順位</span>
             <span className="min-w-0 flex-1">名前</span>
             <span className="flex-shrink-0 w-12 text-center">特性</span>
@@ -318,11 +318,11 @@ function MemberRow({ member: m, onSelect }: { member: ClubMember; onSelect?: (na
       {/* Name + class */}
       <div className="min-w-0 flex-1">
         <span className="truncate text-sm">{m.name}</span>
-        <span className="ml-1.5 text-[9px] text-muted">{m.className}</span>
+        <span className="ml-1.5 text-[11px] text-muted">{m.className}</span>
       </div>
 
       {/* Type badge */}
-      <span className={`flex-shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold ${typeBadgeColors[m.athleteType]}`}>
+      <span className={`flex-shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-bold ${typeBadgeColors[m.athleteType]}`}>
         {typeLabel(m.athleteType)}
       </span>
 
@@ -333,10 +333,10 @@ function MemberRow({ member: m, onSelect }: { member: ClubMember; onSelect?: (na
         ) : m.recentForm < -3 ? (
           <TrendingDown className="h-3 w-3 text-red-400" />
         ) : (
-          <Minus className="h-3 w-3 text-muted/50" />
+          <Minus className="h-3 w-3 text-muted" />
         )}
-        <span className={`text-[9px] font-mono font-bold ${
-          m.recentForm > 3 ? "text-green-400" : m.recentForm < -3 ? "text-red-400" : "text-muted/50"
+        <span className={`text-[11px] font-mono font-bold ${
+          m.recentForm > 3 ? "text-green-400" : m.recentForm < -3 ? "text-red-400" : "text-muted"
         }`}>
           {m.recentForm > 0 ? "+" : ""}{m.recentForm}%
         </span>
@@ -345,10 +345,10 @@ function MemberRow({ member: m, onSelect }: { member: ClubMember; onSelect?: (na
       {/* Consistency */}
       <span className="hidden w-8 flex-shrink-0 sm:block" title="安定性">
         {m.eventCount < 2 ? (
-          <span className="text-[9px] text-muted/40">—</span>
+          <span className="text-[11px] text-muted">—</span>
         ) : (
-          <span className={`text-[9px] font-mono font-bold ${
-            m.consistency >= 70 ? "text-green-400" : m.consistency >= 40 ? "text-yellow-400/80" : "text-red-400/70"
+          <span className={`text-[11px] font-mono font-bold ${
+            m.consistency >= 70 ? "text-green-400" : m.consistency >= 40 ? "text-yellow-400" : "text-red-400"
           }`}>
             {m.consistency}
           </span>
@@ -356,7 +356,7 @@ function MemberRow({ member: m, onSelect }: { member: ClubMember; onSelect?: (na
       </span>
 
       {/* Event count */}
-      <span className="hidden w-8 flex-shrink-0 text-right text-[9px] text-muted sm:block" title="大会数">
+      <span className="hidden w-8 flex-shrink-0 text-right text-[11px] text-muted sm:block" title="大会数">
         {m.eventCount}大会
       </span>
 
@@ -380,14 +380,14 @@ function DeltaLabel({ mom, yoy, momFrom, decimal }: { mom?: number | null; yoy?:
     return v > 0 ? `+${s}` : v < 0 ? `-${s}` : "±0";
   };
   const color = (v: number) =>
-    v > 0 ? "text-green-400" : v < 0 ? "text-red-400" : "text-muted/50";
+    v > 0 ? "text-green-400" : v < 0 ? "text-red-400" : "text-muted";
 
   return (
-    <span className="ml-1 whitespace-nowrap font-mono text-[8px]">
+    <span className="ml-1 whitespace-nowrap font-mono text-[11px]">
       (
-      {mom != null && <><span className="text-muted/50">{momLabel(momFrom)}比 </span><span className={color(mom)}>{fmt(mom)}</span></>}
+      {mom != null && <><span className="text-muted">{momLabel(momFrom)}比 </span><span className={color(mom)}>{fmt(mom)}</span></>}
       {mom != null && yoy != null && <span className="text-muted/30"> / </span>}
-      {yoy != null && <><span className="text-muted/50">前年比 </span><span className={color(yoy)}>{fmt(yoy)}</span></>}
+      {yoy != null && <><span className="text-muted">前年比 </span><span className={color(yoy)}>{fmt(yoy)}</span></>}
       )
     </span>
   );

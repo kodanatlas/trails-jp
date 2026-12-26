@@ -103,26 +103,26 @@ export function UpcomingEntries({ data }: Props) {
                 {/* 日付 + カウントダウン */}
                 <div className="w-16 flex-shrink-0">
                   <div className="text-xs font-medium text-muted">{dateStr}</div>
-                  <div className="text-[10px] font-bold text-primary">
+                  <div className="text-[11px] font-bold text-primary">
                     {daysLeft <= 0 ? "本日" : `あと${daysLeft}日`}
                   </div>
                 </div>
 
                 {/* クラス */}
-                <span className="flex-shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[10px] font-bold text-muted">
+                <span className="flex-shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[11px] font-bold text-muted">
                   {e.className}
                 </span>
 
                 {/* 大会名 + 所属 */}
                 <div className="min-w-0 flex-1">
                   <FullText as="div" className="break-words text-xs sm:truncate">{e.eventName}</FullText>
-                  <FullText as="div" className="truncate text-[10px] text-muted">
+                  <FullText as="div" className="truncate text-[11px] text-muted">
                     {e.prefecture}
                     {e.affiliation ? ` · ${e.affiliation}` : ""}
                   </FullText>
                   {/* JOY のエントリーリストが非公開になった大会は、非公開前（または主催者リスト）の情報を出している */}
                   {e.carriedOver && (
-                    <div className="truncate text-[10px] text-amber-500/70">
+                    <div className="truncate text-[11px] text-amber-500">
                       JOY のリスト非公開前の情報
                     </div>
                   )}
@@ -131,7 +131,7 @@ export function UpcomingEntries({ data }: Props) {
                 {/* 受付ステータス（none=判定不能はバッジ非表示） */}
                 {e.entryStatus !== "none" && (
                   <span
-                    className={`flex-shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold leading-none ${
+                    className={`flex-shrink-0 rounded px-1.5 py-0.5 text-[11px] font-bold leading-none ${
                       e.entryStatus === "open"
                         ? "bg-green-500/15 text-green-400"
                         : "bg-white/5 text-muted"
@@ -142,11 +142,11 @@ export function UpcomingEntries({ data }: Props) {
                 )}
 
                 {/* 総エントリー数 */}
-                <span className="hidden w-10 flex-shrink-0 text-right text-[10px] text-muted sm:block">
+                <span className="hidden w-10 flex-shrink-0 text-right text-[11px] text-muted sm:block">
                   {e.totalEntries}人
                 </span>
 
-                <ExternalLink className="h-3 w-3 flex-shrink-0 text-muted/50" />
+                <ExternalLink className="h-3 w-3 flex-shrink-0 text-muted" />
               </a>
             );
           })}
@@ -155,10 +155,10 @@ export function UpcomingEntries({ data }: Props) {
 
       {/* 索引鮮度（読み込み中・generatedAt 不在のときは出さない）。空状態でも表示する。 */}
       {data !== null && freshness && (
-        <p className="mt-2 text-[10px] text-muted/70">
+        <p className="mt-2 text-[11px] text-muted">
           エントリー情報: {freshness.label} 時点
           {freshness.stale && (
-            <span className="ml-1 text-amber-500/60">（更新が遅れています）</span>
+            <span className="ml-1 text-amber-500">（更新が遅れています）</span>
           )}
         </p>
       )}

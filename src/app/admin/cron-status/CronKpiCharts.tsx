@@ -87,8 +87,8 @@ export function CronKpiCharts({ dataByJob }: Props) {
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={eventsData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
               <CartesianGrid stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="date" tick={{ fill: "#8a9bb0", fontSize: 10 }} />
-              <YAxis tick={{ fill: "#8a9bb0", fontSize: 10 }} />
+              <XAxis dataKey="date" tick={{ fill: "#8a9bb0", fontSize: 11 }} />
+              <YAxis tick={{ fill: "#8a9bb0", fontSize: 11 }} />
               <Tooltip
                 contentStyle={{
                   background: "var(--card)",
@@ -128,8 +128,8 @@ export function CronKpiCharts({ dataByJob }: Props) {
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={lcData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
               <CartesianGrid stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="date" tick={{ fill: "#8a9bb0", fontSize: 10 }} />
-              <YAxis tick={{ fill: "#8a9bb0", fontSize: 10 }} />
+              <XAxis dataKey="date" tick={{ fill: "#8a9bb0", fontSize: 11 }} />
+              <YAxis tick={{ fill: "#8a9bb0", fontSize: 11 }} />
               <Tooltip
                 contentStyle={{
                   background: "var(--card)",

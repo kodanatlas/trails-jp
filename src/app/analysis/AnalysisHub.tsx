@@ -222,7 +222,7 @@ export function AnalysisHub() {
             }}
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               activeTab === tab.id
-                ? "bg-primary text-white"
+                ? "bg-primary text-background"
                 : "border border-border text-muted hover:text-foreground"
             }`}
           >
@@ -291,7 +291,7 @@ export function AnalysisHub() {
                     <p className="font-mono text-sm font-bold text-primary">
                       {(a.adjustedPoints ?? a.avgTotalPoints).toLocaleString(undefined, { maximumFractionDigits: 1 })}
                     </p>
-                    <p className="text-[10px] text-muted">補正済み・{a.appearances.length}カテゴリ</p>
+                    <p className="text-[11px] text-muted">補正済み・{a.appearances.length}カテゴリ</p>
                   </div>
                 </button>
               ))}

@@ -115,7 +115,7 @@ function FpCell({
     ) : (
       <>
         {(rate * 100).toFixed(0)}%
-        <span className="ml-0.5 text-[11px] font-normal text-foreground/60">({c.n})</span>
+        <span className="ml-0.5 text-[11px] font-normal text-muted">({c.n})</span>
       </>
     );
   const title = `n=${c.n} ミス${c.m}${bandRate != null ? `｜参考: 近い巡航速度帯の平均 約${Math.round(bandRate * 100)}%` : ""}`;
@@ -252,11 +252,11 @@ function DisciplineBlock({
       </div>
       {drill && drill.selected?.kind !== "sev" && drill.panel}
       {drill && !drill.selected && (
-        <p className="mt-1 text-[11px] text-muted/70">セルや規模のバーをタップすると、根拠のレッグが見られます。</p>
+        <p className="mt-1 text-[11px] text-muted">セルや規模のバーをタップすると、根拠のレッグが見られます。</p>
       )}
 
       {/* 重大度ヒストグラム */}
-      <p className="mt-2 text-[11px] text-muted/70">ミスの規模別 件数</p>
+      <p className="mt-2 text-[11px] text-muted">ミスの規模別 件数</p>
       <div className="mt-1 space-y-0.5">
         {fp.sev.map((count, i) => (
           <SevRow key={i} bin={i as 0 | 1 | 2} label={sevLabels[i]} count={count} max={sevMax} drill={drill} />
@@ -274,7 +274,7 @@ function DisciplineBlock({
 
       {bandLine && <p className="mt-1.5 text-xs text-muted">{bandLine}</p>}
       {fp.cells.every((c) => c.flag === 0) && (
-        <p className="mt-1.5 text-xs text-muted/80">
+        <p className="mt-1.5 text-xs text-muted">
           {bandLine
             ? "統計的に偏って多いセルはありません（帯との差は偶然の範囲を出ない可能性があります）。"
             : "統計的に偏って多いセルはありません。"}
@@ -289,12 +289,12 @@ function DisciplineBlock({
             <span className="text-foreground/85">
               直近12ヶ月 約{pct5(fp.periods.recent)}%
             </span>
-            <span className="text-muted/70">（{fp.periods.recent.races}レース）</span>
+            <span className="text-muted">（{fp.periods.recent.races}レース）</span>
             {" ／ "}
             <span className="text-foreground/85">それ以前 約{pct5(fp.periods.older)}%</span>
-            <span className="text-muted/70">（{fp.periods.older.races}レース）</span>
+            <span className="text-muted">（{fp.periods.older.races}レース）</span>
           </p>
-          <p className="mt-0.5 text-[11px] text-muted/60">
+          <p className="mt-0.5 text-[11px] text-muted">
             同種目の取込レースを日付で二分した未調整値（5%刻み）。クラス・季節・コース難度を分離しておらず、
             レッグはレース内で相関するため小さな差は読めません。上達／悪化の判定には使えません（方向は上のトレンド線を参照）。
           </p>
@@ -302,7 +302,7 @@ function DisciplineBlock({
       )}
 
       {(fp.legsPack > 0 || fp.packUnchecked > 0) && (
-        <p className="mt-1.5 text-[11px] text-muted/70">
+        <p className="mt-1.5 text-[11px] text-muted">
           {fp.legsPack > 0 ? `集団走の疑い ${fp.legsPack} レッグを除外。` : ""}
           {fp.packUnchecked > 0 ? `スタート時刻不明で未チェック ${fp.packUnchecked} レース。` : ""}
         </p>

@@ -341,7 +341,7 @@ function ProfileHeader({
                     F {forestRanking.totalPoints.toLocaleString()}（{forestRanking.rank}位）
                   </span>
                 )}
-                {forestRanking && sprintRanking && <span className="text-muted/50"> / </span>}
+                {forestRanking && sprintRanking && <span className="text-muted"> / </span>}
                 {sprintRanking && (
                   <span className="text-blue-400 whitespace-nowrap">
                     S {sprintRanking.totalPoints.toLocaleString()}（{sprintRanking.rank}位）
@@ -349,7 +349,7 @@ function ProfileHeader({
                 )}
               </p>
             )}
-            <p className="text-[11px] text-muted/60">
+            <p className="text-[11px] text-muted">
               種目間の水準差を補正（
               <a href="/docs/analysis-system#adjusted" className="underline hover:text-foreground">
                 算出方法
@@ -364,7 +364,7 @@ function ProfileHeader({
         <div className="mt-3 border-t border-border pt-3 space-y-3">
           {/* 計算式 */}
           <div className="rounded bg-surface p-2.5 text-xs text-muted">
-            <p className="mb-1 text-[11px] text-muted/60">
+            <p className="mb-1 text-[11px] text-muted">
               直近1年の各大会の得点をフォレスト基準に補正し、フォレスト／スプリント混在で上位3大会を合計。
               {windowStart && profile.sprintGap != null && (
                 <>
@@ -381,10 +381,10 @@ function ProfileHeader({
               {hasBoth ? (
                 <>
                   <span className="text-green-400">{forestPts!.toLocaleString()}</span>
-                  <span className="text-muted/60 text-[11px]"> {openForestClass}</span>
+                  <span className="text-muted text-[11px]"> {openForestClass}</span>
                   <span className="mx-1">／</span>
                   <span className="text-blue-400">{sprintPts!.toLocaleString()}</span>
-                  <span className="text-muted/60 text-[11px]"> {openSprintClass}</span>
+                  <span className="text-muted text-[11px]"> {openSprintClass}</span>
                   <span className="mx-1">→ 補正後 上位3大会合計</span>
                   <span className="font-bold text-primary">
                     {adjPoints.toLocaleString(undefined, { maximumFractionDigits: 1 })}
@@ -409,7 +409,7 @@ function ProfileHeader({
           {/* 補正済みポイントを構成する上位3大会 */}
           {adjustedTop3.length > 0 && (
             <div className="rounded bg-surface p-2.5 text-xs">
-              <p className="mb-1.5 text-[11px] text-muted/60">
+              <p className="mb-1.5 text-[11px] text-muted">
                 補正済みポイントを構成する上位3大会（フォレスト／スプリント混在・スプリントは補正後）
               </p>
               <div className="space-y-0.5">
@@ -426,7 +426,7 @@ function ProfileHeader({
                       <FullText className="min-w-0 flex-1 break-words sm:truncate">{e.eventName}</FullText>
                       <span className={`flex-shrink-0 font-mono font-bold ${cc}`}>
                         {isS && (
-                          <span className="mr-1 font-normal text-muted/60">{e.points.toLocaleString()}→</span>
+                          <span className="mr-1 font-normal text-muted">{e.points.toLocaleString()}→</span>
                         )}
                         {Math.round(e.corrected).toLocaleString()}
                       </span>
@@ -561,7 +561,7 @@ function PointBreakdownTable({
           <span className={`font-bold ${colorClass}`}>
             {top3Sum.toLocaleString()}
           </span>
-          <span className="text-muted/60"> ({withDate.length}大会中)</span>
+          <span className="text-muted"> ({withDate.length}大会中)</span>
         </span>
       </div>
       <div className="space-y-0.5">
@@ -587,12 +587,12 @@ function PointBreakdownTable({
                 key={`rest-${e.date}-${i}`}
                 className={`flex items-center gap-2 rounded px-2 py-1 text-xs ${bgRest}`}
               >
-                <span className="w-4 flex-shrink-0 text-muted/40 font-mono">
+                <span className="w-4 flex-shrink-0 text-muted font-mono">
                   {i + 4}
                 </span>
-                <span className="w-[4.5rem] flex-shrink-0 font-mono text-muted/60">{e.date}</span>
-                <FullText className="min-w-0 flex-1 break-words text-muted/80 sm:truncate">{e.eventName}</FullText>
-                <span className="flex-shrink-0 font-mono text-muted/60">
+                <span className="w-[4.5rem] flex-shrink-0 font-mono text-muted">{e.date}</span>
+                <FullText className="min-w-0 flex-1 break-words text-muted sm:truncate">{e.eventName}</FullText>
+                <span className="flex-shrink-0 font-mono text-muted">
                   {e.points.toLocaleString()}
                 </span>
               </div>
@@ -669,7 +669,7 @@ function TypeBadge({ profile }: { profile: AthleteProfile }) {
             <span>{forestPoints.toLocaleString(undefined, { maximumFractionDigits: 1 })}</span>
             <span>{sprintPoints.toLocaleString(undefined, { maximumFractionDigits: 1 })}</span>
           </div>
-          <p className="mt-1 text-[11px] text-muted/70">
+          <p className="mt-1 text-[11px] text-muted">
             ※ 位置は種目間のポイント水準差を補正した相対評価（スプリントは全体に高得点なため単純差では測れない）。下段は実ポイント。
           </p>
         </div>
@@ -844,7 +844,7 @@ function ScoreChart({ profile }: { profile: AthleteProfile }) {
                 onClick={() => setChartRange(r.value)}
                 className={`rounded px-2 py-0.5 text-xs font-medium transition-colors ${
                   chartRange === r.value
-                    ? "bg-primary/20 text-primary"
+                    ? "bg-primary/15 text-primary"
                     : "text-muted hover:text-foreground"
                 }`}
               >
@@ -874,7 +874,7 @@ function ScoreChart({ profile }: { profile: AthleteProfile }) {
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
             <XAxis
               dataKey="date"
-              tick={{ fontSize: 10, fill: "#888" }}
+              tick={{ fontSize: 11, fill: "var(--muted)" }}
               tickFormatter={(v) => v.slice(2, 7)}
               axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
             />
@@ -883,7 +883,7 @@ function ScoreChart({ profile }: { profile: AthleteProfile }) {
             {hasForest && (
               <YAxis
                 yAxisId="f"
-                tick={{ fontSize: 10, fill: "#4ade80" }}
+                tick={{ fontSize: 11, fill: "var(--chart-green)" }}
                 axisLine={{ stroke: "rgba(74,222,128,0.3)" }}
                 domain={["auto", "auto"]}
               />
@@ -892,7 +892,7 @@ function ScoreChart({ profile }: { profile: AthleteProfile }) {
               <YAxis
                 yAxisId="s"
                 orientation="right"
-                tick={{ fontSize: 10, fill: "#60a5fa" }}
+                tick={{ fontSize: 11, fill: "var(--chart-blue)" }}
                 axisLine={{ stroke: "rgba(96,165,250,0.3)" }}
                 domain={["auto", "auto"]}
               />
@@ -923,9 +923,9 @@ function ScoreChart({ profile }: { profile: AthleteProfile }) {
                 yAxisId="f"
                 type="monotone"
                 dataKey="forest"
-                stroke="#4ade80"
+                stroke="var(--chart-green)"
                 strokeWidth={2}
-                dot={{ fill: "#4ade80", r: 3 }}
+                dot={{ fill: "var(--chart-green)", r: 3 }}
                 activeDot={{ r: 5 }}
                 isAnimationActive={false}
                 connectNulls
@@ -937,9 +937,9 @@ function ScoreChart({ profile }: { profile: AthleteProfile }) {
                 yAxisId="s"
                 type="monotone"
                 dataKey="sprint"
-                stroke="#60a5fa"
+                stroke="var(--chart-blue)"
                 strokeWidth={2}
-                dot={{ fill: "#60a5fa", r: 3 }}
+                dot={{ fill: "var(--chart-blue)", r: 3 }}
                 activeDot={{ r: 5 }}
                 isAnimationActive={false}
                 connectNulls
@@ -1155,7 +1155,7 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
   const sharedXAxis = (
     <XAxis
       dataKey="date"
-      tick={{ fontSize: 10, fill: "#888" }}
+      tick={{ fontSize: 11, fill: "var(--muted)" }}
       tickFormatter={(v) => v.slice(2, 7)}
       axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
     />
@@ -1180,7 +1180,7 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
                 onClick={() => setChartRange(r.value)}
                 className={`rounded px-2 py-0.5 text-xs font-medium transition-colors ${
                   chartRange === r.value
-                    ? "bg-primary/20 text-primary"
+                    ? "bg-primary/15 text-primary"
                     : "text-muted hover:text-foreground"
                 }`}
               >
@@ -1212,18 +1212,18 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
           <LineChart data={chartData}>
             <defs>
               <linearGradient id="lcLineF" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4ade80" stopOpacity={0.3} />
-                <stop offset="100%" stopColor="#4ade80" stopOpacity={1} />
+                <stop offset="0%" stopColor="var(--chart-green)" stopOpacity={0.3} />
+                <stop offset="100%" stopColor="var(--chart-green)" stopOpacity={1} />
               </linearGradient>
               <linearGradient id="lcLineS" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#60a5fa" stopOpacity={0.3} />
-                <stop offset="100%" stopColor="#60a5fa" stopOpacity={1} />
+                <stop offset="0%" stopColor="var(--chart-blue)" stopOpacity={0.3} />
+                <stop offset="100%" stopColor="var(--chart-blue)" stopOpacity={1} />
               </linearGradient>
             </defs>
             {sharedGrid}
             {sharedXAxis}
             <YAxis
-              tick={{ fontSize: 10, fill: "#888" }}
+              tick={{ fontSize: 11, fill: "var(--muted)" }}
               axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
               domain={["auto", "auto"]}
             />
@@ -1256,7 +1256,7 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
                   const op = valOpacity(v, speedMin, speedMax);
                   return <circle cx={cx} cy={cy} r={3.5} fill={`rgba(74,222,128,${op})`} />;
                 }}
-                activeDot={{ r: 5, fill: "#4ade80" }}
+                activeDot={{ r: 5, fill: "var(--chart-green)" }}
                 isAnimationActive={false}
                 connectNulls
               />
@@ -1274,7 +1274,7 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
                   const op = valOpacity(v, speedMin, speedMax);
                   return <circle cx={cx} cy={cy} r={3.5} fill={`rgba(96,165,250,${op})`} />;
                 }}
-                activeDot={{ r: 5, fill: "#60a5fa" }}
+                activeDot={{ r: 5, fill: "var(--chart-blue)" }}
                 isAnimationActive={false}
                 connectNulls
               />
@@ -1320,18 +1320,18 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
           <LineChart data={chartData}>
             <defs>
               <linearGradient id="lcLineFm" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4ade80" stopOpacity={0.3} />
-                <stop offset="100%" stopColor="#4ade80" stopOpacity={1} />
+                <stop offset="0%" stopColor="var(--chart-green)" stopOpacity={0.3} />
+                <stop offset="100%" stopColor="var(--chart-green)" stopOpacity={1} />
               </linearGradient>
               <linearGradient id="lcLineSm" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#60a5fa" stopOpacity={0.3} />
-                <stop offset="100%" stopColor="#60a5fa" stopOpacity={1} />
+                <stop offset="0%" stopColor="var(--chart-blue)" stopOpacity={0.3} />
+                <stop offset="100%" stopColor="var(--chart-blue)" stopOpacity={1} />
               </linearGradient>
             </defs>
             {sharedGrid}
             {sharedXAxis}
             <YAxis
-              tick={{ fontSize: 10, fill: "#888" }}
+              tick={{ fontSize: 11, fill: "var(--muted)" }}
               axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
               domain={[0, "auto"]}
             />
@@ -1364,7 +1364,7 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
                   const op = valOpacity(v, missMin, missMax);
                   return <circle cx={cx} cy={cy} r={3.5} fill={`rgba(74,222,128,${op})`} />;
                 }}
-                activeDot={{ r: 5, fill: "#4ade80" }}
+                activeDot={{ r: 5, fill: "var(--chart-green)" }}
                 isAnimationActive={false}
                 connectNulls
               />
@@ -1382,7 +1382,7 @@ function LapCenterChart({ data, profile }: { data: LapCenterPerformance[]; profi
                   const op = valOpacity(v, missMin, missMax);
                   return <circle cx={cx} cy={cy} r={3.5} fill={`rgba(96,165,250,${op})`} />;
                 }}
-                activeDot={{ r: 5, fill: "#60a5fa" }}
+                activeDot={{ r: 5, fill: "var(--chart-blue)" }}
                 isAnimationActive={false}
                 connectNulls
               />
@@ -1566,9 +1566,9 @@ function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: L
                     }}
                   />
                 </div>
-                <span className="text-[8px] text-muted">{m.label}</span>
+                <span className="text-[11px] text-muted">{m.label}</span>
                 {m.count > 0 && (
-                  <span className={`text-[8px] font-bold ${levelColors[level].text}`}>{m.count}</span>
+                  <span className={`text-[11px] font-bold ${levelColors[level].text}`}>{m.count}</span>
                 )}
               </div>
             );

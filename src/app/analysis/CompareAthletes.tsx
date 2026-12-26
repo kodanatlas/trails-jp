@@ -131,9 +131,9 @@ function AthleteSearchSlot({
       <div className="rounded-lg border-2 p-3" style={{ borderColor: `${color}40` }}>
         <div className="flex items-center justify-between">
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-medium" style={{ color }}>{label}</p>
+            <p className="text-[11px] font-medium" style={{ color }}>{label}</p>
             <FullText as="p" className="truncate text-sm font-bold">{selected.name}</FullText>
-            <FullText as="p" className="truncate text-[10px] text-muted">{selected.clubs.join(" / ")}</FullText>
+            <FullText as="p" className="truncate text-[11px] text-muted">{selected.clubs.join(" / ")}</FullText>
           </div>
           <div className="flex items-center gap-0.5">
             <button
@@ -162,7 +162,7 @@ function AthleteSearchSlot({
     <div className="relative">
       <div className="rounded-lg border border-border p-3">
         <div className="flex items-center justify-between">
-          <p className="mb-1.5 text-[10px] font-medium" style={{ color }}>{label}</p>
+          <p className="mb-1.5 text-[11px] font-medium" style={{ color }}>{label}</p>
           {onRemove && (
             <button
               onClick={onRemove}
@@ -199,7 +199,7 @@ function AthleteSearchSlot({
               className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-card-hover"
             >
               <span className="font-medium">{a.name}</span>
-              <span className="text-[10px] text-muted">{a.clubs[0]}</span>
+              <span className="text-[11px] text-muted">{a.clubs[0]}</span>
             </button>
           ))}
         </div>
@@ -320,7 +320,7 @@ function CompareView({
                 {athleteStats.map((s) => (
                   <FullText
                     key={s.entry.id}
-                    className="flex-1 truncate text-center text-[10px] font-semibold"
+                    className="flex-1 truncate text-center text-[11px] font-semibold"
                     style={{ color: s.entry.color }}
                   >
                     {s.profile.name}
@@ -423,7 +423,7 @@ function CompareRow({
 }) {
   return (
     <div className="flex items-center gap-1 text-sm">
-      <span className="w-20 shrink-0 text-[10px] text-muted">{label}</span>
+      <span className="w-20 shrink-0 text-[11px] text-muted">{label}</span>
       <div className="flex flex-1 gap-1">
         {values.map((v, i) => (
           <span
@@ -679,8 +679,8 @@ function CompareCharts({
               <button
                 key={r.value}
                 onClick={() => setChartRange(r.value)}
-                className={`rounded px-2 py-0.5 text-[10px] font-medium transition-colors ${
-                  chartRange === r.value ? "bg-primary/20 text-primary" : "text-muted hover:text-foreground"
+                className={`rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                  chartRange === r.value ? "bg-primary/15 text-primary" : "text-muted hover:text-foreground"
                 }`}
               >
                 {r.label}
@@ -707,7 +707,7 @@ function CompareCharts({
               Sprint
             </button>
           </div>
-          <div className="flex flex-wrap gap-2 text-[10px]">
+          <div className="flex flex-wrap gap-2 text-[11px]">
             {entries.map((entry) => (
               <span key={entry.id} className="flex items-center gap-1" style={{ color: entry.color }}>
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
@@ -721,7 +721,7 @@ function CompareCharts({
       {/* Score chart */}
       {scoreData.length >= 2 && (
         <>
-          <p className="mb-1 text-[10px] text-muted">
+          <p className="mb-1 text-[11px] text-muted">
             スコア推移
             {scoreForestCount > 0 && <span className="ml-2 text-green-400">Forest ({scoreForestCount})</span>}
             {scoreSprintCount > 0 && <span className="ml-2 text-blue-400">Sprint ({scoreSprintCount})</span>}
@@ -730,8 +730,8 @@ function CompareCharts({
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={scoreDataWithTrend}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#888" }} tickFormatter={(v: string) => v.slice(5)} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
-                <YAxis tick={{ fontSize: 10, fill: "#888" }} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: "var(--muted)" }} tickFormatter={(v: string) => v.slice(5)} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
+                <YAxis tick={{ fontSize: 11, fill: "var(--muted)" }} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
                 <Tooltip
                   content={({ payload, label }) => {
                     if (!payload?.length) return null;
@@ -766,7 +766,7 @@ function CompareCharts({
       {/* Speed chart */}
       {speedData.length >= 2 && (
         <>
-          <p className="mb-1 mt-4 text-[10px] text-muted">
+          <p className="mb-1 mt-4 text-[11px] text-muted">
             巡航速度（小さいほど速い）
             {lcForestCount > 0 && <span className="ml-2 text-green-400">Forest ({lcForestCount})</span>}
             {lcSprintCount > 0 && <span className="ml-2 text-blue-400">Sprint ({lcSprintCount})</span>}
@@ -775,8 +775,8 @@ function CompareCharts({
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={speedDataWithTrend}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#888" }} tickFormatter={(v: string) => v.slice(5)} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
-                <YAxis domain={["auto", "auto"]} tick={{ fontSize: 10, fill: "#888" }} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: "var(--muted)" }} tickFormatter={(v: string) => v.slice(5)} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
+                <YAxis domain={["auto", "auto"]} tick={{ fontSize: 11, fill: "var(--muted)" }} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
                 <Tooltip content={lcTooltip("")} />
                 {lcEntriesWithData.map((entry) => (
                   <Line key={entry.id} name={profiles.get(entry.id)?.name ?? ""} type="monotone" dataKey={`s_${entry.id}`} stroke={entry.color} strokeWidth={lcStrokeW} dot={{ r: lcDotR }} connectNulls />
@@ -793,13 +793,13 @@ function CompareCharts({
       {/* Miss chart */}
       {missData.length >= 2 && (
         <>
-          <p className="mb-1 mt-4 text-[10px] text-muted">ミス率 (%)</p>
+          <p className="mb-1 mt-4 text-[11px] text-muted">ミス率 (%)</p>
           <div className="h-44 overflow-hidden">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={missDataWithTrend}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#888" }} tickFormatter={(v: string) => v.slice(5)} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
-                <YAxis domain={[0, "auto"]} tick={{ fontSize: 10, fill: "#888" }} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: "var(--muted)" }} tickFormatter={(v: string) => v.slice(5)} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
+                <YAxis domain={[0, "auto"]} tick={{ fontSize: 11, fill: "var(--muted)" }} axisLine={{ stroke: "rgba(255,255,255,0.1)" }} />
                 <Tooltip content={lcTooltip("%")} />
                 {lcEntriesWithData.map((entry) => (
                   <Line key={entry.id} name={profiles.get(entry.id)?.name ?? ""} type="monotone" dataKey={`m_${entry.id}`} stroke={entry.color} strokeWidth={lcStrokeW} dot={{ r: lcDotR }} connectNulls />

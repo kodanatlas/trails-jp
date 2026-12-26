@@ -20,24 +20,23 @@
 | 主（選択・強調） / 副 | primary / accent | #f97316 / #00e5ff | #f97316 / #0e7490 |
 | 良・悪・最良・注意 | positive / negative / optimal / warning | トークンあり | 濃い色に差し替え |
 
-ばらつき:
-- `text-green-400`（37）・`text-red-400`（27）・`text-blue-400`（18）が `positive`/`negative` を使わず直書き（明色では globals.css で読み替えている）
-- `.tsx` に 16 進の直書きがある（`#4ade80` 19 回ほか、主にグラフ）
-- 補助文字を薄める指定が多い（`text-muted/40`〜`/80`）。カード上のコントラスト比は 暗色で 100%=5.65、70%=3.49、50%=2.45、40%=2.03（明色は 5.46 / 2.95 / 2.07 / 1.76）。通常の文字の目安 4.5 を満たすのは 100% だけ
-- グラデーションはランキングの点数の棒 1 か所
+### 決まり（2026-12-26〜）
+
+- **文字のコントラストは 4.5:1 以上**（大きい文字も同じ扱い）。暗色・明色の両方で満たす
+- **文字を透明度で薄くしない**（`text-muted/60` や行の `opacity-50` は使わない）。弱めたいときは `text-muted` まで
+- 橙の塗り（`bg-primary`）の上の文字は `text-background`（白は使わない）
+- 明色では主色を濃くしてある（`--primary: #b03d0b`）。橙を白地の文字にすると足りないため
+- グラフの系列色と軸の文字は `var(--chart-green)` などと `var(--muted)`（16 進を直書きしない）
+- 色の直書きが残る: `text-green-400` など（明色は globals.css で読み替える）
 
 ## 文字
 
 英数字は IBM Plex Sans、数値は IBM Plex Mono（`font-mono tabular-nums`）、和文は端末のゴシック。
 
-| 指定 | 回数 | 指定 | 回数 |
-|---|---|---|---|
-| text-xs（12px） | 259 | text-[10px] | 135 |
-| text-sm（14px） | 139 | text-[11px] | 56 |
-| text-base（16px） | 9 | text-[9px] | 44 |
-| text-lg / xl / 2xl | 24 / 11 / 24 | text-[8px] | 6 |
+### 決まり（2026-12-26〜）
 
-ばらつき: 本文の実質は 12px と 10px。11px 未満が約 185 か所ある。見出しは主に `text-xl font-bold`（下層ページ）と `text-lg`/`text-2xl` が混在。
+- **文字の下限は 11px**（Apple HIG の最小）。`text-[8px]`〜`text-[10px]` は使わない。SVG とグラフの `fontSize` も 11 以上
+- 本文は 12px（`text-xs`）と 14px（`text-sm`）。見出しは主に `text-xl font-bold`（下層ページ）で、`text-lg`/`text-2xl` が混在
 
 ## 余白
 

@@ -63,7 +63,7 @@ export function ResultsBrowse({ events }: { events: EventItem[] }) {
         )}
       </div>
       {!q && events.length > 80 && (
-        <p className="mt-3 text-center text-[10px] text-muted">新しい順に80件を表示（検索で絞り込み）</p>
+        <p className="mt-3 text-center text-[11px] text-muted">新しい順に80件を表示（検索で絞り込み）</p>
       )}
     </div>
   );

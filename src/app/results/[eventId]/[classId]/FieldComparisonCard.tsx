@@ -66,15 +66,15 @@ export function FieldComparisonCard({
         {labeled ? "難レッグ vs 自分のミス" : "ロスの内訳（フィールド中央値との比較・参考）"}
       </p>
       {labeled ? (
-        <p className="mb-2 text-[10px] text-muted/80">
+        <p className="mb-2 text-[11px] text-muted">
           各ロスをフィールド全体と比較。フィールドも遅い＝<span className="text-warning">難レッグ（コース要因）</span>／フィールドは速いのに自分だけ＝<span className="text-red-400">自分のミス</span>。
         </p>
       ) : (
-        <p className="mb-2 text-[10px] text-muted/80">
+        <p className="mb-2 text-[11px] text-muted">
           比べられる完走者が {FIELD_JUDGE_MIN_N} 名未満のため、難レッグ／自分のミスのラベル判定は行いません。内訳は参考値です。
         </p>
       )}
-      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]">
+      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
         <span className="text-muted">上位ロスの内訳:</span>
         <span className="text-warning">コース起因 {fmtSignedSeconds(totCourse)}</span>
         <span className="text-red-400">自分の超過 {fmtSignedSeconds(totOwn)}</span>
@@ -94,7 +94,7 @@ export function FieldComparisonCard({
                 <div className="h-full bg-red-400/80" style={{ width: `${100 - cw}%` }} />
               </div>
               {labeled && (
-                <span className={`w-16 flex-shrink-0 text-right text-[10px] font-bold ${r.verdict ? VERDICT_TONE[r.verdict] : "text-muted/60"}`}>
+                <span className={`w-16 flex-shrink-0 text-right text-[11px] font-bold ${r.verdict ? VERDICT_TONE[r.verdict] : "text-muted"}`}>
                   {r.verdict ? VERDICT_TEXT[r.verdict] : "—"}
                 </span>
               )}
@@ -102,7 +102,7 @@ export function FieldComparisonCard({
           );
         })}
       </div>
-      <p className="mt-1.5 text-[9px] text-muted/70">
+      <p className="mt-1.5 text-[11px] text-muted">
         コース起因 ≈ 本人を除く完走者のロス中央値、自分の超過 = 自分のロス − コース起因。
         対象はロスが{floor}秒（{discipline === "sprint" ? "スプリント" : "フォレスト"}の下限）以上のレッグ。
         {labeled &&

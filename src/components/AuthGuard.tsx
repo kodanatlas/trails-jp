@@ -171,7 +171,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
                 className="w-full rounded-lg border border-border bg-surface py-3 pl-10 pr-4 text-sm outline-none focus:border-primary"
               />
             </div>
-            <p className="mt-1 text-[10px] text-muted">登録したO-mapに表示されます</p>
+            <p className="mt-1 text-[11px] text-muted">登録したO-mapに表示されます</p>
           </div>
 
           {error && <p className="text-xs text-red-400">{error}</p>}

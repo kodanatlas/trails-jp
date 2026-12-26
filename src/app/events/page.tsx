@@ -53,7 +53,7 @@ export default async function EventsPage() {
     <div className="mx-auto max-w-5xl px-4 py-6">
       <div className="mb-1 flex items-center gap-2">
         <h1 className="text-2xl font-bold">イベント</h1>
-        <span className="rounded bg-accent/20 px-2 py-0.5 text-[10px] font-medium text-accent">
+        <span className="rounded bg-accent/20 px-2 py-0.5 text-[11px] font-medium text-accent">
           JOY 連携
         </span>
       </div>

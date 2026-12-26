@@ -35,9 +35,9 @@ function ClubName({ club }: { club: string }) {
   return (
     <span className="block">
       <span>{club}</span>
-      {d.ja && <span className="block text-[10px] text-foreground/70">{d.ja}</span>}
+      {d.ja && <span className="block text-[11px] text-foreground/70">{d.ja}</span>}
       {d.adhoc && (
-        <span className="block text-[10px] text-muted" title={d.note ?? undefined}>
+        <span className="block text-[11px] text-muted" title={d.note ?? undefined}>
           臨時チーム
         </span>
       )}
@@ -91,13 +91,13 @@ function NameCell({ person, officialUrl }: { person: OringenPerson; officialUrl:
       href={officialUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-mono text-[10px] text-muted hover:text-primary hover:underline"
+      className="font-mono text-[11px] text-muted hover:text-primary hover:underline"
       title="O-Ringen 公式の選手ページ"
     >
       {person.name} <span aria-hidden="true">↗</span>
     </a>
   ) : (
-    <span className="font-mono text-[10px] text-muted">{person.name}</span>
+    <span className="font-mono text-[11px] text-muted">{person.name}</span>
   );
 
   if (!person.kanji) {
@@ -110,7 +110,7 @@ function NameCell({ person, officialUrl }: { person: OringenPerson; officialUrl:
         className="font-medium hover:text-primary hover:underline"
         title="O-Ringen 公式の選手ページ"
       >
-        {person.name} <span aria-hidden="true" className="text-[10px] text-muted">↗</span>
+        {person.name} <span aria-hidden="true" className="text-[11px] text-muted">↗</span>
       </a>
     ) : (
       <span className="font-medium">{person.name}</span>
@@ -255,7 +255,7 @@ export function AbroadTable({ data }: { data: OringenData }) {
           aria-label="絞り込み"
           className="w-full max-w-xs rounded-md border border-border bg-card px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted"
         />
-        <span className="whitespace-nowrap font-mono text-[10px] text-muted">
+        <span className="whitespace-nowrap font-mono text-[11px] text-muted">
           {tab === "all" ? `${people.length} 名` : `${dayRows.length} エントリー`}
         </span>
       </div>
@@ -294,7 +294,7 @@ export function AbroadTable({ data }: { data: OringenData }) {
                           entries.map((e) => (
                             <span key={e.className} className="block">
                               <StartTime value={e.startTime} className={e.className} stage={r.n} />
-                              <span className="block font-mono text-[10px] text-muted">
+                              <span className="block font-mono text-[11px] text-muted">
                                 <ClassName name={e.className} />
                               </span>
                             </span>

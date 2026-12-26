@@ -222,7 +222,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
               selectOpponent(null);
               setQuery("");
             }}
-            className="flex items-center gap-1 rounded px-2 py-1 text-[10px] text-muted transition-colors hover:bg-white/10 hover:text-foreground"
+            className="flex items-center gap-1 rounded px-2 py-1 text-[11px] text-muted transition-colors hover:bg-white/10 hover:text-foreground"
           >
             <X className="h-3 w-3" />
             相手を変更
@@ -256,7 +256,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                     className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-card-hover"
                   >
                     <span className="font-medium">{a.name}</span>
-                    <span className="text-[10px] text-muted">{a.clubs[0]}</span>
+                    <span className="text-[11px] text-muted">{a.clubs[0]}</span>
                   </button>
                 ))}
               </div>
@@ -266,7 +266,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
           {/* デフォルト候補チップ */}
           {candidates.length > 0 && (
             <div className="mt-3">
-              <p className="mb-1.5 text-[10px] text-muted">候補（成績が近い選手・同クラブ／他クラブ）</p>
+              <p className="mb-1.5 text-[11px] text-muted">候補（成績が近い選手・同クラブ／他クラブ）</p>
               <div className="flex flex-wrap gap-1.5">
                 {candidates.map(({ athlete, label }) => (
                   <button
@@ -275,7 +275,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                     className="flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] transition-colors hover:border-primary/40 hover:bg-card-hover"
                   >
                     <span className="font-medium">{athlete.name}</span>
-                    <span className="text-[9px] text-muted">{label}</span>
+                    <span className="text-[11px] text-muted">{label}</span>
                   </button>
                 ))}
               </div>
@@ -294,11 +294,11 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
                 <FullText as="p" className="truncate text-sm font-bold text-primary">{profile.name}</FullText>
-                <FullText as="p" className="truncate text-[10px] text-muted">{profile.clubs[0] ?? ""}</FullText>
+                <FullText as="p" className="truncate text-[11px] text-muted">{profile.clubs[0] ?? ""}</FullText>
               </div>
               <div className="flex-shrink-0 text-center">
                 <p className="text-xl font-bold">{tallyText(h2h.total)}</p>
-                <p className="text-[9px] text-muted">全 {h2h.records.length} 戦</p>
+                <p className="text-[11px] text-muted">全 {h2h.records.length} 戦</p>
               </div>
               <div className="min-w-0 flex-1 text-right">
                 {/* 相手名 → 相手の選手ページ（正規 URL /a/<空白除去名>・同一タブ） */}
@@ -309,11 +309,11 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                   <FullText className="truncate">{oppProfile.name}</FullText>
                   <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0" />
                 </Link>
-                <FullText as="p" className="truncate text-[10px] text-muted">{oppProfile.clubs[0] ?? ""}</FullText>
+                <FullText as="p" className="truncate text-[11px] text-muted">{oppProfile.clubs[0] ?? ""}</FullText>
               </div>
             </div>
             {h2h.records.length > 0 && (
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[10px]">
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px]">
                 {h2h.forest.win + h2h.forest.loss + h2h.forest.draw > 0 && (
                   <span className="text-green-400">Forest {tallyText(h2h.forest)}</span>
                 )}
@@ -342,12 +342,12 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
           </div>
 
           {oppHasNamesakes && (
-            <p className="mt-2 rounded bg-amber-500/10 px-2 py-1 text-[9px] text-amber-300/90">
+            <p className="mt-2 rounded bg-amber-500/10 px-2 py-1 text-[11px] text-amber-300/90">
               ※ この選手は同姓同名の別人が混ざっている可能性があります（成績が過大に見えることがあります）
             </p>
           )}
 
-          <p className="mt-2 text-[9px] text-muted/70">
+          <p className="mt-2 text-[11px] text-muted">
             ※ JOY ランキング換算点での比較です（同一大会でも別クラス出走の場合があります）
           </p>
 
@@ -355,10 +355,10 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
           {legH2H && (
             <div className="mt-2 rounded bg-surface p-3">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                   レッグ勝敗
                 </span>
-                <span className="text-[10px] text-muted">
+                <span className="text-[11px] text-muted">
                   同一クラスで対戦 {legH2H.races.length} レース・{legH2H.legs} レッグ
                 </span>
               </div>
@@ -373,18 +373,18 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
               </p>
               <div className="mt-1.5 space-y-0.5">
                 {legH2H.races.slice(0, 5).map((r, i) => (
-                  <div key={`${r.date}-${i}`} className="flex items-center gap-2 text-[10px]">
+                  <div key={`${r.date}-${i}`} className="flex items-center gap-2 text-[11px]">
                     <span className="w-16 flex-shrink-0 font-mono text-muted">{formatDate(r.date)}</span>
                     <FullText className="min-w-0 flex-1 break-words text-muted sm:truncate">{r.eventName}</FullText>
                     <span className="flex-shrink-0 font-mono">
                       <span className="font-bold text-primary">{r.wonA}</span>
-                      <span className="text-muted/60">-</span>
+                      <span className="text-muted">-</span>
                       <span className="font-bold text-accent">{r.wonB}</span>
                     </span>
                   </div>
                 ))}
               </div>
-              <p className="mt-1.5 text-[9px] text-muted/70">
+              <p className="mt-1.5 text-[11px] text-muted">
                 区間タイムが相手より速かったレッグの数（同一クラス＝同一コースのみ）。
               </p>
             </div>
@@ -398,7 +398,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
           ) : (
             <div className="mt-2">
               {/* 列ヘッダー（左=自分 / 右=相手） */}
-              <div className="mb-1 flex items-center gap-2 px-2 text-[9px] text-muted">
+              <div className="mb-1 flex items-center gap-2 px-2 text-[11px] text-muted">
                 <span className="w-20 flex-shrink-0" />
                 <span className="w-4 flex-shrink-0" />
                 <span className="min-w-0 flex-1" />
@@ -420,7 +420,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                       {formatDate(r.date)}
                     </span>
                     <span
-                      className={`w-4 flex-shrink-0 rounded text-center text-[9px] font-bold leading-4 ${
+                      className={`w-4 flex-shrink-0 rounded text-center text-[11px] font-bold leading-4 ${
                         r.discipline === "sprint"
                           ? "bg-blue-500/15 text-blue-400"
                           : "bg-green-500/15 text-green-400"
@@ -436,7 +436,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                     >
                       {r.myPoints.toLocaleString()}
                     </span>
-                    <span className="w-4 flex-shrink-0 text-center text-[9px] text-muted/60">
+                    <span className="w-4 flex-shrink-0 text-center text-[11px] text-muted">
                       {r.result === "draw" ? "＝" : "vs"}
                     </span>
                     <span
@@ -452,7 +452,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
               {h2h.records.length > 10 && (
                 <button
                   onClick={() => setShowAllHistory((v) => !v)}
-                  className="mt-1 flex w-full items-center justify-center gap-1 rounded-md border border-border bg-surface px-3 py-1.5 text-[10px] font-medium text-muted transition-colors hover:border-primary/30 hover:bg-card-hover hover:text-foreground"
+                  className="mt-1 flex w-full items-center justify-center gap-1 rounded-md border border-border bg-surface px-3 py-1.5 text-[11px] font-medium text-muted transition-colors hover:border-primary/30 hover:bg-card-hover hover:text-foreground"
                 >
                   {showAllHistory ? "閉じる" : `全 ${h2h.records.length} 戦を表示`}
                   <ChevronDown
@@ -466,7 +466,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
           {/* 再戦予定 */}
           {rematches.length > 0 && (
             <div className="mt-3 border-t border-border pt-3">
-              <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
                 再戦予定
               </p>
               <div className="space-y-1.5">
@@ -483,12 +483,12 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                     </span>
                     <FullText className="min-w-0 flex-1 break-words text-xs sm:truncate">{m.eventName}</FullText>
                     {m.sameClass && m.classNames.length > 0 && (
-                      <span className="flex-shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[10px] font-bold text-muted">
+                      <span className="flex-shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[11px] font-bold text-muted">
                         {m.classNames.join(" / ")}
                       </span>
                     )}
                     <span
-                      className={`flex-shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold leading-none ${
+                      className={`flex-shrink-0 rounded px-1.5 py-0.5 text-[11px] font-bold leading-none ${
                         m.sameClass
                           ? "bg-primary/15 text-primary"
                           : "bg-white/5 text-muted"
@@ -496,7 +496,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                     >
                       {m.sameClass ? "同クラスで再戦" : "同大会出場予定"}
                     </span>
-                    <ExternalLink className="h-3 w-3 flex-shrink-0 text-muted/50" />
+                    <ExternalLink className="h-3 w-3 flex-shrink-0 text-muted" />
                   </a>
                 ))}
               </div>

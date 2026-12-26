@@ -46,7 +46,7 @@ export function SupportTab({ athleteIndex, onSelectAthlete }: SupportTabProps) {
         <div className="mb-3 flex items-center gap-2">
           <TrendingUp className="h-4 w-4 text-emerald-400" />
           <h2 className="text-sm font-bold">調子上昇中</h2>
-          <span className="text-[10px] text-muted">直近3大会の伸び率上位20名</span>
+          <span className="text-[11px] text-muted">直近3大会の伸び率上位20名</span>
         </div>
         <GroupCheerButton groupKey="rising" athleteNames={risingNames} onCheered={refetchLikes} />
         <div className="mt-2 space-y-1">
@@ -67,7 +67,7 @@ export function SupportTab({ athleteIndex, onSelectAthlete }: SupportTabProps) {
         <div className="mb-3 flex items-center gap-2">
           <TrendingDown className="h-4 w-4 text-red-400" />
           <h2 className="text-sm font-bold">調子下降中</h2>
-          <span className="text-[10px] text-muted">直近3大会の伸び率下位20名</span>
+          <span className="text-[11px] text-muted">直近3大会の伸び率下位20名</span>
         </div>
         <GroupCheerButton groupKey="falling" athleteNames={fallingNames} onCheered={refetchLikes} />
         <div className="mt-2 space-y-1">
@@ -120,20 +120,20 @@ function DisciplineBadge({ type }: { type: AthleteSummary["type"] }) {
   const style = TYPE_STYLES[type];
   if (type === "forester") {
     return (
-      <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[9px] font-medium ${style.badge}`}>
+      <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[11px] font-medium ${style.badge}`}>
         <TreePine className="h-2.5 w-2.5" />F
       </span>
     );
   }
   if (type === "sprinter") {
     return (
-      <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[9px] font-medium ${style.badge}`}>
+      <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[11px] font-medium ${style.badge}`}>
         <Zap className="h-2.5 w-2.5" />S
       </span>
     );
   }
   return (
-    <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[9px] font-medium ${style.badge}`}>
+    <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[11px] font-medium ${style.badge}`}>
       <TreePine className="h-2.5 w-2.5" /><Zap className="h-2.5 w-2.5" />
     </span>
   );
@@ -169,7 +169,7 @@ function AthleteCheerCard({
       <div className={`h-10 w-1 flex-shrink-0 rounded-full ${barColor}`} />
 
       {/* ランク */}
-      <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-surface text-[10px] font-bold text-muted">
+      <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-surface text-[11px] font-bold text-muted">
         {rank}
       </div>
 
@@ -180,7 +180,7 @@ function AthleteCheerCard({
           <DisciplineBadge type={athlete.type} />
           <LikeDisplay count={likeCount} />
         </div>
-        <FullText as="p" className="truncate text-[10px] text-muted">
+        <FullText as="p" className="truncate text-[11px] text-muted">
           {athlete.clubs.join(" / ")}
         </FullText>
       </div>
@@ -190,7 +190,7 @@ function AthleteCheerCard({
         <p className={`font-mono text-sm font-bold ${formColor}`}>
           {formStr}
         </p>
-        <p className="text-[10px] text-muted">
+        <p className="text-[11px] text-muted">
           {(athlete.adjustedPoints ?? athlete.avgTotalPoints).toLocaleString(undefined, {
             maximumFractionDigits: 1,
           })}

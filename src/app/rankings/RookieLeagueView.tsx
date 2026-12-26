@@ -15,7 +15,7 @@ function toggleAff(selected: readonly Affiliation[], a: Affiliation): Affiliatio
 }
 
 const chipClass = (on: boolean) =>
-  `whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium ${on ? "border border-primary bg-primary text-white" : "border border-border text-muted hover:text-foreground"}`;
+  `whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium ${on ? "border border-primary bg-primary text-background" : "border border-border text-muted hover:text-foreground"}`;
 
 function RookieRow({ entry, rankInView, open, onToggle }: { entry: RookieEntry; rankInView: number; open: boolean; onToggle: () => void }) {
   return (
@@ -129,7 +129,7 @@ export function RookieLeagueView() {
               setFy(s.fy);
               setOpenKey(null);
             }}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${fy === s.fy ? "border border-primary bg-primary text-white" : "border border-border text-muted hover:text-foreground"}`}
+            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${fy === s.fy ? "border border-primary bg-primary text-background" : "border border-border text-muted hover:text-foreground"}`}
           >
             {s.label}
           </button>
@@ -161,7 +161,7 @@ export function RookieLeagueView() {
         {season.from} 〜 {season.to} ・ {rows.length} 人 ・ 更新 {data.generatedAtJst} JST
       </p>
 
-      <div className="flex items-center gap-3 border-b-2 border-primary/40 px-2 pb-2 text-[10px] font-medium uppercase tracking-wider text-muted">
+      <div className="flex items-center gap-3 border-b-2 border-primary/40 px-2 pb-2 text-[11px] font-medium uppercase tracking-wider text-muted">
         <span className="w-7 text-right">#</span>
         <span className="min-w-0 flex-1">選手 / 所属</span>
         <span className="hidden sm:inline">区分 · 年目</span>

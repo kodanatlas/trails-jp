@@ -95,7 +95,7 @@ export function WeeklyCheerPodium() {
           <div className="flex items-center gap-2">
             <Heart className="h-4 w-4 fill-cheer text-cheer" />
             <h2 className="text-lg font-bold">{label}の応援</h2>
-            <span className="rounded bg-cheer/15 px-1.5 py-0.5 text-[9px] font-medium text-cheer">
+            <span className="rounded bg-cheer/15 px-1.5 py-0.5 text-[11px] font-medium text-cheer">
               応援数{label === "累計" ? "（累計）" : ""}
             </span>
           </div>

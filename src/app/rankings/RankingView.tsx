@@ -28,11 +28,11 @@ function RankBadge({ rank }: { rank: number }) {
   // 上位3のみ tier 色、それ以外は muted な mono アンカー（装飾でなく序列を読ませる）
   const tier =
     rank === 1
-      ? "text-yellow-300"
+      ? "text-medal-gold"
       : rank === 2
-        ? "text-slate-300"
+        ? "text-medal-silver"
         : rank === 3
-          ? "text-amber-500"
+          ? "text-medal-bronze"
           : "text-muted";
   return (
     <div className={`w-7 flex-shrink-0 text-right font-mono text-lg font-bold tabular-nums tracking-tight ${tier}`}>
@@ -178,7 +178,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
             }}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               selectedType === config.type
-                ? "bg-primary text-white"
+                ? "bg-primary text-background"
                 : "border border-border text-muted hover:text-foreground"
             }`}
           >
@@ -284,7 +284,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
           </div>
 
           {/* エディトリアルなテーブル見出し（太い primary 下線で「表」を明示） */}
-          <div className="flex items-center gap-3 border-b-2 border-primary/40 px-2 pb-2 text-[10px] font-medium uppercase tracking-wider text-muted">
+          <div className="flex items-center gap-3 border-b-2 border-primary/40 px-2 pb-2 text-[11px] font-medium uppercase tracking-wider text-muted">
             <span className="w-7 text-right">#</span>
             <span className="w-8" />
             <span className="min-w-0 flex-1">選手 / 所属</span>
@@ -303,7 +303,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                   onClick={() => setExpandedKey(expandedKey === rowKey(entry) ? null : rowKey(entry))}
                   className={`flex w-full items-center gap-3 px-2 py-2 text-left transition-colors ${
                     expandedKey === rowKey(entry) ? "bg-card-hover" : "hover:bg-card-hover"
-                  } ${!entry.is_active ? "opacity-50" : ""}`}
+                  } ${!entry.is_active ? "bg-surface" : ""}`}
                 >
                   <RankBadge rank={entry.rank} />
                   <div className="w-8 flex-shrink-0 text-center">
@@ -322,7 +322,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                         </Link>
                       </FullText>
                       {!entry.is_active && (
-                        <span className="flex-shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[9px] text-muted">対象外</span>
+                        <span className="flex-shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[11px] text-muted">対象外</span>
                       )}
                     </div>
                     <div className="text-xs text-muted">{entry.club}</div>
@@ -350,7 +350,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                   <div className="ml-9 mt-1 rounded-lg border border-border bg-surface p-3">
                     <div className="mb-2 flex items-center gap-2">
                       <BarChart3 className="h-3.5 w-3.5 text-primary" />
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">大会別ポイント</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">大会別ポイント</span>
                     </div>
 
                     <div className="space-y-1.5">
@@ -384,7 +384,7 @@ export function RankingView({ rankingConfigs }: RankingViewProps) {
                         href="https://japan-o-entry.com/ranking/ranking/ranking_index"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1 rounded bg-white/5 px-2.5 py-1 text-[10px] text-muted transition-colors hover:bg-white/10 hover:text-foreground"
+                        className="flex items-center gap-1 rounded bg-white/5 px-2.5 py-1 text-[11px] text-muted transition-colors hover:bg-white/10 hover:text-foreground"
                       >
                         <ExternalLink className="h-3 w-3" />
                         JOY で詳細を見る
@@ -430,7 +430,7 @@ function RankDelta({ delta }: { delta?: { mom: number | null; yoy: number | null
   const v = delta.mom ?? delta.yoy;
   if (v == null || v === 0) return null;
   return (
-    <span className={`text-[9px] font-mono font-bold tabular-nums ${v > 0 ? "text-positive" : "text-negative"}`} title={`${momLabel(delta.momFrom)}比: ${delta.mom ?? "—"} / 前年比: ${delta.yoy ?? "—"}`}>
+    <span className={`text-[11px] font-mono font-bold tabular-nums ${v > 0 ? "text-positive" : "text-negative"}`} title={`${momLabel(delta.momFrom)}比: ${delta.mom ?? "—"} / 前年比: ${delta.yoy ?? "—"}`}>
       {v > 0 ? `↑${v}` : `↓${Math.abs(v)}`}
     </span>
   );
@@ -448,17 +448,17 @@ function PointsDelta({ delta }: { delta?: { mom: number | null; yoy: number | nu
     return v > 0 ? `+${s}` : `-${s}`;
   };
   const color = (v: number) =>
-    v > 0 ? "text-positive" : v < 0 ? "text-negative" : "text-muted/50";
+    v > 0 ? "text-positive" : v < 0 ? "text-negative" : "text-muted";
 
   return (
-    <span className="text-[8px] font-mono tabular-nums">
+    <span className="text-[11px] font-mono tabular-nums">
       {mom != null && (
         <span className={`whitespace-nowrap ${color(mom)}`} title={`${momLabel(momFrom)}比`}>
           {momFrom ? (
             // 「+21.810月」と読めないよう、前月以外と比べたときはラベルを先に置く
-            <><span className="text-muted/40">{momLabel(momFrom)}比 </span>{fmt(mom)}</>
+            <><span className="text-muted">{momLabel(momFrom)}比 </span>{fmt(mom)}</>
           ) : (
-            <>{fmt(mom)}<span className="text-muted/40">月</span></>
+            <>{fmt(mom)}<span className="text-muted">月</span></>
           )}
         </span>
       )}
@@ -466,7 +466,7 @@ function PointsDelta({ delta }: { delta?: { mom: number | null; yoy: number | nu
       {yoy != null && (
         <span className={color(yoy)} title="前年比">
           {fmt(yoy)}
-          <span className="text-muted/40">年</span>
+          <span className="text-muted">年</span>
         </span>
       )}
     </span>

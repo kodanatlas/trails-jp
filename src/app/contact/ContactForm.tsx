@@ -68,7 +68,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label className="mb-1.5 block text-xs font-medium text-muted">
-          お名前 <span className="text-muted/50">（任意）</span>
+          お名前 <span className="text-muted">（任意）</span>
         </label>
         <input
           type="text"
@@ -81,7 +81,7 @@ export function ContactForm() {
 
       <div>
         <label className="mb-1.5 block text-xs font-medium text-muted">
-          メールアドレス <span className="text-muted/50">（返信が必要な場合）</span>
+          メールアドレス <span className="text-muted">（返信が必要な場合）</span>
         </label>
         <input
           type="email"

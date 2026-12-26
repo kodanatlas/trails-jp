@@ -219,13 +219,13 @@ function PackDiagram() {
           </g>
         );
       })}
-      <text x={64} y={yO + 24} fontSize="10.5" fill="var(--muted)">
+      <text x={64} y={yO + 24} fontSize="11" fill="var(--muted)">
         スタート
       </text>
-      <text x={576} y={yO + 24} textAnchor="end" fontSize="10.5" fill="var(--muted)">
+      <text x={576} y={yO + 24} textAnchor="end" fontSize="11" fill="var(--muted)">
         フィニッシュ
       </text>
-      <text x={320} y={206} textAnchor="middle" fontSize="10.5" fill="var(--dim)">
+      <text x={320} y={206} textAnchor="middle" fontSize="11" fill="var(--dim)">
         縦に揃う＝同じ時刻に通過＝一緒に走っている
       </text>
     </svg>
@@ -316,7 +316,7 @@ function LeanShift() {
   return (
     <svg viewBox="0 0 620 214" role="img" aria-label="z-score補正の前後の図解">
       <line x1={cx} y1={30} x2={cx} y2={182} stroke="var(--line)" strokeDasharray="4 4" />
-      <text x={cx} y={22} textAnchor="middle" fontSize="10" fill="var(--dim)">
+      <text x={cx} y={22} textAnchor="middle" fontSize="11" fill="var(--dim)">
         同等
       </text>
       <line x1={x0} y1={70} x2={x1} y2={70} stroke="var(--line)" />
@@ -329,19 +329,19 @@ function LeanShift() {
       </text>
       {topOff.map((o, i) => dot(o, 70, i))}
       {botOff.map((o, i) => dot(o, 150, i))}
-      <text x={x1 + 6} y={73} fontSize="10.5" fontWeight="700" fill="var(--pink)">
+      <text x={x1 + 6} y={73} fontSize="11" fontWeight="700" fill="var(--pink)">
         77% がSprint側
       </text>
-      <text x={x1 + 6} y={153} fontSize="10.5" fontWeight="700" fill="var(--green)">
+      <text x={x1 + 6} y={153} fontSize="11" fontWeight="700" fill="var(--green)">
         53 / 47 均衡
       </text>
-      <text x={x0 - 6} y={196} fontSize="10.5" fill="var(--green)">
+      <text x={x0 - 6} y={196} fontSize="11" fill="var(--green)">
         ◀ Forest寄り
       </text>
-      <text x={x1} y={196} textAnchor="end" fontSize="10.5" fill="var(--cyan)">
+      <text x={x1} y={196} textAnchor="end" fontSize="11" fill="var(--cyan)">
         Sprint寄り ▶
       </text>
-      <text x={cx} y={208} textAnchor="middle" fontSize="10.5" fill="var(--dim)">
+      <text x={cx} y={208} textAnchor="middle" fontSize="11" fill="var(--dim)">
         スプリントは母集団平均が約0.4σ高い → 母集団で正規化して補正
       </text>
     </svg>
@@ -360,7 +360,7 @@ function MissBar() {
   return (
     <svg viewBox="0 0 620 196" role="img" aria-label="ミス判定の閾値の図解">
       <line x1={thr} y1={30} x2={thr} y2={162} stroke="var(--pink)" strokeDasharray="5 4" strokeOpacity={0.8} />
-      <text x={thr} y={22} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--pink)">
+      <text x={thr} y={22} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--pink)">
         閾値＝想定 ×1.3（下限あり）
       </text>
       {rows.map((r) => (
@@ -375,7 +375,7 @@ function MissBar() {
           </text>
         </g>
       ))}
-      <text x={x0} y={186} fontSize="10.5" fill="var(--dim)">
+      <text x={x0} y={186} fontSize="11" fill="var(--dim)">
         <tspan fill="var(--green)">■</tspan> 想定タイム（ラップ − ロス）　<tspan fill="var(--pink)">■</tspan> ロス（超過分）
       </text>
     </svg>
@@ -392,7 +392,7 @@ function ConsistencyDiagram() {
   return (
     <svg viewBox="0 0 620 176" role="img" aria-label="安定性の散らばりの図解">
       <line x1={mean} y1={26} x2={mean} y2={150} stroke="var(--line)" strokeDasharray="4 4" />
-      <text x={mean} y={18} textAnchor="middle" fontSize="10" fill="var(--dim)">
+      <text x={mean} y={18} textAnchor="middle" fontSize="11" fill="var(--dim)">
         平均
       </text>
       {athletes.map((a) => (
@@ -409,7 +409,7 @@ function ConsistencyDiagram() {
           </text>
         </g>
       ))}
-      <text x={90} y={168} fontSize="10.5" fill="var(--dim)">
+      <text x={90} y={168} fontSize="11" fill="var(--dim)">
         score = (1 − CV / 0.3) × 100　＝ ブレが小さいほど高得点
       </text>
     </svg>
@@ -436,7 +436,7 @@ function RecentFormDiagram() {
   return (
     <svg viewBox="0 0 620 176" role="img" aria-label="最近の調子の図解">
       <line x1={100} y1={toY(baseY)} x2={540} y2={toY(baseY)} stroke="var(--line)" strokeDasharray="5 4" />
-      <text x={104} y={toY(baseY) - 6} fontSize="10.5" fill="var(--dim)">
+      <text x={104} y={toY(baseY) - 6} fontSize="11" fill="var(--dim)">
         全体平均
       </text>
       <polyline
@@ -450,10 +450,10 @@ function RecentFormDiagram() {
         return <circle key={i} cx={p.x} cy={toY(p.v)} r={isRec ? 5.5 : 4} fill={isRec ? "var(--green)" : "var(--dim)"} fillOpacity={isRec ? 0.95 : 0.6} />;
       })}
       <rect x={recent[0].x - 8} y={toY(recAvg) - 34} width={recent[2].x - recent[0].x + 16} height={20} rx={5} fill="var(--green)" fillOpacity={0.14} stroke="var(--green)" strokeOpacity={0.5} />
-      <text x={(recent[0].x + recent[2].x) / 2} y={toY(recAvg) - 20} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--green)">
+      <text x={(recent[0].x + recent[2].x) / 2} y={toY(recAvg) - 20} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--green)">
         直近3大会 平均 +8%
       </text>
-      <text x={100} y={170} fontSize="10.5" fill="var(--dim)">
+      <text x={100} y={170} fontSize="11" fill="var(--dim)">
         直近3大会の平均が全体平均より上＝好調（主戦場の種目別に算出）
       </text>
     </svg>
@@ -481,7 +481,7 @@ function TrendDiagram() {
   return (
     <svg viewBox="0 0 620 190" role="img" aria-label="Theil-Senトレンドの図解">
       <line x1={110} y1={168} x2={560} y2={168} stroke="var(--line)" />
-      <text x={110} y={184} fontSize="10.5" fill="var(--dim)">
+      <text x={110} y={184} fontSize="11" fill="var(--dim)">
         レース順 →
       </text>
       {pairs.map(([a, b], i) => (
@@ -491,13 +491,13 @@ function TrendDiagram() {
       {pts.map((p, i) => (
         <circle key={i} cx={p.x} cy={p.y} r={5} fill={i === 6 ? "var(--amber)" : "var(--violet)"} fillOpacity={0.9} />
       ))}
-      <text x={pts[6].x + 8} y={pts[6].y - 4} fontSize="10" fill="var(--amber)">
+      <text x={pts[6].x + 8} y={pts[6].y - 4} fontSize="11" fill="var(--amber)">
         外れ値
       </text>
-      <text x={456} y={54} textAnchor="end" fontSize="10.5" fontWeight="700" fill="var(--cyan)">
+      <text x={456} y={54} textAnchor="end" fontSize="11" fontWeight="700" fill="var(--cyan)">
         全ペアの傾きの中央値
       </text>
-      <text x={110} y={20} fontSize="10.5" fill="var(--dim)">
+      <text x={110} y={20} fontSize="11" fill="var(--dim)">
         単発の大崩れ・好走 1 本では向きが反転しない（頑健回帰）
       </text>
     </svg>
@@ -526,14 +526,14 @@ function CrossRaceDiagram() {
     <svg viewBox="0 0 620 214" role="img" aria-label="クロスレース残差の図解">
       <line x1={110} y1={186} x2={540} y2={186} stroke="var(--line)" />
       <line x1={110} y1={40} x2={110} y2={186} stroke="var(--line)" />
-      <text x={540} y={202} textAnchor="end" fontSize="10.5" fill="var(--dim)">
+      <text x={540} y={202} textAnchor="end" fontSize="11" fill="var(--dim)">
         巡航速度（速い → 遅い）
       </text>
-      <text x={104} y={36} textAnchor="end" fontSize="10.5" fill="var(--dim)">
+      <text x={104} y={36} textAnchor="end" fontSize="11" fill="var(--dim)">
         ミス率
       </text>
       <line x1={150} y1={lineY(150)} x2={490} y2={lineY(490)} stroke="var(--cyan)" strokeWidth={2} strokeDasharray="6 4" />
-      <text x={492} y={lineY(490) + 4} fontSize="10" fill="var(--cyan)">
+      <text x={492} y={lineY(490) + 4} fontSize="11" fill="var(--cyan)">
         期待値
       </text>
       {cohort.map((p, i) => (
@@ -541,10 +541,10 @@ function CrossRaceDiagram() {
       ))}
       <line x1={me[0]} y1={me[1]} x2={me[0]} y2={lineY(me[0])} stroke="var(--green)" strokeWidth={2} />
       <circle cx={me[0]} cy={me[1]} r={6} fill="var(--green)" />
-      <text x={me[0] + 10} y={me[1] + 4} fontSize="10.5" fontWeight="700" fill="var(--green)">
+      <text x={me[0] + 10} y={me[1] + 4} fontSize="11" fontWeight="700" fill="var(--green)">
         この選手＝期待よりミスが少ない
       </text>
-      <text x={110} y={22} fontSize="10.5" fill="var(--dim)">
+      <text x={110} y={22} fontSize="11" fill="var(--dim)">
         同水準の巡航速度指標の選手群の期待ミス率との差（残差）を百分位帯で提示
       </text>
     </svg>
@@ -572,7 +572,7 @@ function LegDecompDiagram() {
           </text>
         </g>
       ))}
-      <text x={x0} y={182} fontSize="10.5" fill="var(--dim)">
+      <text x={x0} y={182} fontSize="11" fill="var(--dim)">
         総ロス＝<tspan fill="var(--violet)">コース起因（フィールド中央値ロス）</tspan> ＋ <tspan fill="var(--pink)">自分の超過</tspan>。超過が大きいレッグ＝自分のミス
       </text>
     </svg>
@@ -605,13 +605,13 @@ function PermTestDiagram() {
         );
       })}
       <line x1={x0 + obsIdx * bw} y1={30} x2={x0 + obsIdx * bw} y2={baseY} stroke="var(--pink)" strokeWidth={2} />
-      <text x={x0 + obsIdx * bw + 6} y={40} fontSize="10.5" fontWeight="700" fill="var(--pink)">
+      <text x={x0 + obsIdx * bw + 6} y={40} fontSize="11" fontWeight="700" fill="var(--pink)">
         観測＝このセルのミス数
       </text>
-      <text x={x0 + 4 * bw} y={54} textAnchor="middle" fontSize="10.5" fill="var(--dim)">
+      <text x={x0 + 4 * bw} y={54} textAnchor="middle" fontSize="11" fill="var(--dim)">
         並べ替えた帰無分布
       </text>
-      <text x={x0} y={182} fontSize="10.5" fill="var(--dim)">
+      <text x={x0} y={182} fontSize="11" fill="var(--dim)">
         レース内のミス総数を固定して並べ替え → 観測が裾なら「偏って多い」。多重比較は BH-FDR（q=0.10）で補正
       </text>
     </svg>
@@ -628,10 +628,10 @@ function LegImpactDiagram() {
   const pts = ranks.map((r, i) => ({ x: x0 + i * dx, y: toY(r), r }));
   return (
     <svg viewBox="0 0 620 196" role="img" aria-label="順位が動いたレッグの図解">
-      <text x={x0 - 18} y={toY(2) + 4} textAnchor="end" fontSize="10" fill="var(--dim)">
+      <text x={x0 - 18} y={toY(2) + 4} textAnchor="end" fontSize="11" fill="var(--dim)">
         上位
       </text>
-      <text x={x0 - 18} y={toY(12) + 4} textAnchor="end" fontSize="10" fill="var(--dim)">
+      <text x={x0 - 18} y={toY(12) + 4} textAnchor="end" fontSize="11" fill="var(--dim)">
         下位
       </text>
       <polyline points={pts.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke="var(--cyan)" strokeWidth={2} />
@@ -649,7 +649,7 @@ function LegImpactDiagram() {
         );
       })}
       <line x1={x0} y1={168} x2={x0 + (ranks.length - 1) * dx} y2={168} stroke="var(--line)" />
-      <text x={x0} y={184} fontSize="10.5" fill="var(--dim)">
+      <text x={x0} y={184} fontSize="11" fill="var(--dim)">
         各レッグでの通過順位（elapsedRank）の1人あたり平均変動が主指標（記述統計・％では出さない）
       </text>
     </svg>
@@ -686,7 +686,7 @@ function SprintGapDiagram() {
           </g>
         );
       })}
-      <text x={310} y={188} textAnchor="middle" fontSize="10" fill="var(--dim)">
+      <text x={310} y={188} textAnchor="middle" fontSize="11" fill="var(--dim)">
         各層の中央値（男女共通・2026年11月時点・毎週再計算）。層の間は直線でつないで個々の選手の値を決める
       </text>
     </svg>
@@ -710,13 +710,13 @@ function AdjustedPointsDiagram() {
         ○ = 補正後の上位3大会 → 合計が補正済みポイント
       </text>
       <line x1={90} y1={174} x2={565} y2={174} stroke="var(--line)" />
-      <text x={90} y={194} fontSize="10.5" fill="var(--dim)">
+      <text x={90} y={194} fontSize="11" fill="var(--dim)">
         ← 低い
       </text>
-      <text x={330} y={194} textAnchor="middle" fontSize="10.5" fill="var(--dim)">
+      <text x={330} y={194} textAnchor="middle" fontSize="11" fill="var(--dim)">
         補正後の 1 大会あたり得点
       </text>
-      <text x={565} y={194} textAnchor="end" fontSize="10.5" fill="var(--dim)">
+      <text x={565} y={194} textAnchor="end" fontSize="11" fill="var(--dim)">
         高い →
       </text>
       <text x={80} y={fY + 4} textAnchor="end" fontSize="11" fontWeight="700" fill="var(--green)">
@@ -731,7 +731,7 @@ function AdjustedPointsDiagram() {
       <text x={80} y={sY + 1} textAnchor="end" fontSize="11" fontWeight="700" fill="var(--cyan)">
         スプリント
       </text>
-      <text x={80} y={sY + 15} textAnchor="end" fontSize="9" fill="var(--muted)">
+      <text x={80} y={sY + 15} textAnchor="end" fontSize="11" fill="var(--muted)">
         水準差を差引後
       </text>
       {sprintX.map((x) => (

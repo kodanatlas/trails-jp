@@ -28,6 +28,11 @@
   --medal-gold: #fbbf24;
   --medal-silver: #cbd5e1;
   --medal-bronze: #fb923c;
+
+  /* グラフの系列色（軸の文字にも使う） */
+  --chart-green: #4ade80;
+  --chart-blue: #60a5fa;
+  --chart-purple: #c084fc;
 }
 
 /* ライトモード（data-theme="light" を <html> に付与＝トグルで切替）。
@@ -35,7 +40,9 @@
 :root[data-theme="light"] {
   --background: #f5f7fa;
   --foreground: #1b2430;
-  --muted: #5c6b7c;
+  --muted: #526070;
+  --primary: #b03d0b;
+  --primary-dark: #92330a;
   --card: #ffffff;
   --card-hover: #eef2f7;
   --surface: #edf1f6;
@@ -44,30 +51,33 @@
 
   /* semantic/brand の明色補正 — 暗色向けの高輝度値は白地で不可読のため濃色化
      （小サイズ文字の 4.5:1 を白地で満たす値。二次レビュー指摘対応） */
-  --accent: #0e7490;
-  --positive: #047857;
+  --accent: #155e75;
+  --positive: #036448;
   --negative: #b91c1c;
   --optimal: #4d7c0f;
-  --warning: #b45309;
+  --warning: #92400e;
 
   /* chips/装飾の明色版 */
   --tag: rgba(15, 23, 42, 0.06);
   --cheer: #be185d;
-  --medal-gold: #b45309;
-  --medal-silver: #64748b;
-  --medal-bronze: #c2410c;
+  --medal-gold: #92400e;
+  --medal-silver: #526070;
+  --medal-bronze: #9a3412;
+  --chart-green: #166534;
+  --chart-blue: #1d4ed8;
+  --chart-purple: #7e22ce;
 
   /* 暗色前提で直書きされた Tailwind パレット（text-green-400 等）を明色では 700 番に読み替え。
      白地で高輝度色が不可読になるのを一括で防ぐ（semantic トークンと同じ濃度帯） */
-  --color-green-400: oklch(52.7% 0.154 150.069);
+  --color-green-400: oklch(44.8% 0.119 151.328);
   --color-emerald-400: oklch(50.8% 0.118 165.612);
   --color-blue-400: oklch(48.8% 0.243 264.376);
   --color-red-400: oklch(50.5% 0.213 27.518);
-  --color-amber-300: oklch(55.5% 0.163 48.998);
-  --color-amber-400: oklch(55.5% 0.163 48.998);
-  --color-yellow-400: oklch(55.4% 0.135 66.442);
+  --color-amber-300: oklch(47.3% 0.137 46.201);
+  --color-amber-400: oklch(47.3% 0.137 46.201);
+  --color-yellow-400: oklch(47.6% 0.114 61.907);
   --color-cyan-400: oklch(52% 0.105 223.128);
-  --color-orange-400: oklch(55.3% 0.195 38.402);
+  --color-orange-400: oklch(47% 0.157 37.304);
   --color-purple-400: oklch(49.6% 0.265 301.924);
 }
 

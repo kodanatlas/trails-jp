@@ -146,7 +146,7 @@ export default async function Home() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-bold">近日開催のイベント</h2>
-              <span className="rounded bg-accent/20 px-1.5 py-0.5 text-[9px] font-medium text-accent">
+              <span className="rounded bg-accent/20 px-1.5 py-0.5 text-[11px] font-medium text-accent">
                 JOY連携
               </span>
             </div>
@@ -181,12 +181,12 @@ export default async function Home() {
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       {entryBadge && (
-                        <span className={`rounded px-2 py-0.5 text-[10px] font-medium ${entryBadge.bg} ${entryBadge.text}`}>
+                        <span className={`rounded px-2 py-0.5 text-[11px] font-medium ${entryBadge.bg} ${entryBadge.text}`}>
                           {entryBadge.label}
                         </span>
                       )}
                       {event.tags.map((tag) => (
-                        <span key={tag} className="rounded bg-tag px-2 py-0.5 text-[10px] text-muted">
+                        <span key={tag} className="rounded bg-tag px-2 py-0.5 text-[11px] text-muted">
                           {tag}
                         </span>
                       ))}

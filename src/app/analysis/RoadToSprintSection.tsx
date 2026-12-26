@@ -30,7 +30,7 @@ export function RoadToSprintSection({
         asOf={formatJstDate(data.generatedAt)}
       />
       {stale && (
-        <p className="mt-2 rounded bg-amber-500/10 px-2 py-1 text-xs text-amber-700 dark:text-amber-300">
+        <p className="mt-2 rounded bg-amber-500/10 px-2 py-1 text-xs text-amber-300">
           データが古くなっています（取り込みから {age} 日）。最新の順位は JOY でご確認ください。
         </p>
       )}

@@ -130,7 +130,7 @@ export async function UpdatesNews() {
                     </Link>
                   </FullText>
                   {e.isNew && (
-                    <span className="flex-shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold text-primary">
+                    <span className="flex-shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[11px] font-bold text-primary">
                       NEW
                     </span>
                   )}

@@ -280,7 +280,7 @@ export function LegAnalysisClient({
       <LegImpactSection runners={runners} eventName={eventName} className={className} />
       <Glossary />
 
-      <p className="mt-4 text-center text-[10px] leading-relaxed text-muted">
+      <p className="mt-4 text-center text-[11px] leading-relaxed text-muted">
         データ: LapCenter (mulka2.com) を trails.jp が再構成（表示時点の掲載内容・最大1時間程度のキャッシュ）。基準=上位3平均(Ave3)。
       </p>
     </div>
@@ -304,7 +304,7 @@ function LegPrizeBoardView({ runners, athleteName }: { runners: LapCenterRunnerD
           const w = (t.count / maxCount) * 100;
           return (
             <div key={`${t.name}-${i}`} className="flex items-center gap-2 text-xs">
-              <span className="w-4 flex-shrink-0 text-right font-mono text-[10px] text-muted">{i + 1}</span>
+              <span className="w-4 flex-shrink-0 text-right font-mono text-[11px] text-muted">{i + 1}</span>
               <FullText
                 className={`w-24 flex-shrink-0 truncate sm:w-32 ${isSubj ? "font-bold text-primary" : "text-foreground"}`}
                 fullText={t.club ? `${t.name}（${t.club}）` : t.name}
@@ -316,7 +316,7 @@ function LegPrizeBoardView({ runners, athleteName }: { runners: LapCenterRunnerD
               </div>
               <span className="w-11 flex-shrink-0 text-right font-mono font-bold tabular-nums">
                 {t.count}
-                <span className="ml-0.5 text-[9px] font-normal text-muted">区間</span>
+                <span className="ml-0.5 text-[11px] font-normal text-muted">区間</span>
               </span>
             </div>
           );
@@ -347,7 +347,7 @@ function LegPrizeBoardView({ runners, athleteName }: { runners: LapCenterRunnerD
           })}
         </div>
       )}
-      <p className="mt-2 text-[9px] text-muted/70">区間賞＝そのレッグの最速タイム。獲得数が多い＝多くの区間でトップ。</p>
+      <p className="mt-2 text-[11px] text-muted">区間賞＝そのレッグの最速タイム。獲得数が多い＝多くの区間でトップ。</p>
     </div>
   );
 }
@@ -392,11 +392,11 @@ function LegImpactSection({
               </div>
               <span className="w-28 flex-shrink-0 text-right font-mono tabular-nums">
                 平均 {l.shuffle?.toFixed(1)}
-                <span className="ml-0.5 text-[9px] font-normal text-muted">順位動く</span>
+                <span className="ml-0.5 text-[11px] font-normal text-muted">順位動く</span>
               </span>
             </div>
             {(l.leaderChanged || l.biggestMove) && (
-              <p className="ml-16 mt-0.5 flex flex-wrap items-center gap-x-2 text-[10px] text-muted">
+              <p className="ml-16 mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px] text-muted">
                 {l.leaderChanged && (
                   <span className="rounded bg-primary/15 px-1.5 py-px font-medium text-primary">首位交代</span>
                 )}
@@ -440,7 +440,7 @@ function LegImpactSection({
                     )}
                     <div className="absolute left-1/2 top-0 h-full w-px bg-muted/40" />
                   </div>
-                  <span className="w-16 flex-shrink-0 text-right font-mono text-[10px] text-muted tabular-nums">
+                  <span className="w-16 flex-shrink-0 text-right font-mono text-[11px] text-muted tabular-nums">
                     {l.rho != null ? `ρ=${l.rho.toFixed(2)}` : "—"}
                   </span>
                 </div>
@@ -450,7 +450,7 @@ function LegImpactSection({
         </>
       )}
       {open && (
-        <p className="mt-2 text-[9px] leading-relaxed text-muted/70">
+        <p className="mt-2 text-[11px] leading-relaxed text-muted">
           ミス残差の連動＝上位完走者（優勝+25%以内・n={view.cohortSize}
           {view.excludedIncomplete > 0 ? `・欠測${view.excludedIncomplete}名除外` : ""}
           ）のレッグ別ミス秒（各自の巡航ペース基準の残差）が「自レッグを除いた合計」とどれだけ連動したかの相対指標
@@ -459,7 +459,7 @@ function LegImpactSection({
           ρ＝区間タイムと最終タイムの順位相関（参考値）。
         </p>
       )}
-      <p className="mt-2 text-[9px] leading-relaxed text-muted/70">
+      <p className="mt-2 text-[11px] leading-relaxed text-muted">
         順位の変動＝LapCenter の各CP通過順位（elapsedRank）から算出（レッグごとの1人あたり平均入れ替わり数）。
         「首位交代」「最大の動き」も同じ通過順位の中継値。S→1 は前CPが無いため対象外。
         リレー/フォーク構造の自動検出は未実装のため、リレー系クラスでは表示しない。
@@ -510,7 +510,7 @@ function AddPicker({
   onAdd: (name: string) => void;
 }) {
   if (selected.length >= 8) {
-    return <div className="mb-3 text-center text-[10px] text-muted">比較は最大8名です（✕で外すと追加できます）</div>;
+    return <div className="mb-3 text-center text-[11px] text-muted">比較は最大8名です（✕で外すと追加できます）</div>;
   }
   // 完走者(rank付き)のみ比較に追加可能（DNF/MP は per-leg 配列が短く列が壊れるため除外・レビュー A）。全完走者を選択可。
   const eligible = [...runners]
@@ -655,7 +655,7 @@ function SingleView({
           <Chip label="理想" value={s.idealTime || "—"} />
         </div>
         {self.discipline && self.avgSpeed != null && (
-          <p className="mt-2 text-[10px] leading-relaxed text-muted">
+          <p className="mt-2 text-[11px] leading-relaxed text-muted">
             「平均比」= 自分の {self.discipline === "forest" ? "Forest" : "Sprint"} 平均（{self.sampleSize}戦 / 巡航{" "}
             {self.avgSpeed}・ミス率 {self.avgLossRate}%）との差。緑=平均より良い。種目別に集計。
             {self.sampleSize != null && self.sampleSize < 3 && "戦数が少ないため参考値。"}
@@ -691,11 +691,11 @@ function SingleView({
           {gapSeries && overlayRunner ? (
             <>
               <p className="text-[11px] tracking-wider text-muted">比較相手とのタイム差（どこで差がついたか）</p>
-              <p className="mb-1 text-[10px] text-muted/80">
+              <p className="mb-1 text-[11px] text-muted">
                 縦＝比較相手より何秒 遅い(上)／速い(下)。段差の大きいレッグでタイム差がついた。橙＝最も開いたレッグ。
               </p>
               <GapChart legs={view.legs} gap={gapSeries} jumpIndex={gapJumpIndex} />
-              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[10px] text-muted">
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-muted">
                 <span className="flex items-center gap-1">
                   <i className="inline-block h-0.5 w-3 align-middle" style={{ background: "#f87171" }} /> 自分（{view.subject.name}）
                 </span>
@@ -705,7 +705,7 @@ function SingleView({
                   <select
                     value={overlayRunner.name}
                     onChange={(e) => setOverlayName(e.target.value)}
-                    className="rounded border border-border bg-surface px-1 py-0.5 text-[10px] outline-none focus:border-primary"
+                    className="rounded border border-border bg-surface px-1 py-0.5 text-[11px] outline-none focus:border-primary"
                   >
                     {byRank
                       .filter((r) => r.name !== view.subject.name)
@@ -723,7 +723,7 @@ function SingleView({
             総ロスの内訳（<span className="font-mono text-red-400">{s.totalLossTime}</span>）— あなたのミスの累積（自分の巡航ペース基準）
           </p>
           <CompositionBar legs={view.legs} maxLegIndex={maxMissIndex} />
-          <div className="mt-1 flex justify-between text-[10px] text-muted">
+          <div className="mt-1 flex justify-between text-[11px] text-muted">
             <span>S</span>
             <span>各レッグの幅＝総ロスに占める割合</span>
             <span>F</span>
@@ -743,7 +743,7 @@ function SingleView({
         ))}
       </div>
 
-      <div className="mt-2 flex justify-center gap-4 text-[10px] text-muted">
+      <div className="mt-2 flex justify-center gap-4 text-[11px] text-muted">
         <Legend color="#f87171" label="ロス（ミス）" />
         <Legend color="#4ade80" label="ゲイン（基準超え）" />
         <Legend color="#f97316" label="大ミス上位3" />
@@ -769,7 +769,7 @@ function Chip({
     <span className="rounded-lg border border-border bg-border px-2.5 py-1.5 text-xs text-muted">
       {label}{" "}
       <b className={accent ? "text-base font-bold text-primary" : "text-[15px] font-bold text-foreground"}>{value}</b>
-      {sub && <span className="ml-1 text-[10px]">({sub})</span>}
+      {sub && <span className="ml-1 text-[11px]">({sub})</span>}
       {delta != null && (
         <span className="ml-1 text-[11px] font-semibold" style={{ color: deltaColor(delta) }}>
           (平均比 {delta > 0 ? "+" : ""}
@@ -821,7 +821,7 @@ function LegRow({
           {leg.lossStr}
         </span>
         {leg.isTopMiss && (
-          <span className="mt-0.5 block rounded bg-red-400 px-1 py-0.5 text-[9px] font-bold text-white">大ミス</span>
+          <span className="mt-0.5 block rounded bg-red-400 px-1 py-0.5 text-[11px] font-bold text-white">大ミス</span>
         )}
       </div>
     </div>
@@ -859,7 +859,7 @@ function CompareGrid({
 
   return (
     <>
-    <p className="mb-2 text-left text-[10px] text-muted/80">
+    <p className="mb-2 text-left text-[11px] text-muted">
       単一選手のみにすると、比較相手とのタイム差・自己平均比つきの「深掘りカード」になります。
     </p>
     <div className="overflow-x-auto rounded-xl border border-border bg-card">
@@ -877,7 +877,7 @@ function CompareGrid({
                 }`}
               >
                 <div className="flex flex-col items-center gap-0.5">
-                  <span className="text-[10px] font-bold text-primary">{r.rank ?? "—"}位</span>
+                  <span className="text-[11px] font-bold text-primary">{r.rank ?? "—"}位</span>
                   <FullText className="max-w-[78px] truncate text-[11px] font-bold">
                     <Link
                       href={`/a/${encodeURIComponent(norm(athletePageNameForLc(r, eventId, classId)))}`}
@@ -905,7 +905,7 @@ function CompareGrid({
             <tr key={i}>
               <th className="sticky left-0 z-10 border-b border-r border-border bg-surface px-2 py-1 text-left">
                 <div className="font-mono text-xs font-bold text-muted">{legLabel(i, legCount)}</div>
-                <div className="text-[9px] text-muted/80">基準 {ave3[i] != null ? fmtSignedSeconds(ave3[i]!).replace(/^\+/, "") : "—"}</div>
+                <div className="text-[11px] text-muted">基準 {ave3[i] != null ? fmtSignedSeconds(ave3[i]!).replace(/^\+/, "") : "—"}</div>
               </th>
               {subjects.map((r, ci) => {
                 const hasLeg = i < r.lapTime.length;
@@ -920,7 +920,7 @@ function CompareGrid({
                     <div className="font-mono text-sm font-bold leading-tight">{hasLeg ? r.lapTime[i] : "—"}</div>
                     {hasLeg && <LossBar lossSec={loss} widthPct={w} thin />}
                     {hasLeg && (
-                      <div className="mt-0.5 font-mono text-[10px] font-bold" style={{ color: lossColor(loss) }}>
+                      <div className="mt-0.5 font-mono text-[11px] font-bold" style={{ color: lossColor(loss) }}>
                         {fmtSignedSeconds(loss)}
                         <span className="ml-1 font-normal text-muted">{r.lapRank[i] ?? "—"}位</span>
                       </div>
@@ -946,7 +946,7 @@ function CompareGrid({
         </tbody>
       </table>
     </div>
-    <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[10px] text-muted">
+    <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-muted">
       <Legend color="#f87171" label="セル赤=ロス（悪）" />
       <Legend color="#4ade80" label="セル緑=基準より速い（良）" />
       <span>巡航速度・ミス率は小さいほど良い</span>
@@ -1029,13 +1029,13 @@ function GapChart({ legs, gap, jumpIndex }: { legs: LegCell[]; gap: number[]; ju
       {jumpIndex > 0 && (
         <>
           <line x1={xs(jumpIndex)} y1={ys(gap[jumpIndex])} x2={xs(jumpIndex)} y2={padT} stroke="#f97316" strokeDasharray="2 2" strokeWidth={1} />
-          <text x={xs(jumpIndex)} y={padT - 4} fill="#f97316" fontSize={9} textAnchor="middle">
+          <text x={xs(jumpIndex)} y={padT - 4} fill="#f97316" fontSize={11} textAnchor="middle">
             {legs[jumpIndex]?.label} {fmtSignedSeconds(jumpDelta)}
           </text>
         </>
       )}
       {/* 終点＝最終タイム差 */}
-      <text x={xs(L - 1)} y={ys(finalGap) + (finalGap >= 0 ? -5 : 11)} fill="#f87171" fontSize={9} fontWeight="bold" textAnchor="end">
+      <text x={xs(L - 1)} y={ys(finalGap) + (finalGap >= 0 ? -5 : 11)} fill="#f87171" fontSize={11} fontWeight="bold" textAnchor="end">
         {fmtSignedSeconds(finalGap)}
       </text>
       {gap.map((v, i) =>

@@ -124,23 +124,23 @@ function PanelBody({ selection, detail, athleteKey, discipline, sevBins }: Props
       <p className="text-[11px] text-foreground/85">{countLine(selection, dd.n, dd.m)}</p>
       {summary && <FieldSummaryLine summary={summary} />}
       {defs.length > 0 && (
-        <ul className="space-y-0.5 text-[10px] leading-relaxed text-muted">
+        <ul className="space-y-0.5 text-[11px] leading-relaxed text-muted">
           {defs.map((d) => (
             <li key={d}>{d}</li>
           ))}
         </ul>
       )}
       {selection.kind === "cell" && (
-        <p className="text-[10px] leading-relaxed text-muted">
+        <p className="text-[11px] leading-relaxed text-muted">
           赤いセルは、このセル全体が自分の平均より偏って多いという判定です。個々のレッグに統計的な判定はありません。
         </p>
       )}
-      <p className="text-[10px] leading-relaxed text-muted">
+      <p className="text-[11px] leading-relaxed text-muted">
         各行の数字は、想定タイム（自分の巡航ペースで走った場合）との差です。
       </p>
 
       {dd.miss.length > 0 && (
-        <div className="flex gap-1 text-[10px]" role="group" aria-label="並び順">
+        <div className="flex gap-1 text-[11px]" role="group" aria-label="並び順">
           {(["date", "delta"] as const).map((o) => (
             <button
               key={o}
@@ -157,7 +157,7 @@ function PanelBody({ selection, detail, athleteKey, discipline, sevBins }: Props
 
       <RowList rows={missRows.slice(0, shown)} grouped={order === "date"} {...rowProps} />
       {missRows.length > shown && (
-        <button type="button" onClick={() => setShown((s) => s + PAGE)} className="w-full rounded border border-border py-1 text-[10px] text-muted hover:text-foreground">
+        <button type="button" onClick={() => setShown((s) => s + PAGE)} className="w-full rounded border border-border py-1 text-[11px] text-muted hover:text-foreground">
           もっと見る（残り {missRows.length - shown} 件）
         </button>
       )}
@@ -168,7 +168,7 @@ function PanelBody({ selection, detail, athleteKey, discipline, sevBins }: Props
             type="button"
             aria-expanded={showClean}
             onClick={() => setShowClean((v) => !v)}
-            className="text-[10px] text-muted underline hover:text-foreground"
+            className="text-[11px] text-muted underline hover:text-foreground"
           >
             {showClean ? "ミス判定なしのレッグを閉じる" : `ミス判定なし ${dd.clean.length} レッグを表示`}
           </button>
@@ -177,11 +177,11 @@ function PanelBody({ selection, detail, athleteKey, discipline, sevBins }: Props
       )}
 
       <ExcludedNote detail={detail} />
-      <p className="text-[9px] leading-relaxed text-muted/80">
+      <p className="text-[11px] leading-relaxed text-muted">
         ミス判定は、想定タイムを30%以上上回ったレッグの機械判定で、ナビゲーションのミスとは限りません（地形・集団走・ルート選択を含みえます）。コースの難所かどうかは各レースのレッグ分析で確認できます。
       </p>
       {summary && (
-        <p className="text-[9px] leading-relaxed text-muted/80">
+        <p className="text-[11px] leading-relaxed text-muted">
           <span className="text-warning">難レッグ</span>＝同じクラスの完走者（本人を除く）の多くも遅れたレッグ、
           <span className="text-red-400">自分のミス</span>＝完走者の多くは遅れていないレッグ。完走者の中央値による目安で、原因の断定ではありません。比べられる完走者が{FIELD_JUDGE_MIN_N}名未満のレッグには付けません。値は取込時点のデータで、レッグ分析の表示と異なることがあります。
         </p>
@@ -206,7 +206,7 @@ function CleanList({
     <div className="mt-1.5 space-y-1.5">
       <RowList rows={rows.slice(0, shown)} grouped athleteKey={athleteKey} discipline={discipline} showSev={showSev} />
       {rows.length > shown && (
-        <button type="button" onClick={() => setShown((s) => s + PAGE)} className="w-full rounded border border-border py-1 text-[10px] text-muted hover:text-foreground">
+        <button type="button" onClick={() => setShown((s) => s + PAGE)} className="w-full rounded border border-border py-1 text-[11px] text-muted hover:text-foreground">
           もっと見る（残り {rows.length - shown} 件）
         </button>
       )}
@@ -244,7 +244,7 @@ function RowList({
 
 function RaceMeta({ row }: { row: DrilldownRow }) {
   return (
-    <p className="mt-1.5 flex min-w-0 gap-1.5 text-[10px] text-muted">
+    <p className="mt-1.5 flex min-w-0 gap-1.5 text-[11px] text-muted">
       <span className="flex-shrink-0 font-mono">{row.date.replace(/-/g, "/")}</span>
       <FullText className="min-w-0 break-words sm:truncate">{row.event}</FullText>
       {row.className && <span className="flex-shrink-0">{row.className}</span>}
@@ -269,7 +269,7 @@ function FieldSummaryLine({ summary }: { summary: FieldSummary }) {
     { key: "none", text: `判定なし（比較データなし） ${summary.none}`, tone: "text-muted" },
   ].filter((p) => summary[p.key as keyof FieldSummary] > 0);
   return (
-    <p className="flex flex-wrap gap-x-2 gap-y-0.5 text-[10px]">
+    <p className="flex flex-wrap gap-x-2 gap-y-0.5 text-[11px]">
       <span className="text-muted">うち</span>
       {parts.map((p) => (
         <span key={p.key} className={`whitespace-nowrap ${p.tone}`}>
@@ -290,19 +290,19 @@ function LegLink({ row, href, showSev }: { row: DrilldownRow; href: string; show
       href={href}
       className="flex items-center gap-1.5 rounded bg-surface px-1.5 py-1.5 text-[11px] transition-colors hover:bg-card-hover"
     >
-      <span className="w-11 flex-shrink-0 rounded bg-tag py-0.5 text-center font-mono text-[10px] text-muted">{row.legLabel}</span>
+      <span className="w-11 flex-shrink-0 rounded bg-tag py-0.5 text-center font-mono text-[11px] text-muted">{row.legLabel}</span>
       <span className="w-10 flex-shrink-0 text-right font-mono tabular-nums">{formatLap(row.lapSec)}</span>
       <FullText className={`min-w-0 flex-1 truncate ${tone}`}>{formatDelta(row.deltaSec, row.deltaPct)}</FullText>
       {/* 規模とフィールド比較は縦に積む（横に並べると iPhone 幅で差の数字が切れる） */}
       {((showSev && row.sevBin != null) || verdict) && (
         <span className="flex flex-shrink-0 flex-col items-end gap-0.5 leading-none">
           {showSev && row.sevBin != null && (
-            <span className="rounded bg-negative/15 px-1 py-px text-[9px] text-negative">{SEV_TEXT[row.sevBin]}</span>
+            <span className="rounded bg-negative/15 px-1 py-px text-[11px] text-negative">{SEV_TEXT[row.sevBin]}</span>
           )}
-          {verdict && <span className={`text-[9px] font-bold ${FIELD_TONE[verdict]}`}>{FIELD_TEXT[verdict]}</span>}
+          {verdict && <span className={`text-[11px] font-bold ${FIELD_TONE[verdict]}`}>{FIELD_TEXT[verdict]}</span>}
         </span>
       )}
-      <ChevronRight className="h-3 w-3 flex-shrink-0 text-muted/60" />
+      <ChevronRight className="h-3 w-3 flex-shrink-0 text-muted" />
     </Link>
   );
 }
@@ -312,7 +312,7 @@ function ExcludedNote({ detail }: { detail: DisciplineDetail }) {
   const s = excludedSummary(detail);
   if (s.races.length === 0 && s.packLegs === 0 && s.packUnchecked === 0) return null;
   return (
-    <div className="text-[10px] text-muted">
+    <div className="text-[11px] text-muted">
       <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="underline hover:text-foreground">
         {open ? "集計対象外を閉じる" : "集計対象外（この種目全体）"}
       </button>
@@ -325,7 +325,7 @@ function ExcludedNote({ detail }: { detail: DisciplineDetail }) {
                 <FullText className="min-w-0 break-words sm:truncate">{race.event}</FullText>
                 {race.className && <span className="flex-shrink-0">{race.className}</span>}
               </p>
-              <p className="pl-2 text-muted/80">{REASON_LABEL[race.reason]}、レース全体を除外</p>
+              <p className="pl-2 text-muted">{REASON_LABEL[race.reason]}、レース全体を除外</p>
             </div>
           ))}
           {s.packLegs > 0 && <p>集団走の疑いで除外したレッグ {s.packLegs} 本</p>}

@@ -94,7 +94,7 @@ export default async function OringenPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
-      <nav className="mb-3 text-[10px] text-muted">
+      <nav className="mb-3 text-[11px] text-muted">
         <Link href="/abroad" className="hover:text-foreground">
           海外遠征
         </Link>
@@ -111,7 +111,7 @@ export default async function OringenPage() {
         <strong className="text-foreground"> 時刻はすべてスウェーデン現地時間</strong>（{EVENT_TIME_ZONE}）です。
       </p>
 
-      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 border-y border-border py-2 font-mono text-[10px] text-muted">
+      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 border-y border-border py-2 font-mono text-[11px] text-muted">
         <span>{data.people.length} 名</span>
         <span>{clubs} クラブ</span>
         <span>延べ {entries} エントリー</span>
@@ -174,7 +174,7 @@ export default async function OringenPage() {
                       {v ? (
                         <span>
                           {v.name}
-                          <span className="block text-[10px] text-muted">{v.area}</span>
+                          <span className="block text-[11px] text-muted">{v.area}</span>
                         </span>
                       ) : (
                         <span className="text-muted">—</span>
@@ -189,7 +189,7 @@ export default async function OringenPage() {
           </table>
         </div>
 
-        <div className="mt-3 flex flex-col gap-1 text-[10px] leading-relaxed text-muted">
+        <div className="mt-3 flex flex-col gap-1 text-[11px] leading-relaxed text-muted">
           <div>
             <span className="text-foreground">スタート窓</span>:{" "}
             {programJson.startWindows.map((w) => `${w.discipline} ${w.window}`).join(" / ")}
@@ -281,7 +281,7 @@ export default async function OringenPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-[10px] text-muted">
+          <p className="mt-2 text-[11px] text-muted">
             数字はコース長（km）。例: <span className="font-mono">Etappstart Svart 7,5</span> = 1日エントリーの黒（難）7.5km。
           </p>
         </section>
@@ -301,11 +301,11 @@ export default async function OringenPage() {
               <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                 {l.label}
               </a>
-              <span className="ml-2 text-[10px] text-muted">{l.note}</span>
+              <span className="ml-2 text-[11px] text-muted">{l.note}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-muted">
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
           <span>PM の各日:</span>
           {programJson.officialUrls.pmStages.map((u, i) => (
             <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
@@ -316,7 +316,7 @@ export default async function OringenPage() {
         </div>
       </section>
 
-      <div className="border-t border-border pt-3 text-[10px] leading-relaxed text-muted">
+      <div className="border-t border-border pt-3 text-[11px] leading-relaxed text-muted">
         <p>
           スタートリストの出典:{" "}
           <a href={data.resultUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">

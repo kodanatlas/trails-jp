@@ -51,15 +51,15 @@ export default async function AbroadIndex() {
             <span
               className={
                 status.live
-                  ? "rounded bg-accent/20 px-2 py-0.5 text-[10px] font-medium text-accent"
-                  : "rounded bg-card-hover px-2 py-0.5 text-[10px] font-medium text-muted"
+                  ? "rounded bg-accent/20 px-2 py-0.5 text-[11px] font-medium text-accent"
+                  : "rounded bg-card-hover px-2 py-0.5 text-[11px] font-medium text-muted"
               }
             >
               {status.label}
             </span>
           )}
         </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] text-muted">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted">
           <span>
             {from} 〜 {to}
           </span>

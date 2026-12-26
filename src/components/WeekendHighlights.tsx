@@ -91,20 +91,20 @@ function PointRow({ item, rank }: { item: WeekendPointItem; rank: number }) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h4 className="text-sm font-semibold">{item.name}</h4>
-          <span className="rounded bg-tag px-2 py-0.5 text-[10px] text-muted">
+          <span className="rounded bg-tag px-2 py-0.5 text-[11px] text-muted">
             {disciplineLabel(item.discipline)}
           </span>
         </div>
         <FullText as="p" className="mt-0.5 truncate text-xs text-muted">{item.club}</FullText>
         {item.eventName && (
-          <FullText as="p" className="mt-0.5 truncate text-[10px] text-muted">{item.eventName}</FullText>
+          <FullText as="p" className="mt-0.5 truncate text-[11px] text-muted">{item.eventName}</FullText>
         )}
       </div>
       {/* 指標: モバイルは名前の下に全幅で回り込み（崩れ防止）。常に右寄せ。 */}
       <div className="flex w-full flex-col items-end gap-0.5 sm:w-auto">
         <p className="font-mono text-sm font-bold text-positive">+{num(item.delta)} pt</p>
         {/* 内訳はモバイルでも表示（ユーザー必須要望） */}
-        <p className="text-right text-[10px] text-muted">
+        <p className="text-right text-[11px] text-muted">
           今回 {num(item.pRecent)}・平均 {num(item.pAvg)}
         </p>
       </div>
@@ -126,13 +126,13 @@ function StandoutRowItem({ row, rank }: { row: StandoutRow; rank: number }) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h4 className="text-sm font-semibold">{key}</h4>
-          <span className="rounded bg-tag px-2 py-0.5 text-[10px] text-muted">
+          <span className="rounded bg-tag px-2 py-0.5 text-[11px] text-muted">
             {row.class_name}・{disciplineLabel(row.race_type)}
           </span>
         </div>
         <FullText as="p" className="mt-0.5 truncate text-xs text-muted">{clubFor(key)}</FullText>
         {row.event_name && (
-          <FullText as="p" className="mt-0.5 truncate text-[10px] text-muted">{row.event_name}</FullText>
+          <FullText as="p" className="mt-0.5 truncate text-[11px] text-muted">{row.event_name}</FullText>
         )}
       </div>
       {/* 指標: モバイルは名前の下に全幅で回り込み（崩れ防止）。常に右寄せ。 */}
@@ -146,7 +146,7 @@ function StandoutRowItem({ row, rank }: { row: StandoutRow; rank: number }) {
           </span>
         </div>
         {/* 内訳はモバイルでも表示（ユーザー必須要望） */}
-        <p className="text-right text-[10px] text-muted">
+        <p className="text-right text-[11px] text-muted">
           巡航 今回 {num(row.target_speed)}/平均 {num(row.baseline_speed)}
           {" ・ "}ミス {num(row.target_miss)}/平均 {num(row.baseline_miss)}
         </p>
@@ -227,7 +227,7 @@ export async function WeekendHighlights() {
           <div className="mt-6">
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold">ポイント上昇度</h3>
-              <span className="rounded bg-positive/15 px-1.5 py-0.5 text-[9px] font-medium text-positive">
+              <span className="rounded bg-positive/15 px-1.5 py-0.5 text-[11px] font-medium text-positive">
                 ポイント・自己平均比
               </span>
             </div>
@@ -254,7 +254,7 @@ export async function WeekendHighlights() {
               </details>
             )}
 
-            <p className="mt-3 text-right text-[10px] text-muted">
+            <p className="mt-3 text-right text-[11px] text-muted">
               対象 {formatDateRangeJp(wp.targetDates)}・{wp.generatedAtJst}（毎週水曜ごろ更新）
             </p>
           </div>
@@ -265,7 +265,7 @@ export async function WeekendHighlights() {
           <div className="mt-8">
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold">合成上昇度</h3>
-              <span className="rounded bg-positive/15 px-1.5 py-0.5 text-[9px] font-medium text-positive">
+              <span className="rounded bg-positive/15 px-1.5 py-0.5 text-[11px] font-medium text-positive">
                 巡航/ミス・自己平均比
               </span>
             </div>
@@ -310,7 +310,7 @@ export async function WeekendHighlights() {
               </details>
             )}
 
-            <p className="mt-3 text-right text-[10px] text-muted">
+            <p className="mt-3 text-right text-[11px] text-muted">
               対象 {formatDateRangeJp(compositeDates)}・{jstNowLabel()} JST 時点（毎日更新）
             </p>
           </div>

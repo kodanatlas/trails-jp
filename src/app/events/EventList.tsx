@@ -261,13 +261,13 @@ export function EventList({ events }: EventListProps) {
         <div className="grid w-full grid-cols-2 gap-px overflow-hidden rounded-lg border border-border sm:flex sm:w-fit">
           <button
             onClick={() => setViewMode("list")}
-            className={`px-3 py-2 text-xs font-medium transition-colors sm:py-1.5 ${viewMode === "list" ? "bg-primary text-white" : "bg-card text-muted hover:text-foreground"}`}
+            className={`px-3 py-2 text-xs font-medium transition-colors sm:py-1.5 ${viewMode === "list" ? "bg-primary text-background" : "bg-card text-muted hover:text-foreground"}`}
           >
             リスト
           </button>
           <button
             onClick={() => setViewMode("calendar")}
-            className={`px-3 py-2 text-xs font-medium transition-colors sm:py-1.5 ${viewMode === "calendar" ? "bg-primary text-white" : "bg-card text-muted hover:text-foreground"}`}
+            className={`px-3 py-2 text-xs font-medium transition-colors sm:py-1.5 ${viewMode === "calendar" ? "bg-primary text-background" : "bg-card text-muted hover:text-foreground"}`}
           >
             カレンダー
           </button>
@@ -291,7 +291,7 @@ export function EventList({ events }: EventListProps) {
                   <div className="text-lg font-bold text-primary">
                     {new Date(event.date).getMonth() + 1}/{new Date(event.date).getDate()}
                   </div>
-                  <div className="text-[10px] text-muted">
+                  <div className="text-[11px] text-muted">
                     {["日", "月", "火", "水", "木", "金", "土"][new Date(event.date).getDay()]}曜日
                   </div>
                 </div>
@@ -300,18 +300,18 @@ export function EventList({ events }: EventListProps) {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {event.recently_updated && (
-                      <span className="inline-flex items-center gap-0.5 rounded bg-warning/15 px-2 py-0.5 text-[10px] font-medium text-warning">
+                      <span className="inline-flex items-center gap-0.5 rounded bg-warning/15 px-2 py-0.5 text-[11px] font-medium text-warning">
                         <Bell className="h-2.5 w-2.5" />
                         {event.update_label || "更新"}
                       </span>
                     )}
                     {event.tags.map((tag) => (
-                      <span key={tag} className="rounded bg-tag px-2 py-0.5 text-[10px] text-muted">
+                      <span key={tag} className="rounded bg-tag px-2 py-0.5 text-[11px] text-muted">
                         {tag}
                       </span>
                     ))}
                     {entry.label && (
-                      <span className={`rounded px-2 py-0.5 text-[10px] font-medium ${entry.bg} ${entry.text}`}>
+                      <span className={`rounded px-2 py-0.5 text-[11px] font-medium ${entry.bg} ${entry.text}`}>
                         {entry.label}
                       </span>
                     )}
@@ -416,14 +416,14 @@ export function EventList({ events }: EventListProps) {
                 <div key={i} className={`min-h-[72px] p-1 ${day ? "bg-surface" : "bg-background"}`}>
                   {day && (
                     <>
-                      <span className="text-[10px] text-muted">{day}</span>
+                      <span className="text-[11px] text-muted">{day}</span>
                       {dayEvents.map((e) => (
                         <a
                           key={e.joe_event_id}
                           href={e.joe_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`mt-0.5 flex items-center gap-0.5 truncate rounded px-1 py-0.5 text-[9px] font-medium text-foreground hover:bg-primary/25 ${
+                          className={`mt-0.5 flex items-center gap-0.5 truncate rounded px-1 py-0.5 text-[11px] font-medium text-foreground hover:bg-primary/25 ${
                             e.recently_updated ? "bg-warning/20" : "bg-primary/15"
                           }`}
                         >
@@ -447,7 +447,7 @@ export function EventList({ events }: EventListProps) {
                   <span className="font-medium text-primary">{formatDate(e.date)}</span>
                   <span className="text-border-strong">|</span>
                   {e.recently_updated && (
-                    <span className="inline-flex items-center gap-0.5 rounded bg-warning/15 px-1.5 py-0.5 text-[9px] font-medium text-warning">
+                    <span className="inline-flex items-center gap-0.5 rounded bg-warning/15 px-1.5 py-0.5 text-[11px] font-medium text-warning">
                       <Bell className="h-2.5 w-2.5" />
                       {e.update_label || "更新"}
                     </span>
@@ -533,7 +533,7 @@ function EventEntries({ eventId, isOpen, state, openTeams, onToggle, onRetry, on
                         <Users className="h-3 w-3 flex-shrink-0 text-muted" />
                         <FullText className="truncate font-medium">{team.affiliation}</FullText>
                       </span>
-                      <span className="flex-shrink-0 rounded bg-tag px-1.5 py-0.5 text-[10px] text-muted">
+                      <span className="flex-shrink-0 rounded bg-tag px-1.5 py-0.5 text-[11px] text-muted">
                         {team.count}人
                       </span>
                     </button>
@@ -541,15 +541,15 @@ function EventEntries({ eventId, isOpen, state, openTeams, onToggle, onRetry, on
                       <ul className="border-t border-border/60 px-3 py-1">
                         {team.entries.map((entry, i) => (
                           <li key={i} className="flex items-center gap-2 py-1 text-xs">
-                            <span className="w-16 flex-shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-center text-[10px] font-medium text-primary">
+                            <span className="w-16 flex-shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-center text-[11px] font-medium text-primary">
                               {entry.className || "-"}
                             </span>
                             <span className="flex-shrink-0">{entry.name}</span>
                             {entry.affiliation && (
-                              <FullText className="min-w-0 truncate text-[10px] text-muted">{entry.affiliation}</FullText>
+                              <FullText className="min-w-0 truncate text-[11px] text-muted">{entry.affiliation}</FullText>
                             )}
                             {entry.members && (
-                              <FullText className="flex-shrink-0 truncate text-[10px] text-muted">（{entry.members}）</FullText>
+                              <FullText className="flex-shrink-0 truncate text-[11px] text-muted">（{entry.members}）</FullText>
                             )}
                           </li>
                         ))}

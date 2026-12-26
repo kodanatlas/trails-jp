@@ -8,9 +8,9 @@ import {
 import type { AthleteIndex, AthleteSummary, ClubIndex } from "@/lib/analysis/types";
 
 const TYPE_COLORS: Record<string, string> = {
-  forester: "#4ade80",
-  sprinter: "#60a5fa",
-  allrounder: "#c084fc",
+  forester: "var(--chart-green)",
+  sprinter: "var(--chart-blue)",
+  allrounder: "var(--chart-purple)",
   unknown: "#666",
 };
 
@@ -90,11 +90,11 @@ export function AthleteDistribution({
         <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
           Forest vs Sprint 分布
         </h3>
-        <span className="text-[10px] text-muted">{data.length}名</span>
+        <span className="text-[11px] text-muted">{data.length}名</span>
       </div>
 
       {/* Legend */}
-      <div className="mb-3 flex flex-wrap gap-3 text-[10px]">
+      <div className="mb-3 flex flex-wrap gap-3 text-[11px]">
         {([
           { type: "forester", label: "フォレスター" },
           { type: "sprinter", label: "スプリンター" },
@@ -121,17 +121,17 @@ export function AthleteDistribution({
               type="number"
               dataKey="forest"
               name="Forest"
-              tick={{ fontSize: 10, fill: "#888" }}
+              tick={{ fontSize: 11, fill: "var(--muted)" }}
               axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
-              label={{ value: "Forest ポイント", position: "bottom", fontSize: 10, fill: "#4ade80", offset: 10 }}
+              label={{ value: "Forest ポイント", position: "bottom", fontSize: 11, fill: "var(--chart-green)", offset: 10 }}
             />
             <YAxis
               type="number"
               dataKey="sprint"
               name="Sprint"
-              tick={{ fontSize: 10, fill: "#888" }}
+              tick={{ fontSize: 11, fill: "var(--muted)" }}
               axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
-              label={{ value: "Sprint ポイント", angle: -90, position: "insideLeft", fontSize: 10, fill: "#60a5fa", offset: 10 }}
+              label={{ value: "Sprint ポイント", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--chart-blue)", offset: 10 }}
             />
             <ZAxis range={[15, 15]} />
             <Tooltip
@@ -184,7 +184,7 @@ export function AthleteDistribution({
           </ScatterChart>
         </ResponsiveContainer>
       </div>
-      <p className="mt-1 text-center text-[9px] text-muted">
+      <p className="mt-1 text-center text-[11px] text-muted">
         対角線より上 = Sprint寄り、下 = Forest寄り（Forest・Sprint両方にランクインしている選手のみ）
       </p>
     </div>
@@ -251,9 +251,9 @@ export function ClubDistribution({
         <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
           クラブ分布
         </h3>
-        <span className="text-[10px] text-muted">{data.length} クラブ（{minMembers}名以上）</span>
+        <span className="text-[11px] text-muted">{data.length} クラブ（{minMembers}名以上）</span>
       </div>
-      <p className="mb-3 text-[10px] text-muted">
+      <p className="mb-3 text-[11px] text-muted">
         横軸: 所属人数、縦軸: 平均ポイント、色: Forest↔Sprint比率
       </p>
 
@@ -265,17 +265,17 @@ export function ClubDistribution({
               type="number"
               dataKey="members"
               name="メンバー数"
-              tick={{ fontSize: 10, fill: "#888" }}
+              tick={{ fontSize: 11, fill: "var(--muted)" }}
               axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
-              label={{ value: "所属人数", position: "bottom", fontSize: 10, fill: "#888", offset: 10 }}
+              label={{ value: "所属人数", position: "bottom", fontSize: 11, fill: "var(--muted)", offset: 10 }}
             />
             <YAxis
               type="number"
               dataKey="avgPoints"
               name="平均ポイント"
-              tick={{ fontSize: 10, fill: "#888" }}
+              tick={{ fontSize: 11, fill: "var(--muted)" }}
               axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
-              label={{ value: "平均ポイント", angle: -90, position: "insideLeft", fontSize: 10, fill: "#888", offset: 10 }}
+              label={{ value: "平均ポイント", angle: -90, position: "insideLeft", fontSize: 11, fill: "var(--muted)", offset: 10 }}
             />
             <ZAxis type="number" dataKey="active" range={[30, 200]} name="アクティブ" />
             <Tooltip
@@ -326,7 +326,7 @@ export function ClubDistribution({
                   value={c.name}
                   position="top"
                   fill={c.isSelected ? "var(--foreground)" : "var(--muted)"}
-                  fontSize={9}
+                  fontSize={11}
                   fontWeight={c.isSelected ? "bold" : "normal"}
                   offset={6}
                 />
@@ -335,7 +335,7 @@ export function ClubDistribution({
           </ScatterChart>
         </ResponsiveContainer>
       </div>
-      <div className="mt-1 flex justify-center gap-4 text-[9px] text-muted">
+      <div className="mt-1 flex justify-center gap-4 text-[11px] text-muted">
         <span className="flex items-center gap-1">
           <span className="inline-block h-2 w-2 rounded-full bg-green-400" /> Forest寄り
         </span>
