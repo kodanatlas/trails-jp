@@ -1626,7 +1626,7 @@ function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: L
               {lcMatch && (
                 <Link
                   href={`/results/go?e=${encodeURIComponent(lcMatch.e)}&d=${encodeURIComponent(lcMatch.d)}&c=${encodeURIComponent(lcMatch.c)}&athlete=${encodeURIComponent(profile.name)}&disc=${lcMatch.t}`}
-                  className="flex-shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[11px] font-bold text-primary transition-colors hover:bg-primary/25"
+                  className="flex-shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-bold text-primary transition-colors hover:bg-primary/20"
                   title="このレースのレッグ分析"
                 >
                   レッグ▸

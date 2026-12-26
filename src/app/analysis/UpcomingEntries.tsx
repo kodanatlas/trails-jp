@@ -116,7 +116,7 @@ export function UpcomingEntries({ data }: Props) {
                 {/* 大会名 + 所属 */}
                 <div className="min-w-0 flex-1">
                   <FullText as="div" className="break-words text-xs sm:truncate">{e.eventName}</FullText>
-                  <FullText as="div" className="truncate text-[11px] text-muted">
+                  <FullText as="div" className="break-words text-[11px] text-muted sm:truncate">
                     {e.prefecture}
                     {e.affiliation ? ` · ${e.affiliation}` : ""}
                   </FullText>
