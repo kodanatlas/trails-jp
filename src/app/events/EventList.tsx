@@ -336,7 +336,7 @@ export function EventList({ events }: EventListProps) {
                     href={event.joe_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs text-muted transition-colors hover:border-primary/30 hover:text-primary"
+                    className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg sm:min-h-0 sm:justify-start border border-border px-3 py-1.5 text-xs text-muted transition-colors hover:border-primary/30 hover:text-primary"
                   >
                     <ExternalLink className="h-3 w-3" />
                     <span className="hidden sm:inline">JOY</span>
@@ -346,7 +346,7 @@ export function EventList({ events }: EventListProps) {
                       href={event.lapcenter_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent/30 hover:text-accent"
+                      className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg sm:min-h-0 sm:justify-start border border-border px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent/30 hover:text-accent"
                     >
                       <BarChart3 className="h-3 w-3" />
                       <span className="hidden sm:inline">Lap Center</span>
@@ -355,7 +355,7 @@ export function EventList({ events }: EventListProps) {
                   {event.lapcenter_event_id != null && (
                     <Link
                       href={`/results/${event.lapcenter_event_id}`}
-                      className="flex items-center gap-1 rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+                      className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg sm:min-h-0 sm:justify-start border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
                     >
                       <Route className="h-3 w-3" />
                       <span className="hidden sm:inline">結果分析</span>

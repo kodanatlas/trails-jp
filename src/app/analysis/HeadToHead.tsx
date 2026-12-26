@@ -375,7 +375,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                 {legH2H.races.slice(0, 5).map((r, i) => (
                   <div key={`${r.date}-${i}`} className="flex items-center gap-2 text-[10px]">
                     <span className="w-16 flex-shrink-0 font-mono text-muted">{formatDate(r.date)}</span>
-                    <FullText className="min-w-0 flex-1 truncate text-muted">{r.eventName}</FullText>
+                    <FullText className="min-w-0 flex-1 break-words text-muted sm:truncate">{r.eventName}</FullText>
                     <span className="flex-shrink-0 font-mono">
                       <span className="font-bold text-primary">{r.wonA}</span>
                       <span className="text-muted/60">-</span>
@@ -428,7 +428,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                     >
                       {r.discipline === "sprint" ? "S" : "F"}
                     </span>
-                    <FullText className="min-w-0 flex-1 truncate">{r.eventName}</FullText>
+                    <FullText className="min-w-0 flex-1 break-words sm:truncate">{r.eventName}</FullText>
                     <span
                       className={`w-14 flex-shrink-0 text-right font-mono font-bold ${
                         r.result === "win" ? "text-primary" : "text-muted"
@@ -481,7 +481,7 @@ export function HeadToHead({ profile, athleteIndex, myEntries }: Props) {
                     <span className="w-20 flex-shrink-0 text-xs font-medium text-muted">
                       {formatDate(m.date)}
                     </span>
-                    <FullText className="min-w-0 flex-1 truncate text-xs">{m.eventName}</FullText>
+                    <FullText className="min-w-0 flex-1 break-words text-xs sm:truncate">{m.eventName}</FullText>
                     {m.sameClass && m.classNames.length > 0 && (
                       <span className="flex-shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[10px] font-bold text-muted">
                         {m.classNames.join(" / ")}

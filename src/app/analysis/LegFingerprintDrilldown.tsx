@@ -246,7 +246,7 @@ function RaceMeta({ row }: { row: DrilldownRow }) {
   return (
     <p className="mt-1.5 flex min-w-0 gap-1.5 text-[10px] text-muted">
       <span className="flex-shrink-0 font-mono">{row.date.replace(/-/g, "/")}</span>
-      <FullText className="min-w-0 truncate">{row.event}</FullText>
+      <FullText className="min-w-0 break-words sm:truncate">{row.event}</FullText>
       {row.className && <span className="flex-shrink-0">{row.className}</span>}
     </p>
   );
@@ -322,7 +322,7 @@ function ExcludedNote({ detail }: { detail: DisciplineDetail }) {
             <div key={i}>
               <p className="flex min-w-0 gap-1.5">
                 <span className="flex-shrink-0 font-mono">{race.date.replace(/-/g, "/")}</span>
-                <FullText className="min-w-0 truncate">{race.event}</FullText>
+                <FullText className="min-w-0 break-words sm:truncate">{race.event}</FullText>
                 {race.className && <span className="flex-shrink-0">{race.className}</span>}
               </p>
               <p className="pl-2 text-muted/80">{REASON_LABEL[race.reason]}、レース全体を除外</p>

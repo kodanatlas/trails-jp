@@ -423,7 +423,7 @@ function ProfileHeader({
                     <div key={i} className={`flex items-center gap-2 rounded px-2 py-1.5 text-xs ${bg}`}>
                       <span className={`w-4 flex-shrink-0 text-center font-bold ${cc}`}>{isS ? "S" : "F"}</span>
                       <span className="w-[4.5rem] flex-shrink-0 font-mono text-muted">{e.date}</span>
-                      <FullText className="min-w-0 flex-1 truncate">{e.eventName}</FullText>
+                      <FullText className="min-w-0 flex-1 break-words sm:truncate">{e.eventName}</FullText>
                       <span className={`flex-shrink-0 font-mono font-bold ${cc}`}>
                         {isS && (
                           <span className="mr-1 font-normal text-muted/60">{e.points.toLocaleString()}→</span>
@@ -574,7 +574,7 @@ function PointBreakdownTable({
               {i + 1}
             </span>
             <span className="w-[4.5rem] flex-shrink-0 font-mono text-muted">{e.date}</span>
-            <FullText className="min-w-0 flex-1 truncate">{e.eventName}</FullText>
+            <FullText className="min-w-0 flex-1 break-words sm:truncate">{e.eventName}</FullText>
             <span className={`flex-shrink-0 font-mono font-bold ${colorClass}`}>
               {e.points.toLocaleString()}
             </span>
@@ -591,7 +591,7 @@ function PointBreakdownTable({
                   {i + 4}
                 </span>
                 <span className="w-[4.5rem] flex-shrink-0 font-mono text-muted/60">{e.date}</span>
-                <FullText className="min-w-0 flex-1 truncate text-muted/80">{e.eventName}</FullText>
+                <FullText className="min-w-0 flex-1 break-words text-muted/80 sm:truncate">{e.eventName}</FullText>
                 <span className="flex-shrink-0 font-mono text-muted/60">
                   {e.points.toLocaleString()}
                 </span>
@@ -1590,7 +1590,7 @@ function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: L
           return (
             <div
               key={`${e.date}-${e.eventName}-${i}`}
-              className={`flex items-center gap-1.5 rounded p-2 ${colors?.bg || "bg-surface"}`}
+              className={`flex flex-wrap items-center gap-1.5 rounded p-2 sm:flex-nowrap ${colors?.bg || "bg-surface"}`}
             >
               <span className={`h-2 w-2 flex-shrink-0 rounded-full ${colors?.dot ?? "bg-muted/40"}`} />
               <span className="w-[3.75rem] flex-shrink-0 text-[11px] font-medium tabular-nums tracking-tight text-muted">
@@ -1603,7 +1603,7 @@ function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: L
               }`}>
                 {isSprint ? "S" : "F"}
               </span>
-              <FullText className="min-w-0 flex-1 truncate text-xs">{e.eventName}</FullText>
+              <FullText className="order-last w-full min-w-0 break-words text-xs sm:order-none sm:w-auto sm:flex-1 sm:truncate">{e.eventName}</FullText>
               {lcMatch?.c && (
                 <span className="hidden flex-shrink-0 items-center gap-1 text-xs text-muted sm:flex">
                   <span className="rounded bg-white/5 px-1 py-0.5">{lcMatch.c}</span>
@@ -1620,7 +1620,7 @@ function RecentEvents({ profile, lcData }: { profile: AthleteProfile; lcData?: L
                   />
                 )}
               </div>
-              <span className={`w-12 flex-shrink-0 text-right font-mono text-xs font-bold ${colors?.text ?? "text-muted"}`}>
+              <span className={`ml-auto w-12 flex-shrink-0 text-right font-mono text-xs font-bold sm:ml-0 ${colors?.text ?? "text-muted"}`}>
                 {e.lcOnly ? "—" : e.points.toLocaleString()}
               </span>
               {lcMatch && (

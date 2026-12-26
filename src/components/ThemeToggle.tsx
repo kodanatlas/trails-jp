@@ -33,7 +33,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={theme === "dark" ? "ライトモードに切替" : "ダークモードに切替"}
       title={theme === "dark" ? "ライトモード" : "ダークモード"}
-      className="rounded-md p-2 text-muted transition-colors hover:bg-card-hover hover:text-foreground"
+      className="flex h-11 w-11 items-center justify-center rounded-md text-muted md:h-8 md:w-8 transition-colors hover:bg-card-hover hover:text-foreground"
     >
       {/* mounted 前は SSR と一致させるためダーク既定のアイコン（Sun=ライトへ） */}
       {mounted && theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}

@@ -53,7 +53,7 @@ export function Header() {
           <ThemeToggle />
 
           <button
-            className="text-muted transition-colors hover:text-foreground md:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-foreground md:hidden"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="メニュー"
           >
@@ -69,7 +69,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "block rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "block rounded-md px-3 py-3 text-sm font-medium transition-colors",
                 pathname === item.href
                   ? "bg-primary/15 text-primary"
                   : "text-muted hover:text-foreground"
