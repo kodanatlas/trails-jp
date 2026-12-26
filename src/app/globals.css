@@ -4,7 +4,7 @@
   /* surfaces — 暗色既定。コントラスト確保のため背景を一段深く */
   --background: #0b111b;
   --foreground: #e6e8ec;
-  --muted: #8a9bb0;
+  --muted: #9aabc0;
   --card: #18222f;
   --card-hover: #1f2b3d;
   --surface: #131c2a;
@@ -33,6 +33,7 @@
   --chart-green: #4ade80;
   --chart-blue: #60a5fa;
   --chart-purple: #c084fc;
+  --chart-red: #fca5a5;
 }
 
 /* ライトモード（data-theme="light" を <html> に付与＝トグルで切替）。
@@ -66,6 +67,7 @@
   --chart-green: #166534;
   --chart-blue: #1d4ed8;
   --chart-purple: #7e22ce;
+  --chart-red: #b91c1c;
 
   /* 暗色前提で直書きされた Tailwind パレット（text-green-400 等）を明色では 700 番に読み替え。
      白地で高輝度色が不可読になるのを一括で防ぐ（semantic トークンと同じ濃度帯） */

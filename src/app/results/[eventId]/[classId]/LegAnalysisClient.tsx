@@ -697,7 +697,7 @@ function SingleView({
               <GapChart legs={view.legs} gap={gapSeries} jumpIndex={gapJumpIndex} />
               <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-muted">
                 <span className="flex items-center gap-1">
-                  <i className="inline-block h-0.5 w-3 align-middle" style={{ background: "#f87171" }} /> 自分（{view.subject.name}）
+                  <i className="inline-block h-0.5 w-3 align-middle" style={{ background: "var(--chart-red)" }} /> 自分（{view.subject.name}）
                 </span>
                 <span className="flex items-center gap-1">
                   <i className="inline-block h-0.5 w-3 align-middle" style={{ background: "#fbbf24" }} />
@@ -744,8 +744,8 @@ function SingleView({
       </div>
 
       <div className="mt-2 flex justify-center gap-4 text-[11px] text-muted">
-        <Legend color="#f87171" label="ロス（ミス）" />
-        <Legend color="#4ade80" label="ゲイン（基準超え）" />
+        <Legend color="var(--chart-red)" label="ロス（ミス）" />
+        <Legend color="var(--chart-green)" label="ゲイン（基準超え）" />
         <Legend color="#f97316" label="大ミス上位3" />
       </div>
     </div>
@@ -947,8 +947,8 @@ function CompareGrid({
       </table>
     </div>
     <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-muted">
-      <Legend color="#f87171" label="セル赤=ロス（悪）" />
-      <Legend color="#4ade80" label="セル緑=基準より速い（良）" />
+      <Legend color="var(--chart-red)" label="セル赤=ロス（悪）" />
+      <Legend color="var(--chart-green)" label="セル緑=基準より速い（良）" />
       <span>巡航速度・ミス率は小さいほど良い</span>
     </div>
     </>
@@ -1022,9 +1022,9 @@ function GapChart({ legs, gap, jumpIndex }: { legs: LegCell[]; gap: number[]; ju
       <path d={area} fill="rgba(248,113,113,.16)" />
       {/* 比較相手=基準線(0)・金 */}
       <line x1={padL} y1={baseY} x2={W - padR} y2={baseY} stroke="#fbbf24" strokeWidth={1.2} strokeDasharray="3 2" />
-      <path d={line} fill="none" stroke="#f87171" strokeWidth={2} />
+      <path d={line} fill="none" stroke="var(--chart-red)" strokeWidth={2} />
       {gap.map((v, i) => (
-        <circle key={i} cx={xs(i)} cy={ys(v)} r={i === jumpIndex ? 3.4 : 2} fill={i === jumpIndex ? "#f97316" : "#f87171"} />
+        <circle key={i} cx={xs(i)} cy={ys(v)} r={i === jumpIndex ? 3.4 : 2} fill={i === jumpIndex ? "#f97316" : "var(--chart-red)"} />
       ))}
       {jumpIndex > 0 && (
         <>
@@ -1035,7 +1035,7 @@ function GapChart({ legs, gap, jumpIndex }: { legs: LegCell[]; gap: number[]; ju
         </>
       )}
       {/* 終点＝最終タイム差 */}
-      <text x={xs(L - 1)} y={ys(finalGap) + (finalGap >= 0 ? -5 : 11)} fill="#f87171" fontSize={11} fontWeight="bold" textAnchor="end">
+      <text x={xs(L - 1)} y={ys(finalGap) + (finalGap >= 0 ? -5 : 11)} fill="var(--chart-red)" fontSize={11} fontWeight="bold" textAnchor="end">
         {fmtSignedSeconds(finalGap)}
       </text>
       {gap.map((v, i) =>
@@ -1085,18 +1085,18 @@ function Legend({ color, label }: { color: string; label: string }) {
 }
 
 function lossColor(sec: number): string {
-  return sec > 0 ? "#f87171" : sec < 0 ? "#4ade80" : "var(--muted)";
+  return sec > 0 ? "var(--chart-red)" : sec < 0 ? "var(--chart-green)" : "var(--muted)";
 }
 function deltaColor(delta: number): string {
-  return delta < 0 ? "#4ade80" : delta > 0 ? "#f87171" : "var(--muted)";
+  return delta < 0 ? "var(--chart-green)" : delta > 0 ? "var(--chart-red)" : "var(--muted)";
 }
 function rankToColor(rank: number | null, n: number): string {
   const pct = rank != null ? rank / n : 1;
-  return pct <= 0.15 ? "#4ade80" : pct <= 0.5 ? "var(--foreground)" : "var(--negative)";
+  return pct <= 0.15 ? "var(--chart-green)" : pct <= 0.5 ? "var(--foreground)" : "var(--negative)";
 }
 function cellBg(loss: number, maxAbs: number): string {
   const t = Math.min(1, Math.abs(loss) / maxAbs);
-  if (loss > 0) return `rgba(248,113,113,${(0.1 + t * 0.38).toFixed(3)})`;
-  if (loss < 0) return `rgba(74,222,128,${(0.08 + t * 0.22).toFixed(3)})`;
+  if (loss > 0) return `rgba(248,113,113,${(0.07 + t * 0.17).toFixed(3)})`;
+  if (loss < 0) return `rgba(74,222,128,${(0.05 + t * 0.11).toFixed(3)})`;
   return "transparent";
 }
